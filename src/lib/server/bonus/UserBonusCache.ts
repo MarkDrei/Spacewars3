@@ -4,6 +4,8 @@
 // Dependencies (injected via configureDependencies()):
 //   - UserCache        — reads User from in-memory cache (LOCK_4 held by caller)
 //   - InventoryService — reads bridge grid via getBridgeWithContext (extends LOCK_4 context to LOCK_5; order 4→5 is valid)
+//   - activeShipProvider (optional) — picture id of the active ship model (extends LOCK_4 to LOCK_6;
+//     order 4→6 is valid). Without it no ship bonus applies.
 //
 // Lock usage:
 //   - getBonuses / updateBonuses require the caller to hold USER_LOCK (LOCK_4).
@@ -23,14 +25,19 @@ import {
   ResearchType,
 } from '../techs/techtree';
 import { UserBonuses } from './userBonusTypes';
+import { getShipMultipliers } from '@/shared/ships';
 
 // Representative weapon keys used when querying per-weapon-category research.
 const PROJECTILE_WEAPON_KEY = 'auto_turret';
 const ENERGY_WEAPON_KEY = 'pulse_laser';
 
+/** Returns the picture id of the user's active ship model, or null when no ship bonus applies. */
+export type ActiveShipProvider = (ctx: LockContext<LocksAtMostAndHas4>, userId: number) => Promise<number | null>;
+
 type UserBonusCacheDependencies = {
   userCache: UserCache;
   inventoryService: InventoryService;
+  activeShipProvider?: ActiveShipProvider;
 };
 
 declare global {
@@ -139,6 +146,12 @@ export class UserBonusCache {
     const bonusPercentages = Commander.calculateBonuses(commanders);
     const commanderMultipliers = buildCommanderMultipliers(bonusPercentages);
 
+    // 5b. Active ship model (same lock-context extension as for the bridge, order 4→6).
+    const activeShipId = deps.activeShipProvider
+      ? await deps.activeShipProvider(ctx as unknown as LockContext<LocksAtMostAndHas4>, userId)
+      : null;
+    const shipMultipliers = getShipMultipliers(activeShipId);
+
     // 6. Read research effects from the tech tree.
     const tree = user.techTree;
 
@@ -156,11 +169,13 @@ export class UserBonusCache {
     const energyReloadMod = getWeaponReloadTimeModifierFromTree(tree, ENERGY_WEAPON_KEY);
     const energyAccuracyMod = getWeaponAccuracyModifierFromTree(tree, ENERGY_WEAPON_KEY);
 
-    // 7. Combine: finalValue = researchEffect × levelMultiplier × commanderMultiplier (where applicable).
+    // 7. Combine: finalValue = researchEffect × levelMultiplier × commanderMultiplier × shipMultiplier (where applicable).
     const repairRate = repairSpeedEffect * levelMultiplier;
     const bonuses: UserBonuses = {
       levelMultiplier,
       commanderMultipliers,
+      activeShipId,
+      shipMultipliers,
 
       ironStorageCapacity: ironCapacity * levelMultiplier,
       ironRechargeRate: ironHarvesting * levelMultiplier,
@@ -168,26 +183,32 @@ export class UserBonusCache {
       repairRate,
       shieldRechargeRate: shieldRechargeEffect * levelMultiplier,
 
+      defenseMultipliers: {
+        hull: levelMultiplier * shipMultipliers.hullStrength,
+        armor: levelMultiplier * shipMultipliers.armorStrength,
+        shield: levelMultiplier * shipMultipliers.shieldStrength,
+      },
+
       maxShipSpeed:
-        shipSpeedEffect * levelMultiplier * commanderMultipliers.shipSpeed,
+        shipSpeedEffect * levelMultiplier * commanderMultipliers.shipSpeed * shipMultipliers.shipSpeed,
       constructionSpeedFactor:
         getTimeSpeedFactorFromTree(tree, ResearchType.ConstructionSpeed, levelMultiplier),
       researchSpeedFactor:
         getTimeSpeedFactorFromTree(tree, ResearchType.ArtificialIntelligence, levelMultiplier),
 
       projectileWeaponDamageFactor:
-        projDamageMod * levelMultiplier * commanderMultipliers.projectileWeaponDamage,
+        projDamageMod * levelMultiplier * commanderMultipliers.projectileWeaponDamage * shipMultipliers.projectileWeaponDamage,
       projectileWeaponReloadFactor:
-        projReloadMod * levelMultiplier * commanderMultipliers.projectileWeaponReloadRate,
+        projReloadMod * levelMultiplier * commanderMultipliers.projectileWeaponReloadRate * shipMultipliers.projectileWeaponReloadRate,
       projectileWeaponAccuracyFactor:
-        projAccuracyMod * levelMultiplier * commanderMultipliers.projectileWeaponAccuracy,
+        projAccuracyMod * levelMultiplier * commanderMultipliers.projectileWeaponAccuracy * shipMultipliers.projectileWeaponAccuracy,
 
       energyWeaponDamageFactor:
-        energyDamageMod * levelMultiplier * commanderMultipliers.energyWeaponDamage,
+        energyDamageMod * levelMultiplier * commanderMultipliers.energyWeaponDamage * shipMultipliers.energyWeaponDamage,
       energyWeaponReloadFactor:
-        energyReloadMod * levelMultiplier * commanderMultipliers.energyWeaponReloadRate,
+        energyReloadMod * levelMultiplier * commanderMultipliers.energyWeaponReloadRate * shipMultipliers.energyWeaponReloadRate,
       energyWeaponAccuracyFactor:
-        energyAccuracyMod * levelMultiplier * commanderMultipliers.energyWeaponAccuracy,
+        energyAccuracyMod * levelMultiplier * commanderMultipliers.energyWeaponAccuracy * shipMultipliers.energyWeaponAccuracy,
     };
 
     // 8. Store in map and return.

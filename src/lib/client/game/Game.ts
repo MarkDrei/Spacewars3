@@ -3,17 +3,20 @@ import { World } from './World';
 import { GameRenderer } from '../renderers/GameRenderer';
 import { Ship } from './Ship';
 import { WorldData, TargetingLine, InterceptionLines } from '@shared/types/gameTypes';
-import { setShipDirection, interceptTarget, NavigateResponse } from '../services/navigationService';
+import { setShipDirection, interceptTarget, navigateShip, NavigateResponse } from '../services/navigationService';
 import { getShipStats } from '../services/shipStatsService';
 import { InterceptCalculator } from './InterceptCalculator';
 import { SpaceObjectOld } from './SpaceObject';
 import { collectionService } from '../services/collectionService';
-import { calculateToroidalDistance } from '@shared/physics';
+import { calculateToroidalDistance, toroidalHeadingDegrees } from '@shared/physics';
 import { STARBASE_DOCK_RANGE } from '@/shared/starbases';
+import { HAIL_RANGE, type ContactId } from '@/shared/quests/npcArchetypes';
 import { debugState } from '../debug/debugState';
 import { InterceptionLineRenderer } from '../renderers/InterceptionLineRenderer';
 import { isAttackAllowed } from '@shared/utils/levelUtils';
 import { CanvasStrings, defaultCanvasStrings } from './canvasStrings';
+import { projectWorldData } from './worldProjection';
+import { getTimeMultiplier } from '../timeMultiplier';
 
 export class Game {
   private world: World;
@@ -21,6 +24,11 @@ export class Game {
   private interceptionRenderer: InterceptionLineRenderer;
   // private lastTimestamp: number = 0; // REMOVED: No longer needed without client physics
   private running: boolean = false;
+  /** Pending animation frame; cancelled in stop() so a quick stop()/start() never runs two loops. */
+  private frameId: number | null = null;
+  private readonly loop = () => this.gameLoop();
+  /** Last server snapshot; projected to the current time in every frame. */
+  private serverWorld: { data: WorldData; playerShipId?: number } | null = null;
   private ctx: CanvasRenderingContext2D;
   private ship: Ship;
   private refetchWorldData?: () => void; // Function to refresh world data from server
@@ -38,6 +46,7 @@ export class Game {
   private selectedMobileObjectId?: number;
   private onTeleportClickCallback: ((x: number, y: number) => void) | null = null;
   private onStarbaseEntryCallback: ((starbaseId: number) => void) | null = null;
+  private onContactHailCallback: ((contactId: ContactId) => void) | null = null;
   private playerLevel: number = 1;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -206,24 +215,32 @@ export class Game {
         { width: this.world.getWidth(), height: this.world.getHeight() }
       );
 
-      if (hoveredObject.getType() === 'player_ship' || hoveredObject.getType() === 'npc_ship') {
-        if (this.attackClickMode && distance <= 100) {
-          this.handleAttack(hoveredObject);
+      const { npcDisposition, contactId } = hoveredObject.getServerData();
+      if (npcDisposition === 'friendly') {
+        // Friendly contacts are never attacked: hail them in range, otherwise fly to them
+        if (contactId && distance <= HAIL_RANGE) {
+          this.onContactHailCallback?.(contactId);
         } else {
-          this.handleInterception(hoveredObject);
+          void this.handleInterception(hoveredObject);
+        }
+      } else if (hoveredObject.getType() === 'player_ship' || hoveredObject.getType() === 'npc_ship') {
+        if (this.attackClickMode && distance <= 100) {
+          void this.handleAttack(hoveredObject);
+        } else {
+          void this.handleInterception(hoveredObject);
         }
       } else if (hoveredObject.getType() === 'starbase') {
         if (this.attackClickMode) {
           if (distance <= STARBASE_DOCK_RANGE) {
             this.onStarbaseEntryCallback?.(hoveredObject.getId());
           } else {
-            this.handleInterception(hoveredObject);
+            void this.handleInterception(hoveredObject);
           }
         }
       } else if (distance <= 125) {
-        this.handleCollection(hoveredObject);
+        void this.handleCollection(hoveredObject);
       } else {
-        this.handleInterception(hoveredObject);
+        void this.handleInterception(hoveredObject);
       }
 
       return;
@@ -248,11 +265,32 @@ export class Game {
     const worldTargetX = ship.getX() + dx;
     const worldTargetY = ship.getY() + dy;
     
-    this.handleDirectionChange(angleDegrees, worldTargetX, worldTargetY);
+    void this.handleDirectionChange(angleDegrees, worldTargetX, worldTargetY);
   }
 
-  // Handle direction change when clicking on empty space
-  private async handleDirectionChange(angleDegrees: number, targetX?: number, targetY?: number): Promise<void> {
+  /**
+   * Sets course for a world position (e.g. a mission target) along the shortest path in the
+   * wrapping world. A stopped ship is also given `speedIfStopped`, otherwise it would not move.
+   */
+  public async steerTowards(x: number, y: number, speedIfStopped?: number): Promise<void> {
+    const ship = this.world.getShip();
+    const from = { x: ship.getX(), y: ship.getY() };
+    const bounds = { width: World.WIDTH, height: World.HEIGHT };
+    const angleDegrees = toroidalHeadingDegrees(from, { x, y }, bounds);
+    const distance = calculateToroidalDistance(from, { x, y }, bounds);
+    const angleRad = (angleDegrees * Math.PI) / 180;
+    const speed = ship.getSpeed() === 0 && speedIfStopped ? speedIfStopped : undefined;
+    // The targeting line points at the nearest copy of the target, also across a world edge
+    await this.handleDirectionChange(
+      angleDegrees,
+      from.x + Math.cos(angleRad) * distance,
+      from.y + Math.sin(angleRad) * distance,
+      speed,
+    );
+  }
+
+  // Handle direction change when clicking on empty space (or steering towards a target)
+  private async handleDirectionChange(angleDegrees: number, targetX?: number, targetY?: number, speed?: number): Promise<void> {
     try {
       // Create targeting line if target coordinates are provided
       if (targetX !== undefined && targetY !== undefined) {
@@ -260,10 +298,12 @@ export class Game {
       }
       
       // Apply immediate local update for visual feedback
-      this.world.setShipAngle(angleDegrees);
+      this.setLocalShipAngle(angleDegrees);
       
       // Then update via API
-      const navigationResult = await setShipDirection(angleDegrees);
+      const navigationResult = speed === undefined
+        ? await setShipDirection(angleDegrees)
+        : await navigateShip({ angle: angleDegrees, speed });
       console.log('Ship direction updated via API:', angleDegrees);
 
       // Trigger world data refresh to get authoritative server state
@@ -444,7 +484,37 @@ export class Game {
   /**
    * Update the game world with server data
    */
+  /**
+   * New world snapshot from the server. It is shown immediately and then projected forward in
+   * every animation frame (see gameLoop), so objects move smoothly between server updates without
+   * re-rendering React.
+   */
   public updateWorldData(worldData: WorldData, playerShipId?: number): void {
+    this.serverWorld = { data: worldData, playerShipId };
+    this.applyWorldData(worldData, playerShipId);
+  }
+
+  /**
+   * Turns the own ship locally until the server confirms the new course: the snapshot is rebased
+   * to "now" (current projected positions) with the new heading, so the per-frame projection
+   * continues from here instead of snapping back to the old course.
+   */
+  private setLocalShipAngle(angleDegrees: number): void {
+    this.world.setShipAngle(angleDegrees);
+    if (!this.serverWorld) return;
+
+    const { playerShipId } = this.serverWorld;
+    const rebased = projectWorldData(this.serverWorld.data, Date.now(), getTimeMultiplier());
+    this.serverWorld = {
+      playerShipId,
+      data: {
+        ...rebased,
+        spaceObjects: rebased.spaceObjects.map(obj => (obj.id === playerShipId ? { ...obj, angle: angleDegrees } : obj)),
+      },
+    };
+  }
+
+  private applyWorldData(worldData: WorldData, playerShipId?: number): void {
     this.world.updateFromServerData(worldData, playerShipId);
     // Update the local player ship reference
     this.ship = this.world.getShip();
@@ -549,6 +619,11 @@ export class Game {
     this.onStarbaseEntryCallback = fn;
   }
 
+  /** Called when the player taps a friendly contact ship within hail range. */
+  public setContactHailCallback(fn: (contactId: ContactId) => void): void {
+    this.onContactHailCallback = fn;
+  }
+
   /**
    * Update translated canvas strings for the tooltip renderer.
    * Call this from a React component whenever the locale changes.
@@ -598,13 +673,16 @@ export class Game {
   public start(): void {
     if (!this.running) {
       this.running = true;
-      // this.lastTimestamp = performance.now(); // REMOVED: No longer needed
-      requestAnimationFrame(this.gameLoop.bind(this));
+      this.frameId = requestAnimationFrame(this.loop);
     }
   }
 
   public stop(): void {
     this.running = false;
+    if (this.frameId !== null) {
+      cancelAnimationFrame(this.frameId);
+      this.frameId = null;
+    }
     this.clearTargetingLine(); // Clean up targeting line when game stops
   }
 
@@ -613,10 +691,16 @@ export class Game {
     
     // Don't render if we don't have any space objects yet (waiting for server data)
     if (this.world.getSpaceObjects().length === 0) {
-      requestAnimationFrame(this.gameLoop.bind(this));
+      this.frameId = requestAnimationFrame(this.loop);
       return;
     }
     
+    // Advance moving objects from the last server snapshot to "now"
+    if (this.serverWorld) {
+      const projected = projectWorldData(this.serverWorld.data, Date.now(), getTimeMultiplier());
+      this.applyWorldData(projected, this.serverWorld.playerShipId);
+    }
+
     // Update hover states
     this.updateHoverStates();
     
@@ -644,7 +728,7 @@ export class Game {
     // this.drawInterceptionPoint(this.ctx);
     
     // Continue the loop
-    requestAnimationFrame(this.gameLoop.bind(this));
+    this.frameId = requestAnimationFrame(this.loop);
   }
 
   // Targeting line management methods

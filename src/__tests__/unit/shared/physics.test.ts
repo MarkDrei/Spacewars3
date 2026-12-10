@@ -10,6 +10,7 @@ import {
   calculateToroidalDistance,
   isColliding,
   normalizePosition,
+  toroidalHeadingDegrees,
   PhysicsObject,
   WorldBounds
 } from '@shared/physics';
@@ -516,5 +517,22 @@ describe('Physics Calculations', () => {
       expect(result.x).toBe(1789);
       expect(result.y).toBe(3766);
     });
+  });
+});
+
+describe('toroidalHeadingDegrees', () => {
+  const BOUNDS = { width: 5000, height: 5000 };
+
+  it('toroidalHeadingDegrees_targetInsideTheWorld_pointsStraightAtIt', () => {
+    expect(toroidalHeadingDegrees({ x: 1000, y: 1000 }, { x: 2000, y: 1000 }, BOUNDS)).toBeCloseTo(0);
+    expect(toroidalHeadingDegrees({ x: 1000, y: 1000 }, { x: 1000, y: 2000 }, BOUNDS)).toBeCloseTo(90);
+    expect(toroidalHeadingDegrees({ x: 1000, y: 1000 }, { x: 0, y: 0 }, BOUNDS)).toBeCloseTo(225);
+  });
+
+  it('toroidalHeadingDegrees_targetAcrossTheEdge_takesTheShorterWayOverTheEdge', () => {
+    // From the east edge, a target near the west edge is 600 units east across the edge
+    expect(toroidalHeadingDegrees({ x: 4800, y: 2700 }, { x: 300, y: 2700 }, BOUNDS)).toBeCloseTo(0);
+    // From the top, a target near the bottom lies "above" (negative y)
+    expect(toroidalHeadingDegrees({ x: 2500, y: 100 }, { x: 2500, y: 4900 }, BOUNDS)).toBeCloseTo(270);
   });
 });

@@ -131,6 +131,47 @@ CREATE INDEX IF NOT EXISTS idx_user_events_user_id ON user_events (user_id);
 CREATE INDEX IF NOT EXISTS idx_user_events_type ON user_events (event_type);
 `;
 
+/** Mission progress, achievements and discoveries of a player (PlayerQuestState as JSON). */
+export const CREATE_QUEST_PROGRESS_TABLE = `
+CREATE TABLE IF NOT EXISTS quest_progress (
+  user_id INTEGER PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  data JSONB NOT NULL
+)`;
+
+/**
+ * Ship models a player has acquired (bought at a starbase or received as a mission reward).
+ * Starter ships are available to everyone and are not stored. `ship_id` is the picture id of
+ * the model (see `src/shared/ships.ts`).
+ */
+export const CREATE_USER_SHIPS_TABLE = `
+CREATE TABLE IF NOT EXISTS user_ships (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  ship_id INTEGER NOT NULL,
+  acquired_at BIGINT NOT NULL,
+  PRIMARY KEY (user_id, ship_id)
+)`;
+
+/**
+ * Indexes for the per-player lookups that no primary key covers. Without them every such query
+ * reads the whole table, and `messages` and `battles` grow with every played hour.
+ *
+ * New databases get them through CREATE_TABLES, existing ones through
+ * `applyLookupIndexMigration` at startup.
+ */
+export const LOOKUP_INDEXES = [
+  // Login, registration and player lookup by name (not unique: NPC opponents share display names)
+  { name: 'idx_users_username', on: 'users (username)' },
+  // Notifications of one player in time order, read or unread (messagesRepo)
+  { name: 'idx_messages_recipient_created', on: 'messages (recipient_id, created_at)' },
+  // Battle history, active battle and attack restrictions of one player (battleRepo)
+  { name: 'idx_battles_attacker_start', on: 'battles (attacker_id, battle_start_time)' },
+  { name: 'idx_battles_attackee_start', on: 'battles (attackee_id, battle_start_time)' },
+] as const;
+
+export function createLookupIndexStatement(index: { name: string; on: string }): string {
+  return `CREATE INDEX IF NOT EXISTS ${index.name} ON ${index.on}`;
+}
+
 export const CREATE_TABLES = [
   CREATE_SPACE_OBJECTS_TABLE,
   CREATE_USERS_TABLE,
@@ -139,7 +180,10 @@ export const CREATE_TABLES = [
   CREATE_MESSAGES_TABLE,
   CREATE_BATTLES_TABLE,
   CREATE_INVENTORIES_TABLE,
-  CREATE_USER_EVENTS_TABLE
+  CREATE_USER_EVENTS_TABLE,
+  CREATE_QUEST_PROGRESS_TABLE,
+  CREATE_USER_SHIPS_TABLE,
+  ...LOOKUP_INDEXES.map(createLookupIndexStatement),
 ];
 
 // Migration to rename column (PostgreSQL syntax)
@@ -238,4 +282,4 @@ export const MIGRATE_ADD_PREFERRED_LOCALE = [
 ];
 
 // Optional: Version management for migrations
-export const SCHEMA_VERSION = 18;
+export const SCHEMA_VERSION = 19;

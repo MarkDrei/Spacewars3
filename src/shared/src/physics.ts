@@ -201,3 +201,19 @@ export function normalizePosition(
   const normalizedY = ((y % worldBounds.height) + worldBounds.height) % worldBounds.height;
   return { x: normalizedX, y: normalizedY };
 }
+
+/**
+ * Heading in degrees (0° = +x, 90° = +y, as used by ships) along the shortest path from `from` to
+ * `to` in the wrapping world: a target just across an edge is approached across that edge.
+ */
+export function toroidalHeadingDegrees(
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  worldBounds: WorldBounds
+): number {
+  const shortest = (delta: number, size: number) =>
+    delta > size / 2 ? delta - size : delta < -size / 2 ? delta + size : delta;
+  const dx = shortest(to.x - from.x, worldBounds.width);
+  const dy = shortest(to.y - from.y, worldBounds.height);
+  return ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
+}

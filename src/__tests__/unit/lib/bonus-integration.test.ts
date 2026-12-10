@@ -22,7 +22,8 @@ import {
 } from '@/lib/server/techs/techtree';
 import { TechService } from '@/lib/server/techs/TechService';
 import { TechFactory } from '@/lib/server/techs/TechFactory';
-import type { UserBonuses } from '@/lib/server/bonus/userBonusTypes';
+import type { DefenseMultipliers, UserBonuses } from '@/lib/server/bonus/userBonusTypes';
+import { getShipMultipliers } from '@/shared/ships';
 import { BASE_REGEN_RATE } from '@/lib/server/bonus/userBonusTypes';
 import { updateStatsWithMockedBuildRefresh } from '@/__tests__/helpers/updateStatsTestHelpers';
 
@@ -85,6 +86,11 @@ function makeUser(overrides: Partial<{
   );
 }
 
+/** Same factor for hull, armor and shield (e.g. a pure level multiplier). */
+function uniform(factor: number): DefenseMultipliers {
+  return { hull: factor, armor: factor, shield: factor };
+}
+
 /** Create a level-1 UserBonuses from the user's current tech tree (no level/commander bonus) */
 function makeLevel1Bonuses(user: User): UserBonuses {
   const tree = user.techTree;
@@ -93,6 +99,9 @@ function makeLevel1Bonuses(user: User): UserBonuses {
   return {
     levelMultiplier: 1.0,
     commanderMultipliers: {} as UserBonuses['commanderMultipliers'],
+    activeShipId: null,
+    shipMultipliers: getShipMultipliers(null),
+    defenseMultipliers: { hull: 1, armor: 1, shield: 1 },
     ironRechargeRate: ironHarvesting,
     ironStorageCapacity: ironCapacity,
     repairRate: BASE_REGEN_RATE,
@@ -216,15 +225,15 @@ describe('Task 5.3.1 — calculateMaxDefense() with levelMultiplier', () => {
 
   test('calculateMaxDefense_level1_multiplierIsOne_sameAsBase', () => {
     const base = TechService.calculateMaxDefense(techCounts, techTree);
-    const withOne = TechService.calculateMaxDefense(techCounts, techTree, 1.0);
+    const withOne = TechService.calculateMaxDefense(techCounts, techTree, uniform(1.0));
     expect(withOne.hull).toBe(base.hull);
     expect(withOne.armor).toBe(base.armor);
     expect(withOne.shield).toBe(base.shield);
   });
 
   test('calculateMaxDefense_level2_multiplierScalesValues', () => {
-    const base = TechService.calculateMaxDefense(techCounts, techTree, 1.0);
-    const level2 = TechService.calculateMaxDefense(techCounts, techTree, 1.15);
+    const base = TechService.calculateMaxDefense(techCounts, techTree, uniform(1.0));
+    const level2 = TechService.calculateMaxDefense(techCounts, techTree, uniform(1.15));
     expect(level2.hull).toBe(Math.round(base.hull * 1.15));
     expect(level2.armor).toBe(Math.round(base.armor * 1.15));
     expect(level2.shield).toBe(Math.round(base.shield * 1.15));
@@ -233,7 +242,7 @@ describe('Task 5.3.1 — calculateMaxDefense() with levelMultiplier', () => {
   test('calculateMaxDefense_defaultMultiplier_isOne', () => {
     // Calling without multiplier should equal calling with 1.0
     const noParam = TechService.calculateMaxDefense(techCounts, techTree);
-    const withOne = TechService.calculateMaxDefense(techCounts, techTree, 1.0);
+    const withOne = TechService.calculateMaxDefense(techCounts, techTree, uniform(1.0));
     expect(noParam.hull).toBe(withOne.hull);
     expect(noParam.armor).toBe(withOne.armor);
     expect(noParam.shield).toBe(withOne.shield);
@@ -258,15 +267,15 @@ describe('Task 5.3.2 — getDefenseStats() with bonused regen rates', () => {
 
   test('getDefenseStats_bonusedRegenRates_overrideDefaults', () => {
     const regenRates = { hull: 1.5, armor: 2.0, shield: 1.3 };
-    const result = TechService.getDefenseStats(techCounts, techTree, currentValues, 1.0, regenRates);
+    const result = TechService.getDefenseStats(techCounts, techTree, currentValues, uniform(1.0), regenRates);
     expect(result.hull.regenRate).toBe(1.5);
     expect(result.armor.regenRate).toBe(2.0);
     expect(result.shield.regenRate).toBe(1.3);
   });
 
   test('getDefenseStats_withLevelMultiplier_scalesMaxValues', () => {
-    const base = TechService.getDefenseStats(techCounts, techTree, currentValues, 1.0);
-    const level2 = TechService.getDefenseStats(techCounts, techTree, currentValues, 1.15);
+    const base = TechService.getDefenseStats(techCounts, techTree, currentValues, uniform(1.0));
+    const level2 = TechService.getDefenseStats(techCounts, techTree, currentValues, uniform(1.15));
     expect(level2.hull.max).toBe(Math.round(base.hull.max * 1.15));
     expect(level2.armor.max).toBe(Math.round(base.armor.max * 1.15));
     expect(level2.shield.max).toBe(Math.round(base.shield.max * 1.15));
@@ -274,7 +283,7 @@ describe('Task 5.3.2 — getDefenseStats() with bonused regen rates', () => {
 
   test('getDefenseStats_currentValues_unchanged', () => {
     const regenRates = { hull: 2.0, armor: 2.0, shield: 2.0 };
-    const result = TechService.getDefenseStats(techCounts, techTree, currentValues, 1.15, regenRates);
+    const result = TechService.getDefenseStats(techCounts, techTree, currentValues, uniform(1.15), regenRates);
     expect(result.hull.current).toBe(100);
     expect(result.armor.current).toBe(100);
     expect(result.shield.current).toBe(100);
@@ -349,11 +358,28 @@ describe('Task 5.3.2 — updateDefenseValues() with bonuses', () => {
     user.techCounts = { ...DEFAULT_TECH_COUNTS, ship_hull: 1, kinetic_armor: 1, energy_shield: 1 };
     const bonuses = makeLevel1Bonuses(user);
     bonuses.levelMultiplier = 1.15;
+    bonuses.defenseMultipliers = uniform(1.15);
     bonuses.repairRate = 100;
     bonuses.shieldRechargeRate = 100;
     user.updateDefenseValues(1010, bonuses); // 10s at 100/sec → hits max
     const expectedMaxHull = Math.round(150 * (100 / 100) * 1.15); // 150 * 1.15 = 172.5 → 173 (rounded)
     expect(user.hullCurrent).toBe(expectedMaxHull);
+  });
+
+  test('updateDefenseValues_withShipDefenseBonus_maxDefenseScaledPerStat', () => {
+    // Ship model with +10 % hull and +5 % armor on top of level 2
+    const user = makeUser({ hullCurrent: 0, armorCurrent: 0, shieldCurrent: 0, defenseLastRegen: 1000 });
+    user.techCounts = { ...DEFAULT_TECH_COUNTS, ship_hull: 1, kinetic_armor: 1, energy_shield: 1 };
+    const bonuses = makeLevel1Bonuses(user);
+    bonuses.defenseMultipliers = { hull: 1.15 * 1.1, armor: 1.15 * 1.05, shield: 1.15 };
+    bonuses.repairRate = 1000;
+    bonuses.shieldRechargeRate = 1000;
+    user.updateDefenseValues(1010, bonuses);
+    const max = TechService.calculateMaxDefense(user.techCounts, user.techTree, bonuses.defenseMultipliers);
+    expect(user.hullCurrent).toBe(max.hull);
+    expect(user.armorCurrent).toBe(max.armor);
+    expect(user.shieldCurrent).toBe(max.shield);
+    expect(max.hull).toBe(Math.round(150 * 1.15 * 1.1));
   });
 });
 

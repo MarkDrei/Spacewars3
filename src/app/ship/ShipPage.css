@@ -43,98 +43,18 @@
   border-left: 4px solid var(--primary-green);
 }
 
+.ship-section-heading {
+  margin: 0 0 0.5rem;
+  color: var(--primary-green);
+  text-align: center;
+}
+
 .ship-selection-intro {
   line-height: 1.6;
   margin-bottom: 2rem;
   opacity: 0.9;
   text-align: center;
   font-size: 1.1rem;
-}
-
-.ship-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-
-.ship-card {
-  background-color: #2a2a2a;
-  border-radius: 12px;
-  padding: 1rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-  position: relative;
-  overflow: hidden;
-}
-
-.ship-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--primary-green);
-  box-shadow: 0 8px 20px rgba(102, 187, 106, 0.3);
-}
-
-.ship-card.selected {
-  border-color: var(--primary-green);
-  background-color: #1a3a1a;
-  box-shadow: 0 0 20px rgba(102, 187, 106, 0.5);
-}
-
-.ship-image-container {
-  width: 100%;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #1a1a1a;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-  overflow: hidden;
-}
-
-.ship-image {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  transition: transform 0.3s ease;
-}
-
-.ship-card:hover .ship-image {
-  transform: scale(1.1);
-}
-
-.ship-label {
-  text-align: center;
-  font-weight: bold;
-  color: var(--primary-green);
-  font-size: 1.1rem;
-}
-
-.selected-indicator {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background-color: var(--primary-green);
-  color: #121212;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  font-weight: bold;
-  animation: scaleIn 0.3s ease;
-}
-
-@keyframes scaleIn {
-  from {
-    transform: scale(0);
-  }
-  to {
-    transform: scale(1);
-  }
 }
 
 .loading-message {
@@ -151,22 +71,6 @@
 
   .ship-selection-section {
     padding: 1rem;
-  }
-
-  .ship-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1rem;
-  }
-
-  .ship-image-container {
-    height: 150px;
-  }
-}
-
-@media (max-width: 480px) {
-  .ship-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
   }
 }
 
@@ -577,3 +481,43 @@
   }
 }
 
+
+/* Mission cargo: name and quantity on the slot, texts in the details panel */
+.inv-slot__label {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 3px;
+  overflow: hidden;
+  font-size: 0.65rem;
+  line-height: 1.1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ffe082;
+  pointer-events: none;
+}
+
+.inv-slot__quantity {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  padding: 0 5px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #04202e;
+  background-color: #7fd6ff;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.item-details-text {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  color: #b0bec5;
+}
+
+.item-details-text--hint {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}

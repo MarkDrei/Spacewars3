@@ -4,9 +4,20 @@
 //   - Player level:      levelMultiplier = 1.15^(level - 1)
 //   - Bridge commanders: commanderMultipliers via Commander.calculateBonuses()
 //   - Tech-tree research: getResearchEffectFromTree() / weapon modifier functions
+//   - Active ship model:  shipMultipliers via getShipMultipliers() (src/shared/ships.ts)
 // ---
 
 import type { CommanderStatKey } from '../inventory/Commander';
+import type { ShipStatKey } from '@/shared/ships';
+
+/** Factors applied to the maximum hull, armor and shield values. */
+export interface DefenseMultipliers {
+  hull: number;
+  armor: number;
+  shield: number;
+}
+
+export const NO_DEFENSE_MULTIPLIERS: Readonly<DefenseMultipliers> = { hull: 1, armor: 1, shield: 1 };
 
 /** Base regeneration rate per second used only when bonus data is unavailable. */
 export const BASE_REGEN_RATE = 0.1;
@@ -32,6 +43,15 @@ export interface UserBonuses {
    */
   commanderMultipliers: Record<CommanderStatKey, number>;
 
+  /** Picture id of the ship model whose bonuses apply, or null (no ship, NPC, unknown). */
+  activeShipId: number | null;
+
+  /**
+   * Per-stat multipliers of the active ship model (all keys always present, 1.0 = no bonus).
+   * multiplier = 1 + bonusPercent/100.
+   */
+  shipMultipliers: Record<ShipStatKey, number>;
+
   // ─── Pre-computed final values ───────────────────────────────────────────────
 
   /** getResearchEffect(IronCapacity) × levelMultiplier */
@@ -47,7 +67,13 @@ export interface UserBonuses {
   shieldRechargeRate: number;
 
   /**
-   * getResearchEffect(ShipSpeed) × levelMultiplier × commanderMultipliers.shipSpeed
+   * Factors for the maximum hull, armor and shield values:
+   * levelMultiplier × shipMultipliers.hullStrength / armorStrength / shieldStrength.
+   */
+  defenseMultipliers: DefenseMultipliers;
+
+  /**
+   * getResearchEffect(ShipSpeed) × levelMultiplier × commanderMultipliers.shipSpeed × shipMultipliers.shipSpeed
    * Note: afterburner speed boost is applied dynamically at activation time, not here.
    */
   maxShipSpeed: number;
@@ -60,21 +86,21 @@ export interface UserBonuses {
 
   // ─── Pre-computed weapon factors ─────────────────────────────────────────────
 
-  /** researchDamageMod(projectile) × levelMultiplier × commanderMultipliers.projectileWeaponDamage */
+  /** researchDamageMod(projectile) × levelMultiplier × commanderMultipliers.projectileWeaponDamage × shipMultipliers.projectileWeaponDamage */
   projectileWeaponDamageFactor: number;
 
-  /** researchReloadSpeedMod(projectile) × levelMultiplier × commanderMultipliers.projectileWeaponReloadRate */
+  /** researchReloadSpeedMod(projectile) × levelMultiplier × commanderMultipliers.projectileWeaponReloadRate × shipMultipliers.projectileWeaponReloadRate */
   projectileWeaponReloadFactor: number;
 
-  /** researchAccuracyMod(projectile) × levelMultiplier × commanderMultipliers.projectileWeaponAccuracy */
+  /** researchAccuracyMod(projectile) × levelMultiplier × commanderMultipliers.projectileWeaponAccuracy × shipMultipliers.projectileWeaponAccuracy */
   projectileWeaponAccuracyFactor: number;
 
-  /** researchDamageMod(energy) × levelMultiplier × commanderMultipliers.energyWeaponDamage */
+  /** researchDamageMod(energy) × levelMultiplier × commanderMultipliers.energyWeaponDamage × shipMultipliers.energyWeaponDamage */
   energyWeaponDamageFactor: number;
 
-  /** researchReloadSpeedMod(energy) × levelMultiplier × commanderMultipliers.energyWeaponReloadRate */
+  /** researchReloadSpeedMod(energy) × levelMultiplier × commanderMultipliers.energyWeaponReloadRate × shipMultipliers.energyWeaponReloadRate */
   energyWeaponReloadFactor: number;
 
-  /** researchAccuracyMod(energy) × levelMultiplier × commanderMultipliers.energyWeaponAccuracy */
+  /** researchAccuracyMod(energy) × levelMultiplier × commanderMultipliers.energyWeaponAccuracy × shipMultipliers.energyWeaponAccuracy */
   energyWeaponAccuracyFactor: number;
 }

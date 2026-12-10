@@ -1,47 +1,31 @@
-import { NextResponse } from 'next/server';
-import { promises as fs } from 'fs';
-import path from 'path';
+import { NextRequest, NextResponse } from 'next/server';
+import { getIronSession } from 'iron-session';
+import { createLockContext } from '@markdrei/ironguard-typescript-locks';
+import { sessionOptions, SessionData } from '@/lib/server/session';
+import { handleApiError, requireAuth, ApiError } from '@/lib/server/errors';
+import { USER_LOCK } from '@/lib/server/typedLocks';
+import { UserCache } from '@/lib/server/user/userCache';
+import { getShipViews } from '@/lib/server/ships/ShipService';
 
-// Cache forever; ship images do not change at runtime.
-export const revalidate = false;
+export const dynamic = 'force-dynamic';
 
-let cachedShipIds: number[] | null = null;
-let shipIdsLoadPromise: Promise<number[]> | null = null;
-
-async function loadShipIds(): Promise<number[]> {
-  if (cachedShipIds) {
-    return cachedShipIds;
-  }
-  if (shipIdsLoadPromise) {
-    return shipIdsLoadPromise;
-  }
-
-  shipIdsLoadPromise = (async () => {
-    const publicDir = path.join(process.cwd(), 'public', 'assets', 'images');
-    const files = await fs.readdir(publicDir);
-    const shipIds = files
-      .filter(file => /^ship\d+\.png$/.test(file))
-      .map(file => parseInt(file.replace('ship', '').replace('.png', ''), 10))
-      .sort((a, b) => a - b);
-
-    cachedShipIds = shipIds;
-    return shipIds;
-  })();
-
+/**
+ * GET /api/ships
+ * All ship models with price and the player's status (owned, active), plus the player's iron.
+ */
+export async function GET(request: NextRequest) {
   try {
-    return await shipIdsLoadPromise;
-  } catch (error) {
-    shipIdsLoadPromise = null;
-    throw error;
-  }
-}
+    const session = await getIronSession<SessionData>(request, NextResponse.json({}), sessionOptions);
+    requireAuth(session.userId);
+    const userId = session.userId!;
 
-export async function GET() {
-  try {
-    const shipIds = await loadShipIds();
-    return NextResponse.json({ ships: shipIds });
+    return await createLockContext().useLockWithAcquire(USER_LOCK, async (userContext) => {
+      const user = await UserCache.getInstance2().getUserByIdWithLock(userContext, userId);
+      if (!user) throw new ApiError(404, 'User not found');
+      const { ships, activeShipId } = await getShipViews(userContext, user);
+      return NextResponse.json({ ships, activeShipId, iron: Math.floor(user.iron) });
+    });
   } catch (error) {
-    console.error('[API] Unexpected error:', error);
-    return NextResponse.json({ ships: [], error: 'Internal server error' }, { status: 500 });
+    return handleApiError(error);
   }
 }

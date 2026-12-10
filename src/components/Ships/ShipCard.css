@@ -1,0 +1,161 @@
+.ship-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.ship-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #2a2a2a;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 0;
+}
+
+.ship-card:hover {
+  border-color: #3d5c3e;
+}
+
+.ship-card--active {
+  border-color: var(--primary-green);
+  background-color: #1a3a1a;
+  box-shadow: 0 0 16px rgba(102, 187, 106, 0.4);
+}
+
+.ship-card--locked .ship-card-image img {
+  filter: grayscale(0.7) brightness(0.65);
+}
+
+.ship-card-image {
+  position: relative;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+.ship-card-image img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.ship-card-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 1.1rem;
+}
+
+.ship-card-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ship-card-name {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--primary-green);
+}
+
+.ship-card-tier {
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background-color: #3a3a3a;
+  color: #ddd;
+  white-space: nowrap;
+}
+
+.ship-card-tier--3 { background-color: #2c4a6e; }
+.ship-card-tier--4 { background-color: #5a3a7a; }
+.ship-card-tier--5 { background-color: #7a5a1a; }
+
+.ship-card-bonuses {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.ship-card-bonus {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+  border-bottom: 1px solid #333;
+}
+
+.ship-card-bonus-value {
+  color: var(--primary-green);
+  font-weight: bold;
+}
+
+.ship-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: stretch;
+  text-align: center;
+}
+
+.ship-card-btn {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary-green);
+  color: #121212;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ship-card-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ship-card-status {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.ship-card-status--active {
+  color: var(--primary-green);
+  font-weight: bold;
+  opacity: 1;
+}
+
+.ship-card-status--quest {
+  color: #e0b04a;
+}
+
+.ship-card-price {
+  font-weight: bold;
+}
+
+.ship-card-hint {
+  font-size: 0.8rem;
+  color: #e57373;
+}
+
+@media (max-width: 480px) {
+  .ship-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .ship-card-image {
+    height: 120px;
+  }
+}

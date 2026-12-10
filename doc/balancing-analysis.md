@@ -193,6 +193,89 @@ Certain research combinations create multiplicative effects:
 
 ---
 
+## Ship Models
+
+Every ship picture is a ship model (`src/shared/ships.ts`, requirements in
+[Cap08_Feat003](./functional-requirements.md#cap08_feat003-ship-models)). The flown ship multiplies
+its bonuses into the other bonuses (research × level × commanders × ship).
+
+### Tiers
+
+| Tier | Price (iron) | Bonus budget (sum of all bonuses) | Iron Capacity research needed for the price (without level bonus) |
+| ---- | ------------ | --------------------------------- | ----------------------------------------------------------------- |
+| 0 (starter) | free | 4 % | — |
+| 1 | 4,000 | 6 % | level 1 (5,000) |
+| 2 | 12,000 | 9 % | level 3 (21,800) |
+| 3 | 35,000 | 13 % | level 4 (37,550) |
+| 4 | 90,000 | 18 % | level 7 (114,200) |
+| 5 | 200,000 | 25 % | level 10 (234,950) |
+
+The level multiplier (1.15 per level) also raises the iron storage, so a higher player needs less
+Iron Capacity research. The unit test `shipTiers_mostExpensiveShip_fitsIronCapacityLevel10` keeps the
+top price below the storage of Iron Capacity level 10.
+
+**Rationale**
+
+- Every ship of a tier has the same bonus budget; ships differ only in *what* they improve. A
+  specialised ship (one or two stats) is stronger in its niche than a mixed one.
+- The price grows much faster than the bonus (×2.5–3 per tier for +3–7 percentage points). Compared
+  with the starter ship, a tier 1 ship costs about 2,000 iron per extra percentage point, a tier 5 ship
+  about 9,500. Commanders cost 5,000 iron per percentage point (`commanderBuyPrice`) but stack on the
+  bridge; research stays the main source of strength (e.g. Ship Speed level 2 = +20 % for 500 iron).
+- A tier 5 ship (+25 % on its stats) is worth about 1.5 player levels (1.15^1.5 ≈ 1.23) on those
+  stats — noticeable, but not decisive against a higher-level opponent.
+- Mission ships use the budgets of tiers 3–5 with combinations the shipyard does not sell.
+- Bonuses are only positive: no ship is worse than another in any stat.
+
+### All ship models
+
+The stats follow the look of the picture: bulky or armoured ships improve hull, armor or shield,
+slim ones speed, ships with many guns projectile weapons, glowing/crystalline ones energy weapons.
+
+| Tier | Picture | Name | Source | Price | Bonuses (%) | Look |
+| ---- | ------- | ---- | ------ | ----- | ----------- | ---- |
+| 0 | ship1 | Kestrel | starter | — | energy damage +2, shield +2 | blue, slim, cyan glow |
+| 0 | ship2 | Ember | starter | — | speed +4 | small orange arrow |
+| 0 | ship3 | Warden | starter | — | hull +2, armor +2 | green, armoured nose |
+| 0 | ship4 | Lancer | starter | — | proj. damage +2, proj. accuracy +2 | slim, two guns |
+| 1 | ship5 | Halcyon | shop | 4,000 | shield +3, energy accuracy +3 | clean white, antennas |
+| 1 | ship12 | Needle | shop | 4,000 | speed +6 | very thin racer |
+| 1 | ship26 | Sentinel | shop | 4,000 | hull +3, armor +3 | long, robust |
+| 1 | ship29 | Hornet | shop | 4,000 | proj. damage +3, proj. reload +3 | gold, missile racks |
+| 2 | ship8 | Shade | shop | 12,000 | speed +6, energy accuracy +3 | dark stealth wedge |
+| 2 | ship10 | Falcon | shop | 12,000 | proj. reload +5, proj. damage +4 | white/red, gun pods |
+| 2 | ship21 | Prospector | shop | 12,000 | hull +5, speed +4 | pale gold, four engines |
+| 2 | ship22 | Sunstreak | shop | 12,000 | speed +9 | yellow delta, two engines |
+| 2 | ship25 | Aegis | shop | 12,000 | shield +5, energy damage +4 | white, central orb |
+| 2 | ship31 | Twinfang | shop | 12,000 | proj. damage +5, proj. reload +4 | twin booms, gun cluster |
+| 3 | ship6 | Wraith | shop | 35,000 | energy damage +7, energy reload +6 | purple crystal hull |
+| 3 | ship7 | Reaver | shop | 35,000 | proj. damage +7, proj. reload +6 | black/red, glowing engines |
+| 3 | ship9 | Ironclad | shop | 35,000 | armor +7, proj. damage +6 | brown armoured gunship |
+| 3 | ship15 | Comet | shop | 35,000 | speed +9, shield +4 | sleek blue/orange racer |
+| 3 | ship18 | Longbow | shop | 35,000 | proj. accuracy +8, proj. damage +5 | long barrel (railgun) |
+| 3 | ship32 | Hellfire | shop | 35,000 | proj. damage +8, proj. reload +5 | twin booms, rocket cluster |
+| 3 | ship34 | Wanderer | mission `c2_lost_and_found` | — | speed +5, shield +4, energy damage +4 | odd explorer with solar sail |
+| 4 | ship11 | Valkyrie | shop | 90,000 | proj. damage +7, proj. reload +6, hull +5 | large white/red gunship |
+| 4 | ship19 | Arclight | shop | 90,000 | energy damage +7, energy reload +6, energy accuracy +5 | dark, cyan energy lines |
+| 4 | ship20 | Thunderbolt | shop | 90,000 | speed +8, proj. damage +5, hull +5 | heavy yellow, four big engines |
+| 4 | ship24 | Paladin | shop | 90,000 | speed +7, energy damage +6, shield +5 | sharp white/red, blue thrusters |
+| 4 | ship28 | Hammerhead | shop | 90,000 | proj. damage +6, proj. reload +6, speed +6 | wide wings, missile racks |
+| 4 | ship33 | Specter | mission `c3_rogue_signals` | — | energy damage +7, energy reload +6, shield +5 | teal/purple alien crystal |
+| 5 | ship14 | Citadel | shop | 200,000 | proj. damage +10, proj. reload +8, armor +7 | four heavy turrets |
+| 5 | ship16 | Leviathan | shop | 200,000 | hull +10, armor +10, shield +5 | massive dark hull, four engines |
+| 5 | ship17 | Serpent | mission `c4_head_of_the_serpent` | — | proj. damage +9, armor +8, hull +8 | black/red heavy warship |
+| 5 | ship27 | Seraph | shop | 200,000 | speed +12, energy damage +7, energy accuracy +6 | spiky interceptor |
+
+### Open balancing decisions
+
+1. **Prices and budgets** are first proposals and are not yet tested in play.
+2. **No ship sale**: a bought ship cannot be sold back.
+3. **Mission ships at tier 5**: the Serpent (reward of chapter 4, player level ≥ 3) gives a tier 5
+   budget to players who could not afford a 200,000 iron ship yet.
+4. **Switching** is free and possible at any time outside battles (also far away from a starbase).
+
+---
+
 ## Data Generation
 
 To regenerate all balancing charts and data:

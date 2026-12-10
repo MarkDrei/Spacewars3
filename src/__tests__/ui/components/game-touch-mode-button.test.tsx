@@ -43,15 +43,20 @@ vi.mock('@/lib/client/services/shipStatsService', () => ({
   getShipStats: vi.fn(),
 }));
 
-vi.mock('next/navigation', () => ({
-  useRouter: vi.fn(() => ({ push: vi.fn() })),
-}));
+vi.mock('next/navigation', () => {
+  // Stable router like the real hook
+  const router = { push: vi.fn() };
+  return { useRouter: vi.fn(() => router) };
+});
 
 // Mock next-intl so components using useTranslations work without a provider
 vi.mock('next-intl', async () => {
   const { default: en } = await import('../../../locales/en.json');
+  // One stable function per namespace, like the real hook (a new function per render would re-run effects)
+  const cache = new Map<string, unknown>();
   return {
     useTranslations: (namespace: string) => {
+      if (cache.has(namespace)) return cache.get(namespace);
       const t = (key: string, params?: Record<string, string | number>) => {
         const ns = (en as unknown as Record<string, Record<string, string>>)[namespace] ?? {};
         let value: string = ns[key] ?? key;
@@ -66,6 +71,7 @@ vi.mock('next-intl', async () => {
         const ns = (en as unknown as Record<string, Record<string, string>>)[namespace] ?? {};
         return ns[key] ?? key;
       };
+      cache.set(namespace, t);
       return t;
     },
     useLocale: () => 'en',
@@ -73,6 +79,8 @@ vi.mock('next-intl', async () => {
 });
 
 import { initGame } from '@/lib/client/game/Game';
+import { useWorldData } from '@/lib/client/hooks/useWorldData';
+import type { WorldData } from '@shared/types/gameTypes';
 import { getShipStats } from '@/lib/client/services/shipStatsService';
 import { userStatsService, UserStatsResponse } from '@/lib/client/services/userStatsService';
 import type { ShipStatsResponse } from '@/lib/client/services/shipStatsService';
@@ -117,6 +125,7 @@ const makeMockGame = () => ({
   setTeleportClickMode: vi.fn(),
   setAttackClickMode: vi.fn(),
   setPlayerLevel: vi.fn(),
+  setAfterburnerActive: vi.fn(),
   setMobileInteractionMode: vi.fn(),
   setMobileInfoMode: vi.fn(),
   updateCanvasStrings: vi.fn(),
@@ -238,5 +247,32 @@ describe('GamePageClient mobile tap mode button', () => {
     await waitFor(() => {
       expect(screen.getByTitle('Tap mode: info')).toBeDefined();
     });
+  });
+  it('gameInit_worldAlreadyLoaded_handsWorldToGameWithoutWaitingForNextPoll', async () => {
+    // The world arrives before the game exists (the game is created in the next animation frame).
+    // It must still reach the game at once, not only with the next world poll seconds later.
+    const worldData = { worldSize: { width: 5000, height: 5000 }, spaceObjects: [], currentTime: 0 } as unknown as WorldData;
+    vi.mocked(useWorldData).mockReturnValue({ worldData, isLoading: false, error: null, refetch: vi.fn(), lastUpdateTime: 0 });
+    const mockGame = {
+      ...makeMockGame(),
+      updateWorldData: vi.fn(),
+      setRefetchFunction: vi.fn(),
+      setNavigationCallback: vi.fn(),
+      setAttackSuccessCallback: vi.fn(),
+      setAttackFailedCallback: vi.fn(),
+      setHarvestCallback: vi.fn(),
+      setTeleportClickCallback: vi.fn(),
+      setStarbaseEntryCallback: vi.fn(),
+      setContactHailCallback: vi.fn(),
+      getWorld: vi.fn(() => ({ getShip: () => null })),
+    };
+    vi.mocked(initGame).mockReturnValue(mockGame as never);
+
+    render(<GamePageClient auth={defaultAuth} />);
+
+    await waitFor(() => {
+      expect(mockGame.updateWorldData).toHaveBeenCalledWith(worldData, defaultAuth.shipId);
+    });
+    expect(mockGame.setStarbaseEntryCallback).toHaveBeenCalled();
   });
 });

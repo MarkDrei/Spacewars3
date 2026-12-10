@@ -19,7 +19,7 @@ Spacewars is a browser-based game where players navigate a spaceship in a 2D tor
 
 ## Technical Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Frontend**: TypeScript, React, HTML5 Canvas
 - **Backend**: Next.js API Routes, PostgreSQL, bcrypt authentication
 - **Session Management**: iron-session with HTTP-only cookies
@@ -56,11 +56,11 @@ All routes live under `src/app/api/` (46 in total).
 | Area | Endpoints |
 | ---- | --------- |
 | Auth & account | `POST /login`, `POST /logout`, `POST /register`, `GET /verify-email`, `POST /forgot-password`, `POST /reset-password`, `POST /change-password`, `GET /session`, `POST /set-locale` |
-| World & ships | `GET /world`, `GET /ships`, `GET /ship-stats`, `GET\|POST /update-ship-picture`, `POST /navigate`, `POST /harvest`, `POST /teleport`, `POST /afterburner` |
+| World & ships | `GET /world`, `GET /ships`, `POST /ships/select`, `GET /ship-stats`, `POST /navigate`, `POST /harvest`, `POST /teleport`, `POST /afterburner` |
 | Battle | `POST /attack`, `GET /battle-status`, `GET /user-battles` |
 | Research & building | `GET /techtree`, `GET /tech-catalog`, `POST /trigger-research`, `POST /build-item`, `GET /build-status`, `POST /complete-build`, `POST /abort-build-queue` |
 | Inventory & bridge | `GET\|DELETE /inventory`, `POST /inventory/move`, `POST /inventory/reorder`, `GET\|DELETE /bridge`, `POST /bridge/move`, `POST /bridge/reorder`, `POST /bridge/transfer`, `POST /bridge/transfer/auto` |
-| Starbase | `GET /starbase/shop`, `POST /starbase/buy`, `POST /starbase/sell` |
+| Starbase | `GET /starbase/shop`, `POST /starbase/buy`, `POST /starbase/sell`, `POST /starbase/buy-ship` |
 | Messages & stats | `GET /messages`, `POST /messages/mark-read`, `POST /messages/summarize`, `GET /leaderboard`, `GET /statistics`, `GET /user-stats` |
 | Admin | `GET /admin/database`, `POST /admin/spawn-objects`, `GET\|POST /admin/time-multiplier` |
 
@@ -149,7 +149,7 @@ This project is configured for GitHub Codespaces development:
 
 The Codespace includes:
 
-- Node.js 20 LTS
+- Node.js 24 LTS
 - Git and Bash
 - Pre-configured VSCode extensions (ESLint, Prettier, Tailwind CSS)
 - Automatic dependency installation
@@ -209,7 +209,7 @@ npm run test
 | `POSTGRES_TEST_HOST` | Test DB host           | `localhost`                        |
 | `POSTGRES_TEST_PORT` | Test DB port           | `5432`                             |
 | `POSTGRES_TEST_DB`   | Test database name     | `spacewars_test`                   |
-| `SESSION_SECRET`     | Session encryption key | -                                  |
+| `SESSION_SECRET`     | Session encryption key (production: required, at least 32 random characters) | -            |
 
 **Note**: Copy `.env.example` to `.env` for local development outside devcontainer.
 
@@ -313,7 +313,7 @@ docker run -p 3000:3000 \
 Required for production:
 
 - `NODE_ENV`: `production`
-- `SESSION_SECRET`: Random secret for session encryption
+- `SESSION_SECRET`: Random secret for session encryption, at least 32 characters (e.g. `openssl rand -base64 48`); the server refuses to start in production without it
 - `POSTGRES_HOST`: PostgreSQL host
 - `POSTGRES_PORT`: PostgreSQL port (default: 5432)
 - `POSTGRES_DB`: Database name
