@@ -105,6 +105,9 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
   const t = useTranslations('game');
   const tQuests = useTranslations('quests');
   const gameInitializedRef = useRef(false);
+  // Set once the Game instance exists: the effects that hand world data and callbacks to the game
+  // run again, so the already loaded world is drawn at once instead of after the next poll.
+  const [gameReady, setGameReady] = useState(false);
   const gameInstanceRef = useRef<Game | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
@@ -408,12 +411,14 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
         if (canvasRef.current) {
           initializeGame();
           gameInitializedRef.current = true;
+          setGameReady(true);
         } else {
           // Retry once if canvas not immediately available
           retryInitializeFrame = requestAnimationFrame(() => {
             if (canvasRef.current) {
               initializeGame();
               gameInitializedRef.current = true;
+              setGameReady(true);
             } else {
               console.error('Game canvas not found after retry');
             }
@@ -444,7 +449,7 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
     if (gameInstanceRef.current) {
       gameInstanceRef.current.setAfterburnerActive(afterburnerStatus?.isActive ?? false);
     }
-  }, [afterburnerStatus?.isActive]);
+  }, [gameReady, afterburnerStatus?.isActive]);
 
   const updateInputFieldsFromShip = (navigation?: Pick<NavigateResponse, 'angle' | 'speed'>) => {
     if (navigation) {
@@ -487,7 +492,7 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
       // Set the hail callback to open the conversation with a mission contact
       gameInstanceRef.current.setContactHailCallback(openMissions);
     }
-  }, [worldData, auth.shipId, refetch, handleAttackSuccess, handleAttackFailed, handleHarvestResult, handleCanvasTeleport, handleStarbaseEntry, openMissions]);
+  }, [gameReady, worldData, auth.shipId, refetch, handleAttackSuccess, handleAttackFailed, handleHarvestResult, handleCanvasTeleport, handleStarbaseEntry, openMissions]);
 
   // Initialize input fields with current ship state only once when game starts
   useEffect(() => {
@@ -498,7 +503,7 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
         setSpeedInput(ship.getSpeed().toFixed(1));
       }
     }
-  }, [worldData, auth.shipId, angleInput, speedInput]);
+  }, [gameReady, worldData, auth.shipId, angleInput, speedInput]);
 
 
   const handleSpeedSliderChange = (rawValue: string) => {
@@ -647,7 +652,7 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
     if (gameInstanceRef.current) {
       gameInstanceRef.current.setPlayerLevel(playerLevel);
     }
-  }, [playerLevel]);
+  }, [gameReady, playerLevel]);
 
   // Sync zoom with game instance
   useEffect(() => {

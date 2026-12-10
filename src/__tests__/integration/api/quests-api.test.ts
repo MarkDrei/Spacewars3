@@ -162,10 +162,19 @@ describe('Missions (API with database)', () => {
       expect((await overviewOf(cookie)).state.quests.c1_first_haul).toMatchObject({ status: 'active', progress: [3] });
 
       // Report: reward is paid, follow-up missions become available
-      await setIron(userId, 1000);
-      const before = await xpAndIron(userId);
-      const reported = await questAction(cookie, { action: 'report', questId: 'c1_first_haul', contactId: 'vess' });
-      const after = await xpAndIron(userId);
+      // Fixed clock: iron production must not add anything between the two readings
+      vi.useFakeTimers({ toFake: ['Date'] });
+      let before: Awaited<ReturnType<typeof xpAndIron>>;
+      let after: Awaited<ReturnType<typeof xpAndIron>>;
+      let reported: Awaited<ReturnType<typeof questAction>>;
+      try {
+        await setIron(userId, 1000);
+        before = await xpAndIron(userId);
+        reported = await questAction(cookie, { action: 'report', questId: 'c1_first_haul', contactId: 'vess' });
+        after = await xpAndIron(userId);
+      } finally {
+        vi.useRealTimers();
+      }
 
       expect(reported.status).toBe(200);
       expect(reported.data.notifications).toContainEqual({

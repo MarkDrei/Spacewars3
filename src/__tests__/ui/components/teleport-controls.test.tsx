@@ -109,6 +109,7 @@ const makeMockGame = () => ({
   setTeleportClickMode: vi.fn(),
   setAttackClickMode: vi.fn(),
   setPlayerLevel: vi.fn(),
+  setAfterburnerActive: vi.fn(),
   setMobileInteractionMode: vi.fn(),
   setMobileInfoMode: vi.fn(),
   updateCanvasStrings: vi.fn(),
