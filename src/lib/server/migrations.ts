@@ -3,7 +3,7 @@
 // ---
 
 import { DatabaseConnection } from './database';
-import { CREATE_QUEST_PROGRESS_TABLE, LOOKUP_INDEXES, createLookupIndexStatement, MIGRATE_ADD_PICTURE_ID, MIGRATE_ADD_TELEPORT_CHARGES, MIGRATE_ADD_EMAIL, MIGRATE_ADD_PASSWORD_RESET, MIGRATE_ADD_PREFERRED_LOCALE } from './schema';
+import { CREATE_QUEST_PROGRESS_TABLE, CREATE_USER_SHIPS_TABLE, LOOKUP_INDEXES, createLookupIndexStatement, MIGRATE_ADD_PICTURE_ID, MIGRATE_ADD_TELEPORT_CHARGES, MIGRATE_ADD_EMAIL, MIGRATE_ADD_PASSWORD_RESET, MIGRATE_ADD_PREFERRED_LOCALE } from './schema';
 
 export interface Migration {
   version: number;
@@ -233,6 +233,16 @@ export const migrations: Migration[] = [
     down: [
       'DROP TABLE IF EXISTS quest_progress'
     ]
+  },
+  {
+    version: 20,
+    name: 'add_user_ships_table',
+    up: [
+      CREATE_USER_SHIPS_TABLE
+    ],
+    down: [
+      'DROP TABLE IF EXISTS user_ships'
+    ]
   }
 ];
 
@@ -368,6 +378,8 @@ export async function applyTechMigrations(db: DatabaseConnection): Promise<void>
   await applyPreferredLocaleMigration(db);
   // Apply quest_progress table migration
   await applyQuestProgressMigration(db);
+  // Apply user_ships table migration
+  await applyUserShipsMigration(db);
   // Create missing lookup indexes (after all tables and columns exist)
   await applyLookupIndexMigration(db);
 }
@@ -390,6 +402,27 @@ export async function applyQuestProgressMigration(db: DatabaseConnection): Promi
     console.log('✅ quest_progress table migration completed');
   } catch (error) {
     console.error('❌ Error applying quest_progress migration:', error);
+  }
+}
+
+/**
+ * Creates the user_ships table on databases that were set up before ships could be acquired.
+ */
+export async function applyUserShipsMigration(db: DatabaseConnection): Promise<void> {
+  try {
+    if (await tableExists(db, 'user_ships')) return;
+
+    const migration = migrations.find(m => m.name === 'add_user_ships_table');
+    if (!migration) {
+      console.error('❌ user_ships migration not found');
+      return;
+    }
+    for (const statement of migration.up) {
+      await runMigrationStatement(db, statement);
+    }
+    console.log('✅ user_ships table migration completed');
+  } catch (error) {
+    console.error('❌ Error applying user_ships migration:', error);
   }
 }
 

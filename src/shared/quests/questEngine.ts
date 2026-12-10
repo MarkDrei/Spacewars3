@@ -6,6 +6,7 @@
 import { LOCATIONS, LOCATION_DISCOVERY_XP, type LocationId } from './locations';
 import { HOSTILE_ARCHETYPES, type ContactId, type HostileArchetypeId } from './npcArchetypes';
 import { ACHIEVEMENTS, CARGO, QUESTS, STORY_CHAPTERS, getCargo, getQuest } from './questDefinitions';
+import { getQuestRewardShip } from '../ships';
 import {
   QuestRuleError,
   type CargoHold,
@@ -161,7 +162,7 @@ function begin(state: PlayerQuestState, ctx: QuestContext): Working {
   return {
     state: structuredClone(state),
     cargo: { counts: { ...ctx.cargo.counts }, freeSlots: ctx.cargo.freeSlots },
-    effects: { xp: 0, iron: 0, commanders: 0, cargoAdd: [], cargoRemove: [], notifications: [] },
+    effects: { xp: 0, iron: 0, commanders: 0, ships: [], cargoAdd: [], cargoRemove: [], notifications: [] },
     ctx,
     changed: false,
   };
@@ -271,6 +272,12 @@ function completeQuest(w: Working, quest: QuestDefinition, progress: QuestProgre
     iron: quest.rewards.iron,
     commander: quest.rewards.commander === true,
   });
+  // Mission ships are given on the first completion only (they are never repeatable missions)
+  const ship = getQuestRewardShip(quest.id);
+  if (ship && progress.completions === 1) {
+    w.effects.ships.push(ship.id);
+    w.effects.notifications.push({ kind: 'shipReceived', questId: quest.id, shipId: ship.id });
+  }
 
   if (progress.completions === 1) incrementCounter(w, 'questsCompleted');
   if (quest.repeatable) incrementCounter(w, 'contractsCompleted');

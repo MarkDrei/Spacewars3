@@ -139,6 +139,19 @@ CREATE TABLE IF NOT EXISTS quest_progress (
 )`;
 
 /**
+ * Ship models a player has acquired (bought at a starbase or received as a mission reward).
+ * Starter ships are available to everyone and are not stored. `ship_id` is the picture id of
+ * the model (see `src/shared/ships.ts`).
+ */
+export const CREATE_USER_SHIPS_TABLE = `
+CREATE TABLE IF NOT EXISTS user_ships (
+  user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  ship_id INTEGER NOT NULL,
+  acquired_at BIGINT NOT NULL,
+  PRIMARY KEY (user_id, ship_id)
+)`;
+
+/**
  * Indexes for the per-player lookups that no primary key covers. Without them every such query
  * reads the whole table, and `messages` and `battles` grow with every played hour.
  *
@@ -169,6 +182,7 @@ export const CREATE_TABLES = [
   CREATE_INVENTORIES_TABLE,
   CREATE_USER_EVENTS_TABLE,
   CREATE_QUEST_PROGRESS_TABLE,
+  CREATE_USER_SHIPS_TABLE,
   ...LOOKUP_INDEXES.map(createLookupIndexStatement),
 ];
 

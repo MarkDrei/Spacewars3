@@ -157,6 +157,8 @@ export type QuestNotification =
   /** `stage` is the index of the stage that starts now (as in `QuestProgress.stage`). */
   | { kind: 'stageAdvanced'; questId: string; stage: number }
   | { kind: 'questCompleted'; questId: string; xp: number; iron: number; commander: boolean }
+  /** The mission's ship (see `src/shared/ships.ts`) was added to the player's hangar. */
+  | { kind: 'shipReceived'; questId: string; shipId: number }
   | { kind: 'cargoFound'; cargoId: string; current: number; required: number }
   | { kind: 'cargoHoldFull'; cargoId: string }
   | { kind: 'locationDiscovered'; locationId: LocationId; xp: number }
@@ -167,6 +169,8 @@ export interface QuestEffects {
   iron: number;
   /** Number of random commanders to add to the inventory. */
   commanders: number;
+  /** Ship models (picture ids) the player receives. */
+  ships: number[];
   cargoAdd: CargoStack[];
   cargoRemove: CargoStack[];
   notifications: QuestNotification[];

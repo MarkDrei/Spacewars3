@@ -126,3 +126,14 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+.starbase-shipyard {
+  border-left-color: #e0b04a;
+  margin-top: 1.5rem;
+}
+
+.starbase-shipyard-intro {
+  margin: 0 0 0.5rem;
+  opacity: 0.85;
+  line-height: 1.5;
+}

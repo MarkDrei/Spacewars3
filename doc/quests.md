@@ -24,7 +24,7 @@ The game has 19 missions: 14 story missions in 4 chapters, 2 side missions and 3
 - **Mission cargo** lies in the ship inventory, one stack (one slot) per cargo type. It is either handed over by a contact or found while the step that asks for it is active. It cannot be discarded or sold, is handed over when the step is reported and is removed when the mission is abandoned. If the inventory is full, a find is lost and the player is told to free a slot.
 - **Locations** are visited by flying within their radius while the game page is open (the check runs with the regular world update, not while the player is in a battle).
 - Visiting a location for the first time discovers it and is worth 25 XP, with or without a mission.
-- **Rewards** are paid when the last step is reported: XP, iron (limited by the iron storage capacity — iron above the capacity is lost) and sometimes a random commander, which needs a free inventory slot at that moment.
+- **Rewards** are paid when the last step is reported: XP, iron (limited by the iron storage capacity — iron above the capacity is lost), sometimes a random commander, which needs a free inventory slot at that moment, and for three missions a ship that cannot be bought (it goes to the hangar on the first completion).
 - **Abandoning** an active mission deletes its progress and its cargo. It can be accepted again from its giver.
 - **Contracts** are repeatable: after completion they are on offer again.
 - **Hostile ships** exist once per player; other players do not see or fight them. Aggressive ships open fire on a player ship that comes within their attack range, but only while the current step of one of the player's active missions targets their kind (a defeat objective for that kind, or cargo that this kind drops). Without such a mission they never attack first. Attacks only happen while the player has the game page open. After every battle against an NPC ship the player is safe from ambushes for 90 seconds. A player who loses against an NPC ship loses all iron aboard.
@@ -119,14 +119,14 @@ In an order in which they can be played. The checkbox column is for a manual tes
 | ☐ | [Pirate Trouble](#c1_pirate_trouble) | Story, chapter 1 | Quartermaster Vess | First Haul | 1 | 300 XP, 1500 iron |
 | ☐ | [Dispatch to Meridian](#c1_dispatch_to_meridian) | Story, chapter 1 | Quartermaster Vess | Salvage Rights, Pirate Trouble | 1 | 250 XP, 500 iron |
 | ☐ | [Charting the Dark](#c2_charting_the_dark) | Story, chapter 2 | Professor Quill | Dispatch to Meridian | 1 | 350 XP, 1000 iron |
-| ☐ | [Lost and Found](#c2_lost_and_found) | Story, chapter 2 | Professor Quill | Dispatch to Meridian | 1 | 300 XP, 800 iron |
+| ☐ | [Lost and Found](#c2_lost_and_found) | Story, chapter 2 | Professor Quill | Dispatch to Meridian | 1 | 300 XP, 800 iron, the ship Wanderer (tier 3) |
 | ☐ | [Voices of the Dead](#c2_voices_of_the_dead) | Story, chapter 2 | Professor Quill | Charting the Dark | 2 | 450 XP, 1500 iron |
 | ☐ | [The Trail](#c2_the_trail) | Story, chapter 2 | Professor Quill | Voices of the Dead, Lost and Found | 2 | 500 XP, 1500 iron |
 | ☐ | [Thin the Herd](#c3_thin_the_herd) | Story, chapter 3 | Captain Halden | The Trail, level 2 | 1 | 500 XP, 3000 iron |
 | ☐ | [Colours of the Horde](#c3_colours_of_the_horde) | Story, chapter 3 | Captain Halden | Thin the Herd | 1 | 600 XP, 4000 iron |
-| ☐ | [Rogue Signals](#c3_rogue_signals) | Story, chapter 3 | Captain Halden | Thin the Herd | 1 | 500 XP, 2500 iron |
+| ☐ | [Rogue Signals](#c3_rogue_signals) | Story, chapter 3 | Captain Halden | Thin the Herd | 1 | 500 XP, 2500 iron, the ship Specter (tier 4) |
 | ☐ | [War Council](#c4_war_council) | Story, chapter 4 | Captain Halden | Colours of the Horde, Rogue Signals, level 3 | 3 | 400 XP, 2000 iron |
-| ☐ | [Head of the Serpent](#c4_head_of_the_serpent) | Story, chapter 4 | Captain Halden | War Council | 1 | 1500 XP, 10000 iron, a random commander |
+| ☐ | [Head of the Serpent](#c4_head_of_the_serpent) | Story, chapter 4 | Captain Halden | War Council | 1 | 1500 XP, 10000 iron, a random commander, the ship Serpent (tier 5) |
 | ☐ | [A Quiet Sky](#c4_a_quiet_sky) | Story, chapter 4 | Quartermaster Vess | Head of the Serpent | 1 | 500 XP, 3000 iron |
 | ☐ | [Tam’s Ore](#side_tams_ore) | Side mission | Old Tam | — | 1 | 300 XP, 1200 iron |
 | ☐ | [Tam’s Stash](#side_tams_stash) | Side mission | Old Tam | Tam’s Ore | 3 | 350 XP, a random commander |
@@ -134,7 +134,7 @@ In an order in which they can be played. The checkbox column is for a manual tes
 | ☐ | [Contract: Search and Rescue](#contract_search_and_rescue) | Contract (repeatable) | Professor Quill | Lost and Found | 1 | 150 XP, 500 iron |
 | ☐ | [Contract: Standing Bounty](#contract_standing_bounty) | Contract (repeatable) | Captain Halden | Thin the Herd | 1 | 250 XP, 2500 iron |
 
-Total of all missions completed once: 7650 XP and 37400 iron, plus 2 commanders.
+Total of all missions completed once: 7650 XP and 37400 iron, plus 2 commanders and 3 ships.
 
 ## 4. The sector
 
@@ -350,7 +350,7 @@ Completion: *Splendid data! The Drift is harmless — beautiful, but harmless. T
 | Offered by | Professor Quill — RV Meridian Lantern, near Meridian Observatory (900, 1100) |
 | Requires | Dispatch to Meridian (`c1_dispatch_to_meridian`) |
 | Unlocks | The Trail, Contract: Search and Rescue |
-| Reward | 300 XP, 800 iron |
+| Reward | 300 XP, 800 iron, the ship Wanderer (tier 3) |
 
 Offer: *Every week another crew ends up in an escape pod. They are the only witnesses we have. Recover two pods and bring me what the survivors saw.*
 
@@ -366,7 +366,7 @@ Completion: *They all tell the same story: ships with red prows, striking from t
 | --- | --- | --- | --- |
 | 1 | Fly within 500 of the RV Meridian Lantern, hail Professor Quill and accept the mission | Force accept | Message “📜 Mission accepted: **Lost and Found**” |
 | 2 | Step 1: Recover escape pods ×2 | Fulfil step | Message “📜 **Lost and Found**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Lost and Found**! Reward: 300 XP and 800 iron.”<br/>Now on offer (if their other requirements are met): The Trail, Contract: Search and Rescue |
+| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Lost and Found**! Reward: 300 XP and 800 iron.”<br/>Message “🚀 New ship for **Lost and Found**: the **Wanderer** is waiting in your hangar. Switch to it on the Ship page.”<br/>Hangar: + Wanderer (Ship page)<br/>Now on offer (if their other requirements are met): The Trail, Contract: Search and Rescue |
 
 <a id="c2_voices_of_the_dead"></a>
 
@@ -501,7 +501,7 @@ Completion: *Krag’s own colours. Each of these opens a door in their comm netw
 | Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
 | Requires | Thin the Herd (`c3_thin_the_herd`) |
 | Unlocks | War Council |
-| Reward | 500 XP, 2500 iron |
+| Reward | 500 XP, 2500 iron, the ship Specter (tier 4) |
 | Mission cargo | Drone Core: Dropped by: Rogue Sentry Drone (100% chance each). |
 
 Offer: *The sentry drones of the Anvil Graveyard have started relaying for the Horde. Quill believes their cores can be turned against them. Take down drones and bring two cores to the professor. Be careful: as soon as you hunt them, they attack on sight.*
@@ -518,7 +518,7 @@ Completion: *Intact cores! With these I can read the patrol schedule of the Hord
 | --- | --- | --- | --- |
 | 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **Rogue Signals**” |
 | 2 | Step 1: Have aboard: Drone Core ×2 — Dropped by: Rogue Sentry Drone (100% chance each). | Fulfil step | Message “📜 **Rogue Signals**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Rogue Signals**! Reward: 500 XP and 2500 iron.”<br/>Inventory: − 2× Drone Core<br/>Now on offer (if their other requirements are met): War Council |
+| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Rogue Signals**! Reward: 500 XP and 2500 iron.”<br/>Message “🚀 New ship for **Rogue Signals**: the **Specter** is waiting in your hangar. Switch to it on the Ship page.”<br/>Inventory: − 2× Drone Core<br/>Hangar: + Specter (Ship page)<br/>Now on offer (if their other requirements are met): War Council |
 
 ### Chapter 4 — Breaking the Horde
 
@@ -566,7 +566,7 @@ Completion: *Station and Observatory are both in. Then it is decided: we cut off
 | Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
 | Requires | War Council (`c4_war_council`) |
 | Unlocks | A Quiet Sky |
-| Reward | 1500 XP, 10000 iron, a random commander |
+| Reward | 1500 XP, 10000 iron, a random commander, the ship Serpent (tier 5) |
 | Mission cargo | Warlord’s Cipher: Dropped by: Warlord Krag (100% chance each). |
 
 Offer: *Warlord Krag has come out of hiding. His flagship circles the centre of Horde’s Reach, inside the marauder patrols. Destroy it and bring me his command cipher — without it the Horde falls apart.*
@@ -583,7 +583,7 @@ Completion: *Krag’s cipher. Without it the clans cannot talk to each other, an
 | --- | --- | --- | --- |
 | 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **Head of the Serpent**” |
 | 2 | Step 1: Defeat: Warlord Krag ×1 — circles Horde’s Reach (2900, 1300) at a distance of 150, never attacks first; Have aboard: Warlord’s Cipher ×1 — Dropped by: Warlord Krag (100% chance each). | Fulfil step | Message “📜 **Head of the Serpent**: objectives fulfilled. Report to **Captain Halden**.” |
-| 3 | Step 1: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **Head of the Serpent**! Reward: 1500 XP, 10000 iron and a new commander.”<br/>Inventory: − 1× Warlord’s Cipher<br/>Inventory: + a random commander (needs a free slot)<br/>Now on offer (if their other requirements are met): A Quiet Sky |
+| 3 | Step 1: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **Head of the Serpent**! Reward: 1500 XP, 10000 iron and a new commander.”<br/>Message “🚀 New ship for **Head of the Serpent**: the **Serpent** is waiting in your hangar. Switch to it on the Ship page.”<br/>Inventory: − 1× Warlord’s Cipher<br/>Inventory: + a random commander (needs a free slot)<br/>Hangar: + Serpent (Ship page)<br/>Now on offer (if their other requirements are met): A Quiet Sky |
 
 <a id="c4_a_quiet_sky"></a>
 

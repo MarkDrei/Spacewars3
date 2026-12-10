@@ -7,6 +7,7 @@ import { MessageCache } from '../messages/MessageCache';
 import { TechTree, ResearchType, getResearchEffectFromTree } from './techtree';
 import { TimeMultiplierService } from '../timeMultiplier';
 import { UserBonusCache } from '../bonus/UserBonusCache';
+import { DefenseMultipliers, NO_DEFENSE_MULTIPLIERS } from '../bonus/userBonusTypes';
 import { getServerT } from '../i18n/serverTranslations';
 
 export class TechService {
@@ -397,10 +398,10 @@ export class TechService {
     }
 
     /**
-     * Calculate max defense values including research factors and optional level multiplier.
-     * @param levelMultiplier Optional level multiplier (1.15^(level-1)). Defaults to 1.0.
+     * Calculate max defense values including research factors and optional multipliers
+     * (level and ship model, see `UserBonuses.defenseMultipliers`). Defaults to no multiplier.
      */
-    static calculateMaxDefense(techCounts: TechCounts, techTree: TechTree, levelMultiplier: number = 1.0): { hull: number; armor: number; shield: number } {
+    static calculateMaxDefense(techCounts: TechCounts, techTree: TechTree, multipliers: DefenseMultipliers = NO_DEFENSE_MULTIPLIERS): { hull: number; armor: number; shield: number } {
         const stackedBase = TechFactory.calculateStackedBaseDefense(techCounts);
 
         // Get research factors (percentage values, e.g. 100 = 100%)
@@ -409,14 +410,14 @@ export class TechService {
         const shieldFactor = getResearchEffectFromTree(techTree, ResearchType.ShieldEffectiveness) / 100;
 
         return {
-            hull: Math.round(stackedBase.hull * hullFactor * levelMultiplier),
-            armor: Math.round(stackedBase.armor * armorFactor * levelMultiplier),
-            shield: Math.round(stackedBase.shield * shieldFactor * levelMultiplier)
+            hull: Math.round(stackedBase.hull * hullFactor * multipliers.hull),
+            armor: Math.round(stackedBase.armor * armorFactor * multipliers.armor),
+            shield: Math.round(stackedBase.shield * shieldFactor * multipliers.shield)
         };
     }
 
-    static getDefenseStats(techCounts: TechCounts, techTree: TechTree, currentValues: { hull: number; armor: number; shield: number }, levelMultiplier: number = 1.0, regenRates: { hull: number; armor: number; shield: number } = { hull: 1, armor: 1, shield: 1 }): DefenseValues {
-        const maxStats = this.calculateMaxDefense(techCounts, techTree, levelMultiplier);
+    static getDefenseStats(techCounts: TechCounts, techTree: TechTree, currentValues: { hull: number; armor: number; shield: number }, multipliers: DefenseMultipliers = NO_DEFENSE_MULTIPLIERS, regenRates: { hull: number; armor: number; shield: number } = { hull: 1, armor: 1, shield: 1 }): DefenseValues {
+        const maxStats = this.calculateMaxDefense(techCounts, techTree, multipliers);
         return {
             hull: {
                 name: 'Ship Hull',

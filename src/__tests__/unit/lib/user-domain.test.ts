@@ -11,6 +11,7 @@ import {
 import { TechService } from '@/lib/server/techs/TechService';
 import { TechCounts } from '@/lib/server/techs/TechFactory';
 import { UserBonuses } from '@/lib/server/bonus/userBonusTypes';
+import { getShipMultipliers } from '@/shared/ships';
 import { updateStatsWithMockedBuildRefresh, withUserLock } from '@/__tests__/helpers/updateStatsTestHelpers';
 
 // The original integration version of this file exercised pure `User` logic
@@ -71,6 +72,9 @@ function makeBonuses(overrides: Partial<UserBonuses>): UserBonuses {
       projectileWeaponReloadRate: 1,
       projectileWeaponAccuracy: 1,
     },
+    activeShipId: null,
+    shipMultipliers: getShipMultipliers(null),
+    defenseMultipliers: { hull: 1, armor: 1, shield: 1 },
     ironStorageCapacity: 0,
     ironRechargeRate: 0,
     repairRate: 0,

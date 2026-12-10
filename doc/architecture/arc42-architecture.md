@@ -215,11 +215,11 @@ Five cache managers handle different data domains. Four are persistent singleton
 
 **UserBonusCache** (`src/lib/server/bonus/UserBonusCache.ts`)
 
-- **Responsibility:** Pre-computed bonus multipliers derived from player level, commanders, and research
+- **Responsibility:** Pre-computed bonus multipliers derived from player level, commanders, research and the active ship model
 - **Storage:** Map<userId, UserBonuses> (runtime-only, no DB persistence)
 - **Lock Hierarchy:** No lock needed — `invalidate()` is synchronous Map.delete in single-threaded JS
 - **Initialization:** Lazy per user; rebuilt on first `getBonuses()` call after invalidation
-- **Key Features:** Sub-microsecond reads; invalidated on level-up, research completion, and bridge changes; lost on server restart (rebuilt lazily); depends on UserCache + InventoryService for recalculation
+- **Key Features:** Sub-microsecond reads; invalidated on level-up, research completion, bridge changes and ship changes; lost on server restart (rebuilt lazily); depends on UserCache + InventoryService for recalculation, plus an optional `activeShipProvider` (wired in `main.ts` to `getActiveShipModelId`, reads the ship's `picture_id` from WorldCache under WORLD_LOCK, order 4 → 6)
 
 **UserCache** (`src/lib/server/user/userCache.ts`)
 
@@ -455,6 +455,28 @@ The database is the source of truth for the mission state; the in-memory copy in
 
 **Persistence**: table `quest_progress (user_id PRIMARY KEY → users, data JSONB)`, created by `CREATE_TABLES` on new databases and by the migration `add_quest_progress_table` on existing ones.
 
+Mission ships: a mission whose id is the `questId` of a ship model (`src/shared/ships.ts`) adds the ship id to `QuestEffects.ships` on its first completion; `QuestService` stores it in phase 3 (USER_LOCK) through `ShipService.grantShip`.
+
+#### 5.2.7 Ship Models
+
+Functional view: [Cap08_Feat003: Ship Models](../functional-requirements.md#cap08_feat003-ship-models). Balancing: [balancing-analysis.md](../balancing-analysis.md#ship-models).
+
+| Block | Location | Responsibility |
+| ----- | -------- | -------------- |
+| Catalog | `src/shared/ships.ts` | `SHIP_MODELS` (one entry per ship picture: name, tier, acquisition `starter`/`shop`/`quest`, bonus percentages), `SHIP_TIERS` (price and bonus budget per tier) and pure helpers (`getShipMultipliers`, `getAvailableShipIds`, `getQuestRewardShip`). Used by server, client and the mission document generator. |
+| `ShipService` | `src/lib/server/ships/ShipService.ts` | List (`getShipViews`), buy (`buyShip`), switch (`selectShip`), mission reward (`grantShip`), active model (`getActiveShipModelId`). Direct-access service without cache. |
+| `ShipRepo` | `src/lib/server/ships/ShipRepo.ts` | Table `user_ships (user_id → users ON DELETE CASCADE, ship_id, acquired_at, PRIMARY KEY (user_id, ship_id))`. Starter ships are not stored. |
+| API | `GET /api/ships`, `POST /api/ships/select`, `POST /api/starbase/buy-ship` | Errors carry a code from `SHIP_ERROR_CODES` (`src/shared/apiErrorCodes.ts`) that the client translates. |
+| UI | `src/components/Ships/ShipCard.tsx`, Ship page (hangar), Starbase page (shipyard) | |
+
+**Active model**: the model a player flies is the picture of the player's ship (`space_objects.picture_id`); there is no separate column. The flown model always counts as owned, so pictures chosen before ships had to be acquired stay usable; `selectShip` stores such a ship in `user_ships` before switching away. NPC users (`isNpcId`) get no ship bonus — their `picture_id` refers to `npc<id>.png`.
+
+**Bonuses**: `UserBonusCache` multiplies `shipMultipliers` (1 + percent/100) into `maxShipSpeed` and the six weapon factors, and provides `defenseMultipliers` (level × ship) that `TechService.calculateMaxDefense` applies to hull, armor and shield.
+
+**Locking**: all `ShipService` functions run under USER_LOCK (4); the space object is read or changed under WORLD_LOCK (6). Buying (iron check, `user_ships` insert, iron deduction) is serialized per player by USER_LOCK. Switching writes `picture_id` to the database directly (it is not part of the periodic position persistence), invalidates the user's bonuses and cuts hull, armor and shield to the new maximum.
+
+**Persistence**: `user_ships` is created by `CREATE_TABLES` on new databases and by the migration `add_user_ships_table` (version 20) on existing ones.
+
 ---
 
 ## 6. Runtime View
@@ -636,6 +658,7 @@ graph TD
 - **Harvest flow**: USER_LOCK → WORLD_LOCK → MESSAGE_LOCK (async)
 - **Inventory operations**: USER_INVENTORY_LOCK (standalone – no other lock needed)
 - **Mission actions** (`QuestService`): (USER_LOCK → WORLD_LOCK), then USER_INVENTORY_LOCK, then USER_LOCK — one after the other, see [5.2.6](#526-missions-contacts-and-npc-ships)
+- **Ship actions** (`ShipService`): USER_LOCK → WORLD_LOCK; bonus recomputation after a switch extends USER_LOCK to USER_INVENTORY_LOCK and WORLD_LOCK one after the other, see [5.2.7](#527-ship-models)
 - **Ambush**: BATTLE_LOCK → USER_LOCK → WORLD_LOCK, as for a player's attack
 
 ### 8.2 Caching Strategy
@@ -964,7 +987,7 @@ tab — 0 requests in 30 s, all stores refresh immediately when the tab becomes 
 - **Lazily initialised** per user — computed on first `getBonuses(userId)` call after invalidation or server start
 - **Invalidated synchronously** on source data changes (level-up, research completion, bridge item changes) via `invalidateBonuses(userId)` — a plain `Map.delete()`, no lock needed in single-threaded JS
 - **Not persisted** — purely runtime, lost on server restart (rebuilt lazily from existing source data)
-- **Combination formula** — all bonus sources multiply: `finalValue = researchEffect × levelMultiplier × commanderMultiplier`
+- **Combination formula** — all bonus sources multiply: `finalValue = researchEffect × levelMultiplier × commanderMultiplier × shipMultiplier` (ship model of the flown ship; maximum hull, armor and shield use `levelMultiplier × shipMultiplier`)
 
 **Consequences:**
 
@@ -1096,4 +1119,7 @@ See [TechnicalDebt.md](../TechnicalDebt.md) for current issues.
 | **Archetype**             | A kind of hostile ship with orbit, strength, behaviour and respawn rule (`HOSTILE_ARCHETYPES`)    |
 | **Location**              | A named place of the world with position and radius; can be discovered and be a mission objective |
 | **Mission cargo**         | Inventory item of type `cargo` that belongs to a mission; stacked, not removable by the player    |
+| **Ship model**            | A ship type a player can fly: picture, name, tier and stat bonuses (`SHIP_MODELS`). Not to be confused with the `ship_hull` tech (a defense item built in the factory) |
+| **Hangar**                | The ship models a player owns: the four starter ships plus the entries in `user_ships`         |
+| **Shipyard**              | The part of the starbase menu that sells ship models                                            |
 | **Achievement**           | A counter with one or more thresholds (tiers); each tier pays XP once                             |

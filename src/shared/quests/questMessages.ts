@@ -4,6 +4,7 @@
 // ---
 
 import type { QuestNotification } from './questTypes';
+import { getShipModel } from '../ships';
 import type { QuestTranslate as Translate } from './questTexts';
 
 /** Message text for a mission notification; `t` translates in the `quests` namespace. */
@@ -31,6 +32,11 @@ export function questNotificationText(t: Translate, notification: QuestNotificat
         iron: notification.iron,
       });
     }
+    case 'shipReceived':
+      return t('notifications.shipReceived', {
+        quest: questTitle(t, notification.questId),
+        ship: getShipModel(notification.shipId)?.name ?? String(notification.shipId),
+      });
     case 'cargoFound':
       return t('notifications.cargoFound', {
         cargo: t(`cargo.${notification.cargoId}.name`),

@@ -82,6 +82,7 @@ Spacewars Ironstrike is a browser-based multi-player 2D space exploration game. 
   - [Cap08: Inventory Management](#cap08-inventory-management)
     - [Cap08_Feat001: Item Inventory](#cap08_feat001-item-inventory)
     - [Cap08_Feat002: Bridge Crew](#cap08_feat002-bridge-crew)
+    - [Cap08_Feat003: Ship Models](#cap08_feat003-ship-models)
   - [Cap09: Admin Tools](#cap09-admin-tools)
     - [Cap09_Feat001: Admin Authorization](#cap09_feat001-admin-authorization)
     - [Cap09_Feat002: Time Multiplier Management](#cap09_feat002-time-multiplier-management)
@@ -190,12 +191,12 @@ When a player registers with an email address and the server has email enabled, 
 
 #### Cap01_Feat005: Profile Customization
 
-Players can personalize the visual appearance of their ship shown to other players in the game world and choose a preferred language for localized UI and notifications.
+Players choose which of their ships they fly (the ship's picture is shown to other players in the game world) and a preferred language for localized UI and notifications.
 
 | ID                   | Requirement                                                                                                                                                                                                                                                                                                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Cap01_Feat005_Req001 | Authenticated player can update their ship's picture (`POST /api/update-ship-picture`) by providing a valid picture ID (integer in range 1–1000). Invalid values are rejected with an error.                                                                                                                                                                                                           |
-| Cap01_Feat005_Req002 | The updated ship picture is immediately visible to all other players observing the game world (`GET /api/world`).                                                                                                                                                                                                                                                                                      |
+| Cap01_Feat005_Req001 | Authenticated player can switch to any ship model they own on the Ship page (`POST /api/ships/select`). Ship models, ownership and their bonuses are described in [Cap08_Feat003: Ship Models](#cap08_feat003-ship-models). |
+| Cap01_Feat005_Req002 | The picture of the ship model a player flies is immediately visible to all other players observing the game world (`GET /api/world`). |
 | Cap01_Feat005_Req003 | Authenticated player can switch the game language between English and German from the Profile page language selector. The selection is applied immediately to localized UI and player-facing notifications, stored in the `NEXT_LOCALE` cookie, and persisted to the player's account when logged in (`POST /api/set-locale`; `ProfilePageClient.tsx`, `LocaleSwitcher.tsx`, `serverTranslations.ts`). |
 
 ---
@@ -359,6 +360,7 @@ Starbases are stationary space stations; the world has three of them (see [Cap12
 | Cap03_Feat005_Req002 | The starbase shop (`GET /api/starbase/shop`) offers 10 randomly generated Commander items for purchase. The shop stock is stored on the server per player (`StarbaseShop`, in memory); a new shop is generated on each visit, and a bought offer is removed so it cannot be bought twice. After a server restart the player visits the shop again.                                                                                 |
 | Cap03_Feat005_Req003 | Player can buy a Commander from a shop slot (`POST /api/starbase/buy` with `slotIndex` 0–9), paying the listed iron price. The Commander is added to the first available inventory slot. If the player has insufficient iron or a full inventory, the purchase is rejected, no iron is charged and the offer stays available.      |
 | Cap03_Feat005_Req004 | Player can sell a Commander from their inventory at the starbase (`POST /api/starbase/sell` with `row` and `col`). The Commander is removed from inventory and the sell price is added to the player's iron, up to the iron capacity (see [Cap04_Feat003](#cap04_feat003-iron-capacity--overflow)). Only Commander items can be sold; other item types return an error. |
+| Cap03_Feat005_Req005 | The starbase menu contains a shipyard that lists all ship models that can be bought, with picture, tier, bonuses and price. Player can buy a ship model that they do not own yet (`POST /api/starbase/buy-ship` with `shipId`), paying its iron price; the ship goes to the player's hangar and is not flown automatically. See [Cap08_Feat003](#cap08_feat003-ship-models). |
 
 ---
 
@@ -667,6 +669,7 @@ Manage items in the ship's inventory; assign compatible items to bridge slots to
 
 - [Cap08_Feat001](#cap08_feat001-item-inventory): Item Inventory
 - [Cap08_Feat002](#cap08_feat002-bridge-crew): Bridge Crew
+- [Cap08_Feat003](#cap08_feat003-ship-models): Ship Models
 
 ---
 
@@ -701,6 +704,24 @@ Players assign inventory items to bridge slots to activate their stat bonuses. B
 | Cap08_Feat002_Req006 | Player can reorder items within the bridge grid by swapping two bridge slots (`POST /api/bridge/move`).                                                                                                                                  |
 | Cap08_Feat002_Req007 | Stat bonuses from all bridge crew items stack multiplicatively across all assigned items. The combined bonus is further multiplied by the player's level multiplier and applicable research multipliers.                                 |
 | Cap08_Feat002_Req008 | Bridge crew bonuses affect the following ship and combat stats: `shipSpeed`, `projectileWeaponDamage`, `projectileWeaponReloadRate`, `projectileWeaponAccuracy`, `energyWeaponDamage`, `energyWeaponReloadRate`, `energyWeaponAccuracy`. |
+
+---
+
+#### Cap08_Feat003: Ship Models
+
+Every ship picture is a ship model with a name, a tier (0–5) and stat bonuses. The ship a player flies adds its bonuses to the player's other bonuses, so players choose a ship that fits their play style. Not every ship is available from the start: players buy ships at a starbase or earn them in missions. Values and the balancing rationale: [balancing-analysis.md, Ship models](./balancing-analysis.md#ship-models).
+
+| ID                   | Requirement |
+| -------------------- | ----------- |
+| Cap08_Feat003_Req001 | There are 31 ship models (one per picture `public/assets/images/ship<id>.png`, catalog `SHIP_MODELS` in `src/shared/ships.ts`). Each has a name, a tier and 1–3 bonuses in percent on these stats: ship speed, projectile damage / reload rate / accuracy, energy damage / reload rate / accuracy, maximum hull, maximum armor, maximum shield. |
+| Cap08_Feat003_Req002 | Four starter ships (tier 0: Kestrel, Ember, Warden, Lancer) with small bonuses (4 % in total) are available to every player from the start. New players fly the Kestrel (picture 1). |
+| Cap08_Feat003_Req003 | 24 ship models are sold at the starbase shipyard. The price depends on the tier: tier 1: 4,000, tier 2: 12,000, tier 3: 35,000, tier 4: 90,000, tier 5: 200,000 iron. The bonuses of a ship add up to its tier's budget: 6 %, 9 %, 13 %, 18 % and 25 % for tiers 1–5. A ship can only be bought once. |
+| Cap08_Feat003_Req004 | Three ship models are mission rewards only and cannot be bought (see [Cap12_Feat004_Req006](#cap12_feat004-missions)). |
+| Cap08_Feat003_Req005 | The Ship page shows the player's hangar (all owned ships, the flown one marked) and the other ships with how to get them (shipyard price or mission). All ships list their bonuses (`GET /api/ships`; `ShipPageClient.tsx`, `ShipCard.tsx`). |
+| Cap08_Feat003_Req006 | Player can switch to any owned ship at any time, except during a battle (`POST /api/ships/select`). The new ship's bonuses apply immediately; hull, armor and shield above the new maximum are reduced to the maximum. |
+| Cap08_Feat003_Req007 | The bonuses of the flown ship are multiplied with research, level and bridge-crew bonuses: ship speed with the maximum ship speed, weapon bonuses with the weapon damage, reload and accuracy factors in battle, defense bonuses with the maximum hull, armor and shield. |
+| Cap08_Feat003_Req008 | A player who flew a ship that is not a starter ship before ships had to be acquired keeps it: the ship that is flown always counts as owned and stays in the hangar after switching away. |
+| Cap08_Feat003_Req009 | Hostile NPC ships get no ship model bonus (they use their own pictures). |
 
 ### Cap09: Admin Tools
 
@@ -1029,7 +1050,7 @@ A mission is offered by a contact and consists of one or more steps. There are s
 | Cap12_Feat004_Req003 | Player can accept a mission on offer while its giver is in hailing range (`POST /api/quests`, action `accept`). Any number of missions can be active at the same time. |
 | Cap12_Feat004_Req004 | A step has objectives of these kinds: collect asteroids, shipwrecks or escape pods; defeat hostile ships of one kind or of any kind; fly to a location; have mission cargo aboard. Progress only counts while the step is active. |
 | Cap12_Feat004_Req005 | A step with a contact is finished by reporting to that contact in hailing range once the objectives are fulfilled (`POST /api/quests`, action `report`). The contact of a step is not always the giver. A step without a contact finishes by itself. The player receives a notification when a step is ready to report. |
-| Cap12_Feat004_Req006 | Completing the last step pays the reward of the mission: XP, iron (limited by the iron storage capacity) and, for some missions, a random commander. A commander reward needs a free inventory slot; without one the report is rejected. |
+| Cap12_Feat004_Req006 | Completing the last step pays the reward of the mission: XP, iron (limited by the iron storage capacity) and, for some missions, a random commander. A commander reward needs a free inventory slot; without one the report is rejected. Three story missions also give a ship model that cannot be bought (“Lost and Found”: Wanderer, “Rogue Signals”: Specter, “Head of the Serpent”: Serpent); see [Cap08_Feat003](#cap08_feat003-ship-models). The mission card lists the ship among the rewards, and a message tells the player that the ship is in the hangar. |
 | Cap12_Feat004_Req007 | Completed story and side missions cannot be played again. A completed contract is on offer again immediately. |
 | Cap12_Feat004_Req008 | Player can abandon an active mission (`POST /api/quests`, action `abandon`). Its progress and its cargo are deleted; the mission is on offer again. |
 | Cap12_Feat004_Req009 | A story chapter is completed when all its missions are completed. |

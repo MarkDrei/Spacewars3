@@ -1,12 +1,14 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import AuthenticatedLayout from '@/components/Layout/AuthenticatedLayout';
 import { ServerAuthState } from '@/lib/server/serverSession';
 import InventorySection from '@/components/Inventory/InventorySection';
 import BridgeSection from '@/components/Inventory/BridgeSection';
+import ShipCard from '@/components/Ships/ShipCard';
+import { fetchShips, selectShip, shipErrorKey } from '@/lib/client/services/shipModelService';
+import type { ShipModelView } from '@/shared/ships';
 import './ShipPage.css';
 
 interface ShipPageClientProps {
@@ -15,9 +17,8 @@ interface ShipPageClientProps {
 
 const ShipPageClient: React.FC<ShipPageClientProps> = () => {
   const t = useTranslations('ship');
-  const [availableShips, setAvailableShips] = useState<number[]>([]);
-  const [selectedShip, setSelectedShip] = useState<number | null>(null);
-  const [currentShip, setCurrentShip] = useState<number | null>(null);
+  const tShips = useTranslations('ships');
+  const [ships, setShips] = useState<ShipModelView[] | null>(null);
   const [message, setMessage] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
   // Cross-refresh triggers: bump to force the other section to re-fetch
@@ -34,43 +35,15 @@ const ShipPageClient: React.FC<ShipPageClientProps> = () => {
   } | null>(null);
   const [isDropZoneOver, setIsDropZoneOver] = useState(false);
 
-  useEffect(() => {
-    // Dynamically detect available ship images
-    const detectShips = async () => {
-      try {
-        const response = await fetch('/api/ships');
-        if (response.ok) {
-          const data = await response.json();
-          if (data.ships && Array.isArray(data.ships)) {
-            setAvailableShips(data.ships);
-          }
-        } else {
-             console.error('Failed to list ships');
-        }
-      } catch (error) {
-         console.error('Error fetching ship list:', error);
-      }
-    };
-
-    void detectShips();
+  const loadShips = useCallback(async () => {
+    const data = await fetchShips();
+    if (data) setShips(data.ships);
   }, []);
 
   useEffect(() => {
-    // Load the user's current ship picture_id
-    const loadCurrentShip = async () => {
-      try {
-        const response = await fetch('/api/update-ship-picture');
-        if (response.ok) {
-          const data = await response.json();
-          setCurrentShip(data.pictureId);
-          setSelectedShip(data.pictureId);
-        }
-      } catch (error) {
-        console.error('Failed to load current ship:', error);
-      }
-    };
-
-    void loadCurrentShip();
+    void fetchShips().then((data) => {
+      if (data) setShips(data.ships);
+    });
   }, []);
 
   useEffect(() => {
@@ -84,37 +57,24 @@ const ShipPageClient: React.FC<ShipPageClientProps> = () => {
     }
   }, [message]);
 
-  const handleShipSelection = async (shipNumber: number) => {
-    setSelectedShip(shipNumber);
+  const handleFly = async (shipId: number) => {
     setIsLoading(true);
-    
     try {
-      const response = await fetch('/api/update-ship-picture', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ pictureId: shipNumber }),
-      });
-
-      if (response.ok) {
-        // body consumed above or ignored
-        await response.json(); 
-        setCurrentShip(shipNumber);
-        setMessage(t('successShipSelected', { shipNumber }));
+      const result = await selectShip(shipId);
+      if (result.ok) {
+        const name = ships?.find((ship) => ship.id === shipId)?.name ?? '';
+        setMessage(tShips('messages.selected', { ship: name }));
+        await loadShips();
       } else {
-        const error = await response.json();
-        setMessage(t('errorUpdateShip', { message: error.error || 'Unknown error' }));
-        setSelectedShip(currentShip); // Revert selection on error
+        setMessage(tShips(shipErrorKey(result.code)));
       }
-    } catch (error) {
-      console.error('Error updating ship:', error);
-      setMessage(t('errorUpdateShipGeneric'));
-      setSelectedShip(currentShip); // Revert selection on error
     } finally {
       setIsLoading(false);
     }
   };
+
+  const ownedShips = ships?.filter((ship) => ship.owned) ?? [];
+  const lockedShips = ships?.filter((ship) => !ship.owned) ?? [];
 
   return (
     <AuthenticatedLayout>
@@ -195,52 +155,31 @@ const ShipPageClient: React.FC<ShipPageClientProps> = () => {
           )}
 
           <section className="ship-selection-section">
-            <p className="ship-selection-intro">
-              Select your preferred ship design from the available options below:
-              {currentShip && <span> {t('currentShipLabel', { shipNumber: currentShip })}</span>}
-            </p>
+            <h2 className="ship-section-heading">{tShips('hangarHeading')}</h2>
+            <p className="ship-selection-intro">{tShips('hangarIntro')}</p>
 
-            <div className="ship-grid">
-              {availableShips.map((shipNumber) => (
-                <div
-                  key={shipNumber}
-                  className={`ship-card ${selectedShip === shipNumber ? 'selected' : ''}`}
-                  onClick={() => !isLoading && handleShipSelection(shipNumber)}
-                  style={{ cursor: isLoading ? 'not-allowed' : 'pointer', opacity: isLoading ? 0.6 : 1 }}
-                >
-                  <div className="ship-image-container">
-                    <Image
-                      src={`/assets/images/ship${shipNumber}.png`}
-                      alt={`Ship ${shipNumber}`}
-                      className="ship-image"
-                      width={200}
-                      height={200}
-                      style={{ objectFit: 'contain' }}
-                      unoptimized
-                    />
-                  </div>
-                  <div className="ship-label">
-                    {t('shipLabel', { shipNumber })}
-                  </div>
-                  {selectedShip === shipNumber && (
-                    <div className="selected-indicator">✓</div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {availableShips.length === 0 && (
-              <div className="loading-message">
-                {t('loadingAvailableShips')}
-              </div>
-            )}
-            
-            {isLoading && (
-              <div className="loading-message">
-                {t('updatingShipSelection')}
+            {ships === null ? (
+              <div className="loading-message">{tShips('loading')}</div>
+            ) : (
+              <div className="ship-grid">
+                {ownedShips.map((ship) => (
+                  <ShipCard key={ship.id} ship={ship} mode="hangar" disabled={isLoading} onFly={(id) => void handleFly(id)} />
+                ))}
               </div>
             )}
           </section>
+
+          {lockedShips.length > 0 && (
+            <section className="ship-selection-section">
+              <h2 className="ship-section-heading">{tShips('lockedHeading')}</h2>
+              <p className="ship-selection-intro">{tShips('lockedIntro')}</p>
+              <div className="ship-grid">
+                {lockedShips.map((ship) => (
+                  <ShipCard key={ship.id} ship={ship} mode="hangar" />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </AuthenticatedLayout>

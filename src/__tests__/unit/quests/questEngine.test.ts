@@ -649,3 +649,37 @@ describe('full story', () => {
     expect(player.cargo.counts).toEqual({});
   });
 });
+
+describe('ship rewards', () => {
+  /** Accepts the quest and walks through all of its stages; returns the effects of the last report. */
+  function playThrough(player: TestPlayer, questId: string): QuestEffects {
+    player.unlock(questId);
+    player.accept(questId);
+    let last: QuestEffects | undefined;
+    while (player.status(questId) === 'active') {
+      const stage = getQuest(questId)!.stages[player.state.quests[questId].stage];
+      last = player.fulfil(questId);
+      if (stage.reportTo) last = player.report(questId, stage.reportTo);
+    }
+    return last!;
+  }
+
+  it('reportQuest_questWithShipReward_addsShipAndNotification', () => {
+    const player = new TestPlayer();
+
+    const effects = playThrough(player, 'c4_head_of_the_serpent');
+
+    expect(player.status('c4_head_of_the_serpent')).toBe('completed');
+    expect(effects.ships).toEqual([17]);
+    expect(effects.notifications).toContainEqual({ kind: 'shipReceived', questId: 'c4_head_of_the_serpent', shipId: 17 });
+  });
+
+  it('reportQuest_questWithoutShipReward_addsNoShip', () => {
+    const player = new TestPlayer();
+
+    const effects = playThrough(player, 'c1_first_haul');
+
+    expect(effects.ships).toEqual([]);
+    expect(kinds(effects)).not.toContain('shipReceived');
+  });
+});

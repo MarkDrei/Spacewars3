@@ -302,6 +302,20 @@ describe('Missions (API with database)', () => {
     });
   });
 
+  it('adminQuests_completeMissionWithShipReward_addsTheShipToTheHangar', async () => {
+    await withTransaction(async () => {
+      const { cookie, userId } = await loginAsDeveloper();
+      await adminAction(cookie, { action: 'accept', questId: 'c4_head_of_the_serpent' });
+
+      const result = await adminAction(cookie, { action: 'report', questId: 'c4_head_of_the_serpent' });
+
+      expect(result.notifications).toContainEqual({ kind: 'shipReceived', questId: 'c4_head_of_the_serpent', shipId: 17 });
+      const db = await getDatabase();
+      const { rows } = await db.query<{ ship_id: number }>('SELECT ship_id FROM user_ships WHERE user_id = $1', [userId]);
+      expect(rows.map((row) => row.ship_id)).toEqual([17]);
+    });
+  });
+
   it('world_shipEntersAnUnknownLocation_discoversItOnceAndGrantsXp', async () => {
     await withTransaction(async () => {
       const { cookie, userId } = await loginAsDeveloper();

@@ -27,6 +27,7 @@ import {
   type QuestContext,
 } from '../src/shared/quests/questEngine.js';
 import { questNotificationText } from '../src/shared/quests/questMessages.js';
+import { getQuestRewardShip, getShipModel } from '../src/shared/ships.js';
 import { cargoSourceText, objectiveText, type QuestTranslate } from '../src/shared/quests/questTexts.js';
 import type {
   CargoHold,
@@ -86,6 +87,8 @@ function rewards(quest: QuestDefinition): string {
   const parts = [`${quest.rewards.xp} XP`];
   if (quest.rewards.iron > 0) parts.push(`${quest.rewards.iron} iron`);
   if (quest.rewards.commander) parts.push('a random commander');
+  const ship = getQuestRewardShip(quest.id);
+  if (ship) parts.push(`the ship ${ship.name} (tier ${ship.tier})`);
   return parts.join(', ');
 }
 
@@ -196,6 +199,9 @@ function outcome(t: Texts, result: QuestEngineResult, showAddedCargo: boolean): 
   if (result.effects.commanders > 0) {
     lines.push('Inventory: + a random commander (needs a free slot)');
   }
+  for (const shipId of result.effects.ships) {
+    lines.push(`Hangar: + ${getShipModel(shipId)?.name ?? shipId} (Ship page)`);
+  }
   return lines;
 }
 
@@ -305,7 +311,7 @@ function rules(): string[] {
     '- **Mission cargo** lies in the ship inventory, one stack (one slot) per cargo type. It is either handed over by a contact or found while the step that asks for it is active. It cannot be discarded or sold, is handed over when the step is reported and is removed when the mission is abandoned. If the inventory is full, a find is lost and the player is told to free a slot.',
     '- **Locations** are visited by flying within their radius while the game page is open (the check runs with the regular world update, not while the player is in a battle).',
     `- Visiting a location for the first time discovers it and is worth ${LOCATION_DISCOVERY_XP} XP, with or without a mission.`,
-    '- **Rewards** are paid when the last step is reported: XP, iron (limited by the iron storage capacity — iron above the capacity is lost) and sometimes a random commander, which needs a free inventory slot at that moment.',
+    '- **Rewards** are paid when the last step is reported: XP, iron (limited by the iron storage capacity — iron above the capacity is lost), sometimes a random commander, which needs a free inventory slot at that moment, and for three missions a ship that cannot be bought (it goes to the hangar on the first completion).',
     '- **Abandoning** an active mission deletes its progress and its cargo. It can be accepted again from its giver.',
     '- **Contracts** are repeatable: after completion they are on offer again.',
     `- **Hostile ships** exist once per player; other players do not see or fight them. Aggressive ships open fire on a player ship that comes within their attack range, but only while the current step of one of the player's active missions targets their kind (a defeat objective for that kind, or cargo that this kind drops). Without such a mission they never attack first. Attacks only happen while the player has the game page open. After every battle against an NPC ship the player is safe from ambushes for ${AMBUSH_GRACE_MS / 1000} seconds. A player who loses against an NPC ship loses all iron aboard.`,
@@ -394,7 +400,7 @@ function overview(t: Texts): string[] {
       ])
     ),
     '',
-    `Total of all missions completed once: ${QUESTS.reduce((sum, quest) => sum + quest.rewards.xp, 0)} XP and ${QUESTS.reduce((sum, quest) => sum + quest.rewards.iron, 0)} iron, plus ${QUESTS.filter((quest) => quest.rewards.commander).length} commanders.`,
+    `Total of all missions completed once: ${QUESTS.reduce((sum, quest) => sum + quest.rewards.xp, 0)} XP and ${QUESTS.reduce((sum, quest) => sum + quest.rewards.iron, 0)} iron, plus ${QUESTS.filter((quest) => quest.rewards.commander).length} commanders and ${QUESTS.filter((quest) => getQuestRewardShip(quest.id)).length} ships.`,
     '',
   ];
 }

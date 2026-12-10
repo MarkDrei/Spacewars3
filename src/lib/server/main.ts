@@ -9,6 +9,7 @@ import { BattleCache } from "./battle/BattleCache";
 import { MessageCache } from "./messages/MessageCache";
 import { WorldCache } from "./world/worldCache";
 import { UserBonusCache } from "./bonus/UserBonusCache";
+import { getActiveShipModelId } from "./ships/ShipService";
 import { InventoryService } from "./inventory/InventoryService";
 import { StatisticsCache } from "./statistics/StatisticsCache";
 import { getSessionSecret } from "./session";
@@ -64,6 +65,7 @@ export async function initializeServer() {
             UserBonusCache.configureDependencies({
                 userCache: UserCache.getInstance2(),
                 inventoryService: new InventoryService(),
+                activeShipProvider: getActiveShipModelId,
             });
             UserBonusCache.getInstance();
             console.log('🌱🪴 Application startup - ✅ UserBonusCache initialized');

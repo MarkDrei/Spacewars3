@@ -9,6 +9,9 @@ import { CommanderData, InventoryGrid, InventoryItemData, DEFAULT_INVENTORY_SLOT
 import { commanderSellPrice, commanderBuyPrice } from '@/shared/starbasePrice';
 import CommanderCard from '@/components/Starbase/CommanderCard';
 import SortControls from '@/components/Inventory/SortControls';
+import ShipCard from '@/components/Ships/ShipCard';
+import { fetchShips, buyShip, shipErrorKey } from '@/lib/client/services/shipModelService';
+import type { ShipModelView } from '@/shared/ships';
 import './StarbasePage.css';
 
 interface StarbasePageClientProps {
@@ -18,11 +21,14 @@ interface StarbasePageClientProps {
 const StarbasePageClient: React.FC<StarbasePageClientProps> = () => {
   const router = useRouter();
   const t = useTranslations('starbase');
+  const tShips = useTranslations('ships');
   const locale = useLocale();
   const [shopCommanders, setShopCommanders] = useState<CommanderData[]>([]);
   const [inventoryCommanders, setInventoryCommanders] = useState<{ commander: CommanderData; row: number; col: number }[]>([]);
   const [maxInventorySlots, setMaxInventorySlots] = useState<number>(DEFAULT_INVENTORY_SLOTS);
   const [iron, setIron] = useState<number>(0);
+  const [ironCapacity, setIronCapacity] = useState<number | undefined>(undefined);
+  const [shipyard, setShipyard] = useState<ShipModelView[]>([]);
   const [message, setMessage] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
   const [isBusy, setIsBusy] = useState(false);
@@ -70,17 +76,23 @@ const StarbasePageClient: React.FC<StarbasePageClientProps> = () => {
     if (res.ok) {
       const data = await res.json();
       setIron(data.iron ?? 0);
+      if (typeof data.maxIronCapacity === 'number') setIronCapacity(data.maxIronCapacity);
     }
+  }, []);
+
+  const fetchShipyard = useCallback(async () => {
+    const data = await fetchShips();
+    if (data) setShipyard(data.ships.filter((ship) => ship.acquisition.type === 'shop'));
   }, []);
 
   useEffect(() => {
     const init = async () => {
       setIsLoading(true);
-      await Promise.all([fetchShop(), fetchInventory(), fetchIron()]);
+      await Promise.all([fetchShop(), fetchInventory(), fetchIron(), fetchShipyard()]);
       setIsLoading(false);
     };
     void init();
-  }, [fetchShop, fetchInventory, fetchIron]);
+  }, [fetchShop, fetchInventory, fetchIron, fetchShipyard]);
 
   const handleSell = useCallback(async (row: number, col: number) => {
     setIsBusy(true);
@@ -123,6 +135,23 @@ const StarbasePageClient: React.FC<StarbasePageClientProps> = () => {
       setIsBusy(false);
     }
   }, [fetchInventory, showMessage]);
+
+  const handleBuyShip = useCallback(async (shipId: number) => {
+    setIsBusy(true);
+    try {
+      const result = await buyShip(shipId);
+      if (result.ok) {
+        setIron(result.newIron);
+        const name = shipyard.find((ship) => ship.id === shipId)?.name ?? '';
+        showMessage(tShips('messages.bought', { ship: name }));
+        await fetchShipyard();
+      } else {
+        showMessage(tShips(shipErrorKey(result.code)));
+      }
+    } finally {
+      setIsBusy(false);
+    }
+  }, [fetchShipyard, showMessage, shipyard, tShips]);
 
   const inventoryFull = inventoryCommanders.length >= maxInventorySlots;
 
@@ -228,6 +257,26 @@ const StarbasePageClient: React.FC<StarbasePageClientProps> = () => {
                 </div>
               </div>
             </div>
+          )}
+
+          {!isLoading && shipyard.length > 0 && (
+            <section className="starbase-panel starbase-shipyard">
+              <h2 className="starbase-panel-heading">{tShips('shipyardHeading')}</h2>
+              <p className="starbase-shipyard-intro">{tShips('shipyardIntro')}</p>
+              <div className="ship-grid">
+                {shipyard.map((ship) => (
+                  <ShipCard
+                    key={ship.id}
+                    ship={ship}
+                    mode="shipyard"
+                    iron={iron}
+                    ironCapacity={ironCapacity}
+                    disabled={isBusy}
+                    onBuy={(id) => void handleBuyShip(id)}
+                  />
+                ))}
+              </div>
+            </section>
           )}
         </div>
       </div>

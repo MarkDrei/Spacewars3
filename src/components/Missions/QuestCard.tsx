@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { getContact, type ContactId } from '@/shared/quests/npcArchetypes';
 import { objectiveText } from '@/shared/quests/questTexts';
 import type { QuestView } from '@/shared/quests/questViews';
+import { getQuestRewardShip } from '@/shared/ships';
 import { contactWhereText } from './missionTexts';
 
 export interface QuestCardActions {
@@ -43,10 +44,12 @@ const QuestCard: React.FC<QuestCardProps> = ({ view, actions }) => {
       ? t('ui.tagContract')
       : t('ui.tagSide');
 
+  const rewardShip = getQuestRewardShip(quest.id);
   const rewardParts = [
     t('ui.rewardXp', { xp: quest.rewards.xp.toLocaleString(locale) }),
     t('ui.rewardIron', { iron: quest.rewards.iron.toLocaleString(locale) }),
     ...(quest.rewards.commander ? [t('ui.rewardCommander')] : []),
+    ...(rewardShip ? [t('ui.rewardShip', { ship: rewardShip.name })] : []),
   ];
 
   return (

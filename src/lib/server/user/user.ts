@@ -525,7 +525,7 @@ class User {
    * Capped at maximum values (cannot exceed)
    * @param now Current timestamp in seconds
    * @param bonuses Pre-computed user bonuses (optional). When provided, bonused regen rates and
-   *   level-multiplied max defense are used. When omitted, falls back to base rates.
+   *   level- and ship-multiplied max defense are used. When omitted, falls back to base rates.
    */
   updateDefenseValues(now: number, bonuses?: UserBonuses): void {
     const elapsed = now - this.defenseLastRegen;
@@ -534,9 +534,8 @@ class User {
     // Apply time multiplier to accelerate regeneration
     const gameElapsed = elapsed * this.timeMultiplierService.getMultiplier();
 
-    // Calculate maximum values based on tech counts and research (with optional level multiplier)
-    const levelMultiplier = bonuses?.levelMultiplier;
-    const maxStats = TechService.calculateMaxDefense(this.techCounts, this.techTree, levelMultiplier);
+    // Calculate maximum values based on tech counts and research (with optional level and ship multipliers)
+    const maxStats = TechService.calculateMaxDefense(this.techCounts, this.techTree, bonuses?.defenseMultipliers);
     const maxHull = maxStats.hull;
     const maxArmor = maxStats.armor;
     const maxShield = maxStats.shield;
@@ -591,7 +590,7 @@ class User {
   }
 
   getDefenseRegenRates(bonuses?: UserBonuses): { hull: number; armor: number; shield: number } {
-    const maxStats = TechService.calculateMaxDefense(this.techCounts, this.techTree, bonuses?.levelMultiplier);
+    const maxStats = TechService.calculateMaxDefense(this.techCounts, this.techTree, bonuses?.defenseMultipliers);
     return this.calculateDefenseRegenRates(maxStats, bonuses);
   }
 

@@ -1,5 +1,90 @@
 # Technical Debt
 
+## Battle Snapshot Ignores Level and Ship Defense Multipliers
+
+**Priority**: Low
+**Added**: 2026-12-10
+**Component**: `src/lib/server/battle/battleService.ts` (`getUserMaxDefenseStats`)
+
+### Context
+
+When a battle starts, `createBattleStats` stores the maximum hull, armor and shield of both players
+with `TechService.calculateMaxDefense(techCounts, techTree)` — without `UserBonuses.defenseMultipliers`.
+Everywhere else (regeneration, ship stats, home page) the maximum includes the level multiplier and,
+since the ship models, the defense bonus of the flown ship. The level part of this gap existed before.
+
+### Consequences
+
+The maxima in the battle snapshot are lower than the real ones; the current values can be above the
+stored maximum. Damage is applied to the user's current values, so combat results are not affected,
+only displays that use the snapshot maximum.
+
+### Proper Solution
+
+Load the bonuses of both players in `initiateBattle` (USER_LOCK is held) and pass
+`bonuses.defenseMultipliers` to `calculateMaxDefense`.
+
+### Related Files
+
+- `src/lib/server/battle/battleService.ts` — `createBattleStats`, `getUserMaxDefenseStats`
+- `src/lib/server/bonus/UserBonusCache.ts` — `defenseMultipliers`
+
+---
+
+## Ship Purchase Is Not Atomic
+
+**Priority**: Low
+**Added**: 2026-12-10
+**Component**: `src/lib/server/ships/ShipService.ts` (`buyShip`)
+
+### Context
+
+`buyShip` inserts the ship into `user_ships` directly and deducts the iron in the user cache, which is
+persisted by the write-behind flush (every 30 s). The same pattern is used by the commander shop.
+
+### Consequences
+
+If the server stops between the insert and the next user flush, the player keeps the ship without the
+iron being deducted in the database.
+
+### Proper Solution
+
+Persist the user row together with the `user_ships` insert in one transaction, or flush the user
+immediately after a purchase.
+
+### Related Files
+
+- `src/lib/server/ships/ShipService.ts`
+- `src/lib/server/ships/ShipRepo.ts`
+
+---
+
+## No Test Tool for Ship Models
+
+**Priority**: Low
+**Added**: 2026-12-10
+**Component**: `src/app/api/admin/`
+
+### Context
+
+Testing an expensive or mission ship needs 200,000 iron or the mission. Developer accounts have mission
+test tools, but nothing to grant a ship or iron directly.
+
+### Consequences
+
+Manual tests of tier 4/5 ships take long; developers fall back to editing the database.
+
+### Proper Solution
+
+Add a developer-only action (like `POST /api/admin/quests`) that adds a ship model to the hangar.
+
+### Related Files
+
+- `src/lib/server/ships/ShipService.ts` — `grantShip`
+- `src/shared/adminAccess.ts`
+
+---
+
 ## Quest Effects Are Not Atomic
 
 **Priority**: Medium

@@ -56,11 +56,11 @@ All routes live under `src/app/api/` (46 in total).
 | Area | Endpoints |
 | ---- | --------- |
 | Auth & account | `POST /login`, `POST /logout`, `POST /register`, `GET /verify-email`, `POST /forgot-password`, `POST /reset-password`, `POST /change-password`, `GET /session`, `POST /set-locale` |
-| World & ships | `GET /world`, `GET /ships`, `GET /ship-stats`, `GET\|POST /update-ship-picture`, `POST /navigate`, `POST /harvest`, `POST /teleport`, `POST /afterburner` |
+| World & ships | `GET /world`, `GET /ships`, `POST /ships/select`, `GET /ship-stats`, `POST /navigate`, `POST /harvest`, `POST /teleport`, `POST /afterburner` |
 | Battle | `POST /attack`, `GET /battle-status`, `GET /user-battles` |
 | Research & building | `GET /techtree`, `GET /tech-catalog`, `POST /trigger-research`, `POST /build-item`, `GET /build-status`, `POST /complete-build`, `POST /abort-build-queue` |
 | Inventory & bridge | `GET\|DELETE /inventory`, `POST /inventory/move`, `POST /inventory/reorder`, `GET\|DELETE /bridge`, `POST /bridge/move`, `POST /bridge/reorder`, `POST /bridge/transfer`, `POST /bridge/transfer/auto` |
-| Starbase | `GET /starbase/shop`, `POST /starbase/buy`, `POST /starbase/sell` |
+| Starbase | `GET /starbase/shop`, `POST /starbase/buy`, `POST /starbase/sell`, `POST /starbase/buy-ship` |
 | Messages & stats | `GET /messages`, `POST /messages/mark-read`, `POST /messages/summarize`, `GET /leaderboard`, `GET /statistics`, `GET /user-stats` |
 | Admin | `GET /admin/database`, `POST /admin/spawn-objects`, `GET\|POST /admin/time-multiplier` |
 

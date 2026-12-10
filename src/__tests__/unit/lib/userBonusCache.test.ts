@@ -991,3 +991,62 @@ describe('UserBonusCache invalidation triggers — User.updateStats() research',
     spy.mockRestore();
   });
 });
+
+// ---------------------------------------------------------------------------
+// Ship model bonuses
+// ---------------------------------------------------------------------------
+
+describe('UserBonusCache ship model bonuses', () => {
+  async function bonusesWithShip(shipId: number | null, xp = 0) {
+    const user = makeUser(xp);
+    const { userCacheMock, inventoryServiceMock } = makeMocks(user, emptyBridge());
+    const activeShipProvider = vi.fn().mockResolvedValue(shipId);
+    UserBonusCache.configureDependencies({ userCache: userCacheMock, inventoryService: inventoryServiceMock, activeShipProvider });
+    const bonuses = await withLock4(ctx => UserBonusCache.getInstance().getBonuses(ctx, user.id));
+    return { bonuses, activeShipProvider };
+  }
+
+  test('getBonuses_noShipProvider_noShipBonus', async () => {
+    const user = makeUser(0);
+    const { userCacheMock, inventoryServiceMock } = makeMocks(user, emptyBridge());
+    UserBonusCache.configureDependencies({ userCache: userCacheMock, inventoryService: inventoryServiceMock });
+    const bonuses = await withLock4(ctx => UserBonusCache.getInstance().getBonuses(ctx, user.id));
+
+    expect(bonuses.activeShipId).toBeNull();
+    expect(Object.values(bonuses.shipMultipliers).every(m => m === 1)).toBe(true);
+    expect(bonuses.defenseMultipliers).toEqual({ hull: 1, armor: 1, shield: 1 });
+  });
+
+  test('getBonuses_speedShip_maxShipSpeedScaledByShipBonus', async () => {
+    const { bonuses: plain } = await bonusesWithShip(null);
+    UserBonusCache.resetInstance();
+    // Ship 22 (Sunstreak): +9 % ship speed
+    const { bonuses, activeShipProvider } = await bonusesWithShip(22);
+
+    expect(activeShipProvider).toHaveBeenCalledTimes(1);
+    expect(bonuses.activeShipId).toBe(22);
+    expect(bonuses.maxShipSpeed).toBeCloseTo(plain.maxShipSpeed * 1.09, 10);
+    expect(bonuses.projectileWeaponDamageFactor).toBeCloseTo(plain.projectileWeaponDamageFactor, 10);
+  });
+
+  test('getBonuses_weaponShip_weaponFactorsScaledByShipBonus', async () => {
+    const { bonuses: plain } = await bonusesWithShip(null);
+    UserBonusCache.resetInstance();
+    // Ship 19 (Arclight): energy damage +7, reload +6, accuracy +5
+    const { bonuses } = await bonusesWithShip(19);
+
+    expect(bonuses.energyWeaponDamageFactor).toBeCloseTo(plain.energyWeaponDamageFactor * 1.07, 10);
+    expect(bonuses.energyWeaponReloadFactor).toBeCloseTo(plain.energyWeaponReloadFactor * 1.06, 10);
+    expect(bonuses.energyWeaponAccuracyFactor).toBeCloseTo(plain.energyWeaponAccuracyFactor * 1.05, 10);
+    expect(bonuses.projectileWeaponDamageFactor).toBeCloseTo(plain.projectileWeaponDamageFactor, 10);
+  });
+
+  test('getBonuses_defenseShipAtLevel2_defenseMultipliersCombineLevelAndShip', async () => {
+    // Ship 16 (Leviathan): hull +10, armor +10, shield +5; 1000 XP = level 2
+    const { bonuses } = await bonusesWithShip(16, 1000);
+
+    expect(bonuses.defenseMultipliers.hull).toBeCloseTo(1.15 * 1.1, 10);
+    expect(bonuses.defenseMultipliers.armor).toBeCloseTo(1.15 * 1.1, 10);
+    expect(bonuses.defenseMultipliers.shield).toBeCloseTo(1.15 * 1.05, 10);
+  });
+});

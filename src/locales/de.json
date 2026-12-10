@@ -254,14 +254,6 @@
   },
   "ship": {
     "pageHeading": "Schiffskonfiguration",
-    "selectIntro": "Wähle dein bevorzugtes Schiffsdesign aus den verfügbaren Optionen unten:",
-    "currentShipLabel": "(Aktuell: Schiff {shipNumber})",
-    "shipLabel": "Schiff {shipNumber}",
-    "loadingAvailableShips": "Verfügbare Schiffe werden geladen...",
-    "updatingShipSelection": "Schiffsauswahl wird aktualisiert...",
-    "successShipSelected": "✅ Schiff {shipNumber} erfolgreich ausgewählt! 🚀",
-    "errorUpdateShip": "❌ Schiff konnte nicht aktualisiert werden: {message}",
-    "errorUpdateShipGeneric": "❌ Schiff konnte nicht aktualisiert werden. Bitte erneut versuchen.",
     "successAutoAssigned": "✅ Dem ersten freien Slot zugewiesen",
     "errorTransferFailed": "❌ Übertragung fehlgeschlagen. Bitte erneut versuchen.",
     "dropToAssignToBridge": "Hier ablegen zur automatischen Zuweisung zur Brücke",
@@ -305,6 +297,54 @@
     "sellButton": "Verkaufen",
     "buyButton": "Kaufen",
     "ironPrice": "⚙ {amount} Eisen"
+  },
+  "ships": {
+    "hangarHeading": "🚀 Hangar",
+    "hangarIntro": "Deine Schiffe. Du kannst jederzeit zwischen ihnen wechseln — außer während eines Kampfes. Die Boni des Schiffs, das du fliegst, kommen zu deinen übrigen Boni hinzu.",
+    "lockedHeading": "🔒 Weitere Schiffe",
+    "lockedIntro": "Diese Schiffe kaufst du in der Werft einer Sternenbasis oder erhältst sie als Missionsbelohnung.",
+    "shipyardHeading": "🛠 Werft",
+    "shipyardIntro": "Gekaufte Schiffe landen in deinem Hangar; wechseln kannst du auf der Schiffsseite. Teurere Schiffe bringen größere Boni.",
+    "loading": "Schiffe werden geladen…",
+    "tier": "Klasse {tier}",
+    "tierStarter": "Starter",
+    "stats": {
+      "shipSpeed": "Schiffsgeschwindigkeit",
+      "projectileWeaponDamage": "Projektilschaden",
+      "projectileWeaponReloadRate": "Projektil-Nachladerate",
+      "projectileWeaponAccuracy": "Projektilgenauigkeit",
+      "energyWeaponDamage": "Energieschaden",
+      "energyWeaponReloadRate": "Energie-Nachladerate",
+      "energyWeaponAccuracy": "Energiegenauigkeit",
+      "hullStrength": "Max. Rumpf",
+      "armorStrength": "Max. Panzerung",
+      "shieldStrength": "Max. Schild"
+    },
+    "status": {
+      "active": "✓ Du fliegst dieses Schiff",
+      "owned": "✓ In deinem Hangar",
+      "forSale": "Werft: ⚙ {amount} Eisen",
+      "price": "⚙ {amount} Eisen",
+      "needsCapacity": "Benötigt einen Eisenspeicher von {amount}",
+      "questReward": "Missionsbelohnung: {quest}"
+    },
+    "actions": {
+      "fly": "Dieses Schiff fliegen",
+      "buy": "Kaufen"
+    },
+    "messages": {
+      "selected": "✅ Du fliegst jetzt die {ship}. 🚀",
+      "bought": "✅ {ship} gekauft — sie wartet in deinem Hangar."
+    },
+    "errors": {
+      "unknownShip": "❌ Dieses Schiff gibt es nicht.",
+      "notForSale": "❌ Dieses Schiff kann man nicht kaufen.",
+      "alreadyOwned": "❌ Dieses Schiff steht bereits in deinem Hangar.",
+      "notOwned": "❌ Dieses Schiff gehört dir nicht.",
+      "insufficientIron": "❌ Nicht genug Eisen.",
+      "inBattle": "❌ Während eines Kampfes kannst du das Schiff nicht wechseln.",
+      "generic": "❌ Etwas ist schiefgegangen. Bitte versuche es erneut."
+    }
   },
   "game": {
     "loadingWorld": "Weltdaten werden geladen...",
@@ -496,6 +536,7 @@
       "rewardXp": "{xp} EP",
       "rewardIron": "{iron} Eisen",
       "rewardCommander": "ein Kommandant",
+      "rewardShip": "das Schiff {ship}",
       "rewardCommanderHint": "Der Kommandant braucht beim Melden einen freien Inventarplatz.",
       "accept": "Mission annehmen",
       "report": "Meldung machen",
@@ -568,6 +609,7 @@
       "questCompletedCommander": "P: 🏅 Mission abgeschlossen: **{quest}**! Belohnung: {xp} EP, {iron} Eisen und ein neuer Kommandant.",
       "questCompletedNoIron": "P: 🏅 Mission abgeschlossen: **{quest}**! Belohnung: {xp} EP.",
       "questCompletedCommanderNoIron": "P: 🏅 Mission abgeschlossen: **{quest}**! Belohnung: {xp} EP und ein neuer Kommandant.",
+      "shipReceived": "P: 🚀 Neues Schiff für **{quest}**: Die **{ship}** wartet in deinem Hangar. Wechseln kannst du auf der Schiffsseite.",
       "cargoFound": "P: 📦 Missionsfracht gefunden: **{cargo}** ({current}/{required}).",
       "cargoHoldFull": "A: 📦 Du hast **{cargo}** gefunden, aber dein Inventar ist voll. Mach einen Platz frei — der nächste Fund wird eingelagert.",
       "locationDiscovered": "P: 🧭 Ort entdeckt: **{location}** (+{xp} EP).",

@@ -17,6 +17,7 @@ import { calculateLevelFromXp } from '@shared/utils/levelUtils';
 import { validateUsername } from '@/lib/server/user/usernameValidation';
 import { createLinkToken } from '@/lib/server/user/linkToken';
 import { getAuthRateLimits, getClientIp, consumeRateLimit } from '@/lib/server/rateLimit';
+import { DEFAULT_SHIP_ID } from '@/shared/ships';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -83,7 +84,7 @@ export async function POST(request: NextRequest) {
               speed: DEFAULT_SHIP_START_SPEED,
               angle: DEFAULT_SHIP_START_ANGLE,
               last_position_update_ms: Date.now(),
-              picture_id: 1, // Default ship picture
+              picture_id: DEFAULT_SHIP_ID, // Starter ship Kestrel
               username: newUser.username,
               userId: newUser.id,
               level: calculateLevelFromXp(newUser.xp),

@@ -95,7 +95,7 @@ async function getShipStats(
     user.techCounts,
     user.techTree,
     currentValues,
-    bonuses.levelMultiplier,
+    bonuses.defenseMultipliers,
     regenRates
   );
 

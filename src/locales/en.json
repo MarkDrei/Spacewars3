@@ -254,14 +254,6 @@
   },
   "ship": {
     "pageHeading": "Ship Configuration",
-    "selectIntro": "Select your preferred ship design from the available options below:",
-    "currentShipLabel": "(Current: Ship {shipNumber})",
-    "shipLabel": "Ship {shipNumber}",
-    "loadingAvailableShips": "Loading available ships...",
-    "updatingShipSelection": "Updating ship selection...",
-    "successShipSelected": "✅ Ship {shipNumber} selected successfully! 🚀",
-    "errorUpdateShip": "❌ Failed to update ship: {message}",
-    "errorUpdateShipGeneric": "❌ Failed to update ship. Please try again.",
     "successAutoAssigned": "✅ Assigned to first free slot",
     "errorTransferFailed": "❌ Transfer failed. Please try again.",
     "dropToAssignToBridge": "Drop here to auto‑assign to bridge",
@@ -305,6 +297,54 @@
     "sellButton": "Sell",
     "buyButton": "Buy",
     "ironPrice": "⚙ {amount} Iron"
+  },
+  "ships": {
+    "hangarHeading": "🚀 Hangar",
+    "hangarIntro": "Your ships. You can switch to any of them at any time — except during a battle. The bonuses of the ship you fly are added to your other bonuses.",
+    "lockedHeading": "🔒 Other ships",
+    "lockedIntro": "Buy these ships at the shipyard of a starbase, or earn them as a mission reward.",
+    "shipyardHeading": "🛠 Shipyard",
+    "shipyardIntro": "Bought ships go to your hangar; switch to them on the Ship page. More expensive ships give bigger bonuses.",
+    "loading": "Loading ships…",
+    "tier": "Tier {tier}",
+    "tierStarter": "Starter",
+    "stats": {
+      "shipSpeed": "Ship Speed",
+      "projectileWeaponDamage": "Projectile Damage",
+      "projectileWeaponReloadRate": "Projectile Reload Rate",
+      "projectileWeaponAccuracy": "Projectile Accuracy",
+      "energyWeaponDamage": "Energy Damage",
+      "energyWeaponReloadRate": "Energy Reload Rate",
+      "energyWeaponAccuracy": "Energy Accuracy",
+      "hullStrength": "Max. Hull",
+      "armorStrength": "Max. Armor",
+      "shieldStrength": "Max. Shield"
+    },
+    "status": {
+      "active": "✓ You fly this ship",
+      "owned": "✓ In your hangar",
+      "forSale": "Shipyard: ⚙ {amount} Iron",
+      "price": "⚙ {amount} Iron",
+      "needsCapacity": "Needs an iron storage of {amount}",
+      "questReward": "Mission reward: {quest}"
+    },
+    "actions": {
+      "fly": "Fly this ship",
+      "buy": "Buy"
+    },
+    "messages": {
+      "selected": "✅ You now fly the {ship}. 🚀",
+      "bought": "✅ {ship} bought — it is waiting in your hangar."
+    },
+    "errors": {
+      "unknownShip": "❌ This ship does not exist.",
+      "notForSale": "❌ This ship cannot be bought.",
+      "alreadyOwned": "❌ This ship is already in your hangar.",
+      "notOwned": "❌ You do not own this ship.",
+      "insufficientIron": "❌ Not enough iron.",
+      "inBattle": "❌ You cannot change ships during a battle.",
+      "generic": "❌ Something went wrong. Please try again."
+    }
   },
   "game": {
     "loadingWorld": "Loading world data...",
@@ -496,6 +536,7 @@
       "rewardXp": "{xp} XP",
       "rewardIron": "{iron} iron",
       "rewardCommander": "a commander",
+      "rewardShip": "the ship {ship}",
       "rewardCommanderHint": "The commander needs a free inventory slot when you report.",
       "accept": "Accept mission",
       "report": "Report in",
@@ -568,6 +609,7 @@
       "questCompletedCommander": "P: 🏅 Mission completed: **{quest}**! Reward: {xp} XP, {iron} iron and a new commander.",
       "questCompletedNoIron": "P: 🏅 Mission completed: **{quest}**! Reward: {xp} XP.",
       "questCompletedCommanderNoIron": "P: 🏅 Mission completed: **{quest}**! Reward: {xp} XP and a new commander.",
+      "shipReceived": "P: 🚀 New ship for **{quest}**: the **{ship}** is waiting in your hangar. Switch to it on the Ship page.",
       "cargoFound": "P: 📦 Mission cargo found: **{cargo}** ({current}/{required}).",
       "cargoHoldFull": "A: 📦 You found **{cargo}**, but your inventory is full. Free a slot — the next find will be stored.",
       "locationDiscovered": "P: 🧭 Location discovered: **{location}** (+{xp} XP).",

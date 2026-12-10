@@ -27,6 +27,7 @@ import { questNotificationText } from '@/shared/quests/questMessages';
 import { CONTACTS, HAIL_RANGE, contactPosition, type ContactId } from '@/shared/quests/npcArchetypes';
 import { getLocation, type LocationId } from '@/shared/quests/locations';
 import { getQuest } from '@/shared/quests/questDefinitions';
+import { grantShip } from '../ships/ShipService';
 import {
   abandonQuest,
   acceptQuest,
@@ -280,14 +281,17 @@ export class QuestService {
     });
   }
 
-  /** Adds XP and iron. Returns the new level when the XP caused a level-up. */
+  /** Adds XP, iron and ships. Returns the new level when the XP caused a level-up. */
   private async grantRewards(
     context: LockContext<LocksAtMost3>,
     userId: number,
     effects: QuestEffects
   ): Promise<number | null> {
-    if (effects.xp <= 0 && effects.iron <= 0) return null;
+    if (effects.xp <= 0 && effects.iron <= 0 && effects.ships.length === 0) return null;
     return context.useLockWithAcquire(USER_LOCK, async (userContext) => {
+      for (const shipId of effects.ships) {
+        await grantShip(userContext, userId, shipId);
+      }
       const userCache = UserCache.getInstance2();
       const user = await userCache.getUserByIdWithLock(userContext, userId);
       if (!user) return null;
@@ -417,6 +421,7 @@ function mergeResults(first: QuestEngineResult, second: QuestEngineResult): Ques
       xp: first.effects.xp + second.effects.xp,
       iron: first.effects.iron + second.effects.iron,
       commanders: first.effects.commanders + second.effects.commanders,
+      ships: [...first.effects.ships, ...second.effects.ships],
       cargoAdd: stacks.filter((stack) => stack.quantity > 0),
       cargoRemove: stacks.filter((stack) => stack.quantity < 0).map((stack) => ({ ...stack, quantity: -stack.quantity })),
       notifications: [...first.effects.notifications, ...second.effects.notifications],
