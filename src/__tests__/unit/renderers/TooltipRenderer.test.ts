@@ -176,18 +176,17 @@ describe('TooltipRenderer', () => {
     expect(lines).toContain('Distance: 40');
   });
 
-  test('drawTooltip_friendlyContactInHailRange_showsContactNameShipNameAndHailAction', () => {
+  test('drawTooltip_friendlyContactInHailRange_showsContactNameAndHailAction', () => {
     const ctx = makeContext();
     const renderer = new TooltipRenderer(makeCanvas(ctx));
-    renderer.updateCanvasStrings({ ...defaultCanvasStrings, contactNames: { vess: 'Quartermaster Vess' } });
-    const contact = makeNpcShip(100 + HAIL_RANGE, { npcDisposition: 'friendly', contactId: 'vess', username: 'ISV Ledger' });
+    const contact = makeNpcShip(100 + HAIL_RANGE, { npcDisposition: 'friendly', contactId: 'vess', username: 'Vess' });
 
     renderer.drawTooltip([contact] as never, makeShip() as never, 1);
 
     const lines = drawnLines(ctx);
     expect(lines).toContain('FRIENDLY CONTACT');
-    expect(lines).toContain('Quartermaster Vess');
-    expect(lines).toContain('ISV Ledger');
+    // The ship carries the contact's name, shown once
+    expect(lines.filter(line => line === 'Vess')).toHaveLength(1);
     expect(lines).toContain(defaultCanvasStrings.actionTapToHail);
     expect(lines).not.toContain(defaultCanvasStrings.hailTooFar);
   });

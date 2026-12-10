@@ -31,8 +31,6 @@ export interface CanvasStrings {
   /** Warning line for NPC ships that attack on sight. */
   aggressiveShip: string;
   levelTooFarToAttack: string;
-  /** Names of mission contacts by contact id. */
-  contactNames: Readonly<Record<string, string>>;
   /** Names of stations and points of interest by location id. */
   locationNames: Readonly<Record<string, string>>;
 }
@@ -57,6 +55,5 @@ export const defaultCanvasStrings: CanvasStrings = {
   hailTooFar: 'Fly closer to hail',
   aggressiveShip: 'Hunted by your mission: attacks on sight',
   levelTooFarToAttack: 'Level difference too large to attack this target.',
-  contactNames: {},
   locationNames: {},
 };

@@ -27,9 +27,9 @@ const HailPanel: React.FC<HailPanelProps> = ({ contacts, views, actions }) => {
         return (
           <div key={contactId} className="hail-contact" data-testid={`hail-contact-${contactId}`}>
             <div className="hail-contact__header">
-              <span className="hail-contact__name">{t(`contacts.${contactId}.name`)}</span>
+              <span className="hail-contact__name">{getContact(contactId).name}</span>
               <span className="hail-contact__role">
-                {t(`contacts.${contactId}.role`)} · {getContact(contactId).shipName}
+                {t(`contacts.${contactId}.role`)}
               </span>
             </div>
             <blockquote className="quest-card__speech">

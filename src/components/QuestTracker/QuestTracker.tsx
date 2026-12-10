@@ -2,10 +2,11 @@
 
 import React, { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
-import type { ContactId } from '@/shared/quests/npcArchetypes';
+import { getContact, type ContactId } from '@/shared/quests/npcArchetypes';
 import type { QuestOverview } from '@/shared/quests/questTypes';
 import { objectiveText } from '@/shared/quests/questTexts';
 import { buildQuestViews } from '@/shared/quests/questViews';
+import { currentQuestTarget, type QuestTarget } from '@/shared/quests/questTargets';
 import './QuestTracker.css';
 
 interface QuestTrackerProps {
@@ -16,13 +17,31 @@ interface QuestTrackerProps {
   onToggle: () => void;
   /** Opens the mission log, optionally with the conversation of a contact. */
   onOpenMissions: (contactId?: ContactId) => void;
+  /** Sets course for the target of a mission step. */
+  onSetCourse: (target: QuestTarget) => void;
+  /** Teleports to the target of a mission step. */
+  onTeleport: (target: QuestTarget) => void;
+  /** The player has researched teleport (the button is shown). */
+  teleportAvailable: boolean;
+  /** At least one full teleport charge is loaded (the button is enabled). */
+  teleportReady: boolean;
 }
 
 /**
  * Overlay on the game map: the active missions with the progress of their current step, and a
  * hail button for every mission contact in range.
  */
-const QuestTracker: React.FC<QuestTrackerProps> = ({ overview, contactsInRange, open, onToggle, onOpenMissions }) => {
+const QuestTracker: React.FC<QuestTrackerProps> = ({
+  overview,
+  contactsInRange,
+  open,
+  onToggle,
+  onOpenMissions,
+  onSetCourse,
+  onTeleport,
+  teleportAvailable,
+  teleportReady,
+}) => {
   const t = useTranslations('game');
   const tq = useTranslations('quests');
 
@@ -55,7 +74,7 @@ const QuestTracker: React.FC<QuestTrackerProps> = ({ overview, contactsInRange, 
           className="quest-tracker__hail"
           onClick={() => onOpenMissions(contactId)}
         >
-          {t('trackerHail', { contact: tq(`contacts.${contactId}.name`) })}
+          {t('trackerHail', { contact: getContact(contactId).name })}
         </button>
       ))}
 
@@ -63,7 +82,9 @@ const QuestTracker: React.FC<QuestTrackerProps> = ({ overview, contactsInRange, 
         <div className="quest-tracker__body">
           {activeQuests.length === 0 && <div className="quest-tracker__empty">{t('trackerEmpty')}</div>}
 
-          {activeQuests.map(view => (
+          {activeQuests.map(view => {
+            const target = currentQuestTarget(view);
+            return (
             <div key={view.quest.id} className="quest-tracker__quest">
               <div className="quest-tracker__title">{tq(`quest.${view.quest.id}.title`)}</div>
               <ul className="quest-tracker__objectives">
@@ -77,12 +98,36 @@ const QuestTracker: React.FC<QuestTrackerProps> = ({ overview, contactsInRange, 
                 ))}
                 {view.readyToReport && view.reportTo && (
                   <li className="quest-tracker__objective--report">
-                    {t('trackerReady', { contact: tq(`contacts.${view.reportTo}.name`) })}
+                    {t('trackerReady', { contact: getContact(view.reportTo).name })}
                   </li>
                 )}
               </ul>
+              {target && (
+                <div className="quest-tracker__actions">
+                  <button
+                    type="button"
+                    className="quest-tracker__action"
+                    onClick={() => onSetCourse(target)}
+                    title={t('trackerCourseTitle')}
+                  >
+                    🧭 {t('trackerCourse')}
+                  </button>
+                  {teleportAvailable && (
+                    <button
+                      type="button"
+                      className="quest-tracker__action"
+                      onClick={() => onTeleport(target)}
+                      disabled={!teleportReady}
+                      title={teleportReady ? t('trackerTeleportTitle') : t('trackerTeleportNoCharge')}
+                    >
+                      ✨ {t('trackerTeleport')}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
-          ))}
+            );
+          })}
 
           <button type="button" className="quest-tracker__open" onClick={() => onOpenMissions()}>
             {t('trackerOpen')}

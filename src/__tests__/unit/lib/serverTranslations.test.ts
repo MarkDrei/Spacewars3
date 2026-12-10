@@ -30,7 +30,7 @@ describe('serverTranslations', () => {
       const { getServerT } = await import('@/lib/server/i18n/serverTranslations');
       const t = await getServerT('en', 'quests');
       expect(t('quest.c1_first_haul.title')).toBe('First Haul');
-      expect(t('contacts.vess.name')).toBe('Quartermaster Vess');
+      expect(t('contacts.vess.role')).toBe('Dock quartermaster of Ironstrike Station');
     });
 
     it('getServerT_dottedKeyPointingToAnObject_returnsKeyName', async () => {
@@ -43,8 +43,8 @@ describe('serverTranslations', () => {
     it('getServerT_parameterUsedTwice_replacesEveryOccurrence', async () => {
       const { getServerT } = await import('@/lib/server/i18n/serverTranslations');
       const t = await getServerT('en', 'quests');
-      expect(t('ui.contactWhere', { ship: 'ISV Ledger', location: 'Ironstrike Station', x: 1, y: 2 })).toBe(
-        'ISV Ledger, near Ironstrike Station (1, 2)'
+      expect(t('ui.contactWhere', { contact: 'Vess', location: 'Ironstrike Station', x: 1, y: 2 })).toBe(
+        'Vess, near Ironstrike Station (1, 2)'
       );
     });
 

@@ -3,12 +3,12 @@ import { World } from './World';
 import { GameRenderer } from '../renderers/GameRenderer';
 import { Ship } from './Ship';
 import { WorldData, TargetingLine, InterceptionLines } from '@shared/types/gameTypes';
-import { setShipDirection, interceptTarget, NavigateResponse } from '../services/navigationService';
+import { setShipDirection, interceptTarget, navigateShip, NavigateResponse } from '../services/navigationService';
 import { getShipStats } from '../services/shipStatsService';
 import { InterceptCalculator } from './InterceptCalculator';
 import { SpaceObjectOld } from './SpaceObject';
 import { collectionService } from '../services/collectionService';
-import { calculateToroidalDistance } from '@shared/physics';
+import { calculateToroidalDistance, toroidalHeadingDegrees } from '@shared/physics';
 import { STARBASE_DOCK_RANGE } from '@/shared/starbases';
 import { HAIL_RANGE, type ContactId } from '@/shared/quests/npcArchetypes';
 import { debugState } from '../debug/debugState';
@@ -268,8 +268,29 @@ export class Game {
     void this.handleDirectionChange(angleDegrees, worldTargetX, worldTargetY);
   }
 
-  // Handle direction change when clicking on empty space
-  private async handleDirectionChange(angleDegrees: number, targetX?: number, targetY?: number): Promise<void> {
+  /**
+   * Sets course for a world position (e.g. a mission target) along the shortest path in the
+   * wrapping world. A stopped ship is also given `speedIfStopped`, otherwise it would not move.
+   */
+  public async steerTowards(x: number, y: number, speedIfStopped?: number): Promise<void> {
+    const ship = this.world.getShip();
+    const from = { x: ship.getX(), y: ship.getY() };
+    const bounds = { width: World.WIDTH, height: World.HEIGHT };
+    const angleDegrees = toroidalHeadingDegrees(from, { x, y }, bounds);
+    const distance = calculateToroidalDistance(from, { x, y }, bounds);
+    const angleRad = (angleDegrees * Math.PI) / 180;
+    const speed = ship.getSpeed() === 0 && speedIfStopped ? speedIfStopped : undefined;
+    // The targeting line points at the nearest copy of the target, also across a world edge
+    await this.handleDirectionChange(
+      angleDegrees,
+      from.x + Math.cos(angleRad) * distance,
+      from.y + Math.sin(angleRad) * distance,
+      speed,
+    );
+  }
+
+  // Handle direction change when clicking on empty space (or steering towards a target)
+  private async handleDirectionChange(angleDegrees: number, targetX?: number, targetY?: number, speed?: number): Promise<void> {
     try {
       // Create targeting line if target coordinates are provided
       if (targetX !== undefined && targetY !== undefined) {
@@ -280,7 +301,9 @@ export class Game {
       this.setLocalShipAngle(angleDegrees);
       
       // Then update via API
-      const navigationResult = await setShipDirection(angleDegrees);
+      const navigationResult = speed === undefined
+        ? await setShipDirection(angleDegrees)
+        : await navigateShip({ angle: angleDegrees, speed });
       console.log('Ship direction updated via API:', angleDegrees);
 
       // Trigger world data refresh to get authoritative server state

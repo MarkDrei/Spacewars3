@@ -98,7 +98,7 @@ function contactToSpaceObject(contact: ContactDefinition, timeMultiplier: number
     ),
     id: contact.objectId,
     picture_id: contact.pictureId,
-    username: contact.shipName,
+    username: contact.name,
     npcDisposition: 'friendly',
     contactId: contact.id,
   };

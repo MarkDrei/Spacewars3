@@ -69,14 +69,14 @@ function place(t: Texts, locationId: LocationId): string {
   return `${t(`locations.${locationId}.name`)} (${location.x}, ${location.y})`;
 }
 
-function contactName(t: Texts, contactId: ContactId): string {
-  return t(`contacts.${contactId}.name`);
+function contactName(contactId: ContactId): string {
+  return getContact(contactId).name;
 }
 
 /** "Quartermaster Vess — ISV Ledger, near Ironstrike Station (4000, 4000)" */
 function contactWhere(t: Texts, contactId: ContactId): string {
   const contact = getContact(contactId);
-  return `${contactName(t, contactId)} — ${contact.shipName}, near ${place(t, contact.home)}`;
+  return `${contact.name}, near ${place(t, contact.home)}`;
 }
 
 function stacks(t: Texts, cargo: readonly CargoStack[]): string {
@@ -230,7 +230,7 @@ function walkthrough(t: Texts, quest: QuestDefinition): WalkthroughRow[] {
   const accepted = play(acceptQuest(state, quest.id, ctx()));
   state = accepted.state;
   rows.push({
-    action: `Fly within ${HAIL_RANGE} of the ${getContact(quest.giver).shipName}, hail ${contactName(t, quest.giver)} and accept the mission`,
+    action: `Fly within ${HAIL_RANGE} of ${contactName(quest.giver)}, hail and accept the mission`,
     shortcut: 'Force accept',
     expected: outcome(t, accepted, true),
   });
@@ -256,7 +256,7 @@ function walkthrough(t: Texts, quest: QuestDefinition): WalkthroughRow[] {
     const reported = play(reportQuest(state, quest.id, reportTo, ctx()));
     state = reported.state;
     rows.push({
-      action: `${step}: fly within ${HAIL_RANGE} of the ${getContact(reportTo).shipName} and report to ${contactName(t, reportTo)}`,
+      action: `${step}: fly within ${HAIL_RANGE} of ${contactName(reportTo)} and report`,
       shortcut: 'Force report',
       expected: outcome(t, reported, true),
     });
@@ -390,7 +390,7 @@ function overview(t: Texts): string[] {
         '☐',
         `[${title(t, quest.id)}](#${anchor(quest)})`,
         questType(quest),
-        contactName(t, quest.giver),
+        contactName(quest.giver),
         quest.prerequisites.quests.map((questId) => title(t, questId)).join(', ') +
           (quest.prerequisites.minLevel !== undefined
             ? `${quest.prerequisites.quests.length > 0 ? ', ' : ''}level ${quest.prerequisites.minLevel}`
@@ -412,11 +412,10 @@ function sector(t: Texts): string[] {
     '### Contacts',
     '',
     ...table(
-      ['Contact', 'Role', 'Ship', 'Circles', 'Orbit radius', 'Offers'],
+      ['Contact (also ship name)', 'Role', 'Circles', 'Orbit radius', 'Offers'],
       CONTACTS.map((contact) => [
-        `${contactName(t, contact.id)} (\`${contact.id}\`)`,
+        `${contactName(contact.id)} (\`${contact.id}\`)`,
         t(`contacts.${contact.id}.role`),
-        contact.shipName,
         place(t, contact.home),
         String(contact.orbitRadius),
         QUESTS.filter((quest) => quest.giver === contact.id)
@@ -512,7 +511,7 @@ function questSection(t: Texts, quest: QuestDefinition): string[] {
         t(`quest.${quest.id}.stages.${index + 1}`),
         stage.objectives.length > 0 ? stage.objectives.map((objective) => objectiveShort(t, objective)).join('; ') : '—',
         stage.grants && stage.grants.length > 0 ? stacks(t, stage.grants) : '—',
-        stage.reportTo ? `report to ${contactName(t, stage.reportTo)}` : 'objectives fulfilled (no report)',
+        stage.reportTo ? `report to ${contactName(stage.reportTo)}` : 'objectives fulfilled (no report)',
       ])
     ),
     '',

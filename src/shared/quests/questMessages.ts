@@ -5,6 +5,7 @@
 
 import type { QuestNotification } from './questTypes';
 import { getShipModel } from '../ships';
+import { getContact } from './npcArchetypes';
 import type { QuestTranslate as Translate } from './questTexts';
 
 /** Message text for a mission notification; `t` translates in the `quests` namespace. */
@@ -17,7 +18,7 @@ export function questNotificationText(t: Translate, notification: QuestNotificat
     case 'readyToReport':
       return t('notifications.readyToReport', {
         quest: questTitle(t, notification.questId),
-        contact: t(`contacts.${notification.contactId}.name`),
+        contact: getContact(notification.contactId).name,
       });
     case 'stageAdvanced':
       return t('notifications.stageAdvanced', {

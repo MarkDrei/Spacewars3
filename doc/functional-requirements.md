@@ -1031,10 +1031,10 @@ Contacts are friendly ships that circle a station or landmark. They offer missio
 
 | ID                   | Requirement |
 | -------------------- | ----------- |
-| Cap12_Feat003_Req001 | There are four contacts, visible to all players (`CONTACTS` in `src/shared/quests/npcArchetypes.ts`): Quartermaster Vess (Ironstrike Station), Professor Quill (Meridian Observatory), Captain Halden (Bastion Outpost) and Old Tam (Drifter's Rock). |
+| Cap12_Feat003_Req001 | There are four contacts, visible to all players (`CONTACTS` in `src/shared/quests/npcArchetypes.ts`): Vess (Ironstrike Station), Quill (Meridian Observatory), Halden (Bastion Outpost) and Tam (Drifter's Rock). A contact's ship carries the contact's name, and the name is the same in every language, so the person named in a mission is the ship to look for on the map. |
 | Cap12_Feat003_Req002 | Contacts cannot be attacked. |
 | Cap12_Feat003_Req003 | Player can hail a contact while their ship is within 500 world units of the contact's ship (`HAIL_RANGE`). Clicking the contact on the map hails it when in range and sets a course to it otherwise; on touch devices the first tap shows the tooltip and the second tap acts. Hailing opens the Missions page with the conversation of that contact. |
-| Cap12_Feat003_Req004 | The tooltip of a contact shows the contact's name, the ship name and whether the contact is in hailing range. |
+| Cap12_Feat003_Req004 | The tooltip of a contact shows the contact's name and whether the contact is in hailing range. |
 | Cap12_Feat003_Req005 | The server checks the hailing range for every accept and report with the current ship positions (`QuestService`, error code `contactOutOfRange`). |
 
 ---
@@ -1099,6 +1099,8 @@ The Missions page (`/missions`) is the mission log; the game page shows the acti
 | Cap12_Feat007_Req007 | After an accept, report or abandon the page shows the resulting notifications, and after a completion the closing words of the contact. |
 | Cap12_Feat007_Req008 | The game page shows a collapsible mission tracker with the active missions and the progress of their current step, and a hail button for every contact in range (`QuestTracker.tsx`). The tracker reloads when the mission state changed on the server (`questRevision` in `GET /api/world`). |
 | Cap12_Feat007_Req009 | All mission texts (titles, briefings, step texts, contact lines, notifications) are available in English and German (`quests` namespace in `src/locales/en.json` and `src/locales/de.json`). |
+| Cap12_Feat007_Req010 | For a mission step that takes place at a known position, the mission tracker offers "Set course": the ship turns towards the target along the shortest path in the wrapping world; a stopped ship starts at full speed (`Game.steerTowards`). The target is the location of an open visit objective, the home of the hostiles of an open defeat objective, or, once the step is complete, the current position of the contact to report to (`currentQuestTarget` in `src/shared/quests/questTargets.ts`). Steps without a fixed place (collect, gather, defeat any ship) offer no target. |
+| Cap12_Feat007_Req011 | Players with teleport research also get "Teleport" for the same target: the ship jumps straight to it and keeps speed and heading (`POST /api/teleport`, same charge cost as any teleport). The button is disabled while no full teleport charge is loaded. |
 
 ---
 

@@ -137,3 +137,30 @@
     max-height: 30vh;
   }
 }
+
+.quest-tracker__actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.quest-tracker__action {
+  flex: 1 1 0;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.75rem;
+  color: #cfe8d0;
+  background: rgba(76, 175, 80, 0.15);
+  border: 1px solid rgba(76, 175, 80, 0.6);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quest-tracker__action:hover:not(:disabled) {
+  background: rgba(76, 175, 80, 0.3);
+}
+
+.quest-tracker__action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

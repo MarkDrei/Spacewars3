@@ -155,8 +155,11 @@ export interface ContactDefinition {
   id: ContactId;
   /** Space object id of the contact's ship (above the starbase ids). */
   objectId: number;
-  /** English name of the ship, shown on the map. */
-  shipName: string;
+  /**
+   * Name of the contact, also the name of their ship on the map. The same in every language
+   * (not translated), so the person to look for and the ship to fly to are easy to match.
+   */
+  name: string;
   home: LocationId;
   orbitRadius: number;
   angularVelocityDegPerSec: number;
@@ -173,7 +176,7 @@ export const CONTACTS: readonly ContactDefinition[] = [
   {
     id: 'vess',
     objectId: CONTACT_ID_OFFSET + 1,
-    shipName: 'ISV Ledger',
+    name: 'Vess',
     home: 'ironstrike_station',
     orbitRadius: 320,
     angularVelocityDegPerSec: 0.8,
@@ -183,7 +186,7 @@ export const CONTACTS: readonly ContactDefinition[] = [
   {
     id: 'quill',
     objectId: CONTACT_ID_OFFSET + 2,
-    shipName: 'RV Meridian Lantern',
+    name: 'Quill',
     home: 'meridian_observatory',
     orbitRadius: 300,
     angularVelocityDegPerSec: -0.6,
@@ -193,7 +196,7 @@ export const CONTACTS: readonly ContactDefinition[] = [
   {
     id: 'halden',
     objectId: CONTACT_ID_OFFSET + 3,
-    shipName: 'PC Bastion Vigil',
+    name: 'Halden',
     home: 'bastion_outpost',
     orbitRadius: 340,
     angularVelocityDegPerSec: 1,
@@ -203,7 +206,7 @@ export const CONTACTS: readonly ContactDefinition[] = [
   {
     id: 'tam',
     objectId: CONTACT_ID_OFFSET + 4,
-    shipName: 'Rustbucket',
+    name: 'Tam',
     home: 'drifters_rock',
     orbitRadius: 150,
     angularVelocityDegPerSec: -0.4,

@@ -114,25 +114,25 @@ In an order in which they can be played. The checkbox column is for a manual tes
 
 | Tested | Mission | Type | Giver | Requires | Steps | Reward |
 | --- | --- | --- | --- | --- | --- | --- |
-| ☐ | [First Haul](#c1_first_haul) | Story, chapter 1 | Quartermaster Vess | — | 1 | 150 XP, 500 iron |
-| ☐ | [Salvage Rights](#c1_salvage_rights) | Story, chapter 1 | Quartermaster Vess | First Haul | 1 | 200 XP, 800 iron |
-| ☐ | [Pirate Trouble](#c1_pirate_trouble) | Story, chapter 1 | Quartermaster Vess | First Haul | 1 | 300 XP, 1500 iron |
-| ☐ | [Dispatch to Meridian](#c1_dispatch_to_meridian) | Story, chapter 1 | Quartermaster Vess | Salvage Rights, Pirate Trouble | 1 | 250 XP, 500 iron |
-| ☐ | [Charting the Dark](#c2_charting_the_dark) | Story, chapter 2 | Professor Quill | Dispatch to Meridian | 1 | 350 XP, 1000 iron |
-| ☐ | [Lost and Found](#c2_lost_and_found) | Story, chapter 2 | Professor Quill | Dispatch to Meridian | 1 | 300 XP, 800 iron, the ship Wanderer (tier 3) |
-| ☐ | [Voices of the Dead](#c2_voices_of_the_dead) | Story, chapter 2 | Professor Quill | Charting the Dark | 2 | 450 XP, 1500 iron |
-| ☐ | [The Trail](#c2_the_trail) | Story, chapter 2 | Professor Quill | Voices of the Dead, Lost and Found | 2 | 500 XP, 1500 iron |
-| ☐ | [Thin the Herd](#c3_thin_the_herd) | Story, chapter 3 | Captain Halden | The Trail, level 2 | 1 | 500 XP, 3000 iron |
-| ☐ | [Colours of the Horde](#c3_colours_of_the_horde) | Story, chapter 3 | Captain Halden | Thin the Herd | 1 | 600 XP, 4000 iron |
-| ☐ | [Rogue Signals](#c3_rogue_signals) | Story, chapter 3 | Captain Halden | Thin the Herd | 1 | 500 XP, 2500 iron, the ship Specter (tier 4) |
-| ☐ | [War Council](#c4_war_council) | Story, chapter 4 | Captain Halden | Colours of the Horde, Rogue Signals, level 3 | 3 | 400 XP, 2000 iron |
-| ☐ | [Head of the Serpent](#c4_head_of_the_serpent) | Story, chapter 4 | Captain Halden | War Council | 1 | 1500 XP, 10000 iron, a random commander, the ship Serpent (tier 5) |
-| ☐ | [A Quiet Sky](#c4_a_quiet_sky) | Story, chapter 4 | Quartermaster Vess | Head of the Serpent | 1 | 500 XP, 3000 iron |
-| ☐ | [Tam’s Ore](#side_tams_ore) | Side mission | Old Tam | — | 1 | 300 XP, 1200 iron |
-| ☐ | [Tam’s Stash](#side_tams_stash) | Side mission | Old Tam | Tam’s Ore | 3 | 350 XP, a random commander |
-| ☐ | [Contract: Scrap Run](#contract_scrap_run) | Contract (repeatable) | Quartermaster Vess | Salvage Rights | 1 | 100 XP, 600 iron |
-| ☐ | [Contract: Search and Rescue](#contract_search_and_rescue) | Contract (repeatable) | Professor Quill | Lost and Found | 1 | 150 XP, 500 iron |
-| ☐ | [Contract: Standing Bounty](#contract_standing_bounty) | Contract (repeatable) | Captain Halden | Thin the Herd | 1 | 250 XP, 2500 iron |
+| ☐ | [First Haul](#c1_first_haul) | Story, chapter 1 | Vess | — | 1 | 150 XP, 500 iron |
+| ☐ | [Salvage Rights](#c1_salvage_rights) | Story, chapter 1 | Vess | First Haul | 1 | 200 XP, 800 iron |
+| ☐ | [Pirate Trouble](#c1_pirate_trouble) | Story, chapter 1 | Vess | First Haul | 1 | 300 XP, 1500 iron |
+| ☐ | [Dispatch to Meridian](#c1_dispatch_to_meridian) | Story, chapter 1 | Vess | Salvage Rights, Pirate Trouble | 1 | 250 XP, 500 iron |
+| ☐ | [Charting the Dark](#c2_charting_the_dark) | Story, chapter 2 | Quill | Dispatch to Meridian | 1 | 350 XP, 1000 iron |
+| ☐ | [Lost and Found](#c2_lost_and_found) | Story, chapter 2 | Quill | Dispatch to Meridian | 1 | 300 XP, 800 iron, the ship Wanderer (tier 3) |
+| ☐ | [Voices of the Dead](#c2_voices_of_the_dead) | Story, chapter 2 | Quill | Charting the Dark | 2 | 450 XP, 1500 iron |
+| ☐ | [The Trail](#c2_the_trail) | Story, chapter 2 | Quill | Voices of the Dead, Lost and Found | 2 | 500 XP, 1500 iron |
+| ☐ | [Thin the Herd](#c3_thin_the_herd) | Story, chapter 3 | Halden | The Trail, level 2 | 1 | 500 XP, 3000 iron |
+| ☐ | [Colours of the Horde](#c3_colours_of_the_horde) | Story, chapter 3 | Halden | Thin the Herd | 1 | 600 XP, 4000 iron |
+| ☐ | [Rogue Signals](#c3_rogue_signals) | Story, chapter 3 | Halden | Thin the Herd | 1 | 500 XP, 2500 iron, the ship Specter (tier 4) |
+| ☐ | [War Council](#c4_war_council) | Story, chapter 4 | Halden | Colours of the Horde, Rogue Signals, level 3 | 3 | 400 XP, 2000 iron |
+| ☐ | [Head of the Serpent](#c4_head_of_the_serpent) | Story, chapter 4 | Halden | War Council | 1 | 1500 XP, 10000 iron, a random commander, the ship Serpent (tier 5) |
+| ☐ | [A Quiet Sky](#c4_a_quiet_sky) | Story, chapter 4 | Vess | Head of the Serpent | 1 | 500 XP, 3000 iron |
+| ☐ | [Tam’s Ore](#side_tams_ore) | Side mission | Tam | — | 1 | 300 XP, 1200 iron |
+| ☐ | [Tam’s Stash](#side_tams_stash) | Side mission | Tam | Tam’s Ore | 3 | 350 XP, a random commander |
+| ☐ | [Contract: Scrap Run](#contract_scrap_run) | Contract (repeatable) | Vess | Salvage Rights | 1 | 100 XP, 600 iron |
+| ☐ | [Contract: Search and Rescue](#contract_search_and_rescue) | Contract (repeatable) | Quill | Lost and Found | 1 | 150 XP, 500 iron |
+| ☐ | [Contract: Standing Bounty](#contract_standing_bounty) | Contract (repeatable) | Halden | Thin the Herd | 1 | 250 XP, 2500 iron |
 
 Total of all missions completed once: 7650 XP and 37400 iron, plus 2 commanders and 3 ships.
 
@@ -140,12 +140,12 @@ Total of all missions completed once: 7650 XP and 37400 iron, plus 2 commanders 
 
 ### Contacts
 
-| Contact | Role | Ship | Circles | Orbit radius | Offers |
-| --- | --- | --- | --- | --- | --- |
-| Quartermaster Vess (`vess`) | Dock quartermaster of Ironstrike Station | ISV Ledger | Ironstrike Station (4000, 4000) | 320 | First Haul, Salvage Rights, Pirate Trouble, Dispatch to Meridian, A Quiet Sky, Contract: Scrap Run |
-| Professor Quill (`quill`) | Head of research at Meridian Observatory | RV Meridian Lantern | Meridian Observatory (900, 1100) | 300 | Charting the Dark, Lost and Found, Voices of the Dead, The Trail, Contract: Search and Rescue |
-| Captain Halden (`halden`) | Commander of the Bastion Outpost patrol | PC Bastion Vigil | Bastion Outpost (1200, 3900) | 340 | Thin the Herd, Colours of the Horde, Rogue Signals, War Council, Head of the Serpent, Contract: Standing Bounty |
-| Old Tam (`tam`) | Prospector, hermit and owner of Drifter’s Rock | Rustbucket | Drifter’s Rock (4500, 800) | 150 | Tam’s Ore, Tam’s Stash |
+| Contact (also ship name) | Role | Circles | Orbit radius | Offers |
+| --- | --- | --- | --- | --- |
+| Vess (`vess`) | Dock quartermaster of Ironstrike Station | Ironstrike Station (4000, 4000) | 320 | First Haul, Salvage Rights, Pirate Trouble, Dispatch to Meridian, A Quiet Sky, Contract: Scrap Run |
+| Quill (`quill`) | Head of research at Meridian Observatory | Meridian Observatory (900, 1100) | 300 | Charting the Dark, Lost and Found, Voices of the Dead, The Trail, Contract: Search and Rescue |
+| Halden (`halden`) | Commander of the Bastion Outpost patrol | Bastion Outpost (1200, 3900) | 340 | Thin the Herd, Colours of the Horde, Rogue Signals, War Council, Head of the Serpent, Contract: Standing Bounty |
+| Tam (`tam`) | Prospector, hermit and owner of Drifter’s Rock | Drifter’s Rock (4500, 800) | 150 | Tam’s Ore, Tam’s Stash |
 
 ### Locations
 
@@ -202,7 +202,7 @@ Earn your place on the dock ledger of Ironstrike Station — and find out who ke
 |  |  |
 | --- | --- |
 | Type | Story, chapter 1 |
-| Offered by | Quartermaster Vess — ISV Ledger, near Ironstrike Station (4000, 4000) |
+| Offered by | Vess, near Ironstrike Station (4000, 4000) |
 | Requires | — |
 | Unlocks | Salvage Rights, Pirate Trouble |
 | Reward | 150 XP, 500 iron |
@@ -211,7 +211,7 @@ Offer: *New in the sector? Then show me you can fly. The smelters of the station
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Collect 3 asteroids, then report to Quartermaster Vess. | Collect asteroids ×3 | — | report to Quartermaster Vess |
+| 1 | Collect 3 asteroids, then report to Quartermaster Vess. | Collect asteroids ×3 | — | report to Vess |
 
 Completion: *Three rocks and not a dent in your hull. You are on the ledger, pilot. There is more work where that came from.*
 
@@ -219,9 +219,9 @@ Completion: *Three rocks and not a dent in your hull. You are on the ledger, pil
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the ISV Ledger, hail Quartermaster Vess and accept the mission | Force accept | Message “📜 Mission accepted: **First Haul**” |
-| 2 | Step 1: Collect asteroids ×3 | Fulfil step | Message “📜 **First Haul**: objectives fulfilled. Report to **Quartermaster Vess**.” |
-| 3 | Step 1: fly within 500 of the ISV Ledger and report to Quartermaster Vess | Force report | Message “🏅 Mission completed: **First Haul**! Reward: 150 XP and 500 iron.”<br/>Now on offer (if their other requirements are met): Salvage Rights, Pirate Trouble |
+| 1 | Fly within 500 of Vess, hail and accept the mission | Force accept | Message “📜 Mission accepted: **First Haul**” |
+| 2 | Step 1: Collect asteroids ×3 | Fulfil step | Message “📜 **First Haul**: objectives fulfilled. Report to **Vess**.” |
+| 3 | Step 1: fly within 500 of Vess and report | Force report | Message “🏅 Mission completed: **First Haul**! Reward: 150 XP and 500 iron.”<br/>Now on offer (if their other requirements are met): Salvage Rights, Pirate Trouble |
 
 <a id="c1_salvage_rights"></a>
 
@@ -230,7 +230,7 @@ Completion: *Three rocks and not a dent in your hull. You are on the ledger, pil
 |  |  |
 | --- | --- |
 | Type | Story, chapter 1 |
-| Offered by | Quartermaster Vess — ISV Ledger, near Ironstrike Station (4000, 4000) |
+| Offered by | Vess, near Ironstrike Station (4000, 4000) |
 | Requires | First Haul (`c1_first_haul`) |
 | Unlocks | Dispatch to Meridian, Contract: Scrap Run |
 | Reward | 200 XP, 800 iron |
@@ -240,7 +240,7 @@ Offer: *The wrecks drifting out there still carry good plating. Cut two hull pla
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Salvage shipwrecks until you have 2 hull plates, then bring them to Quartermaster Vess. | Have aboard: Hull Plating ×2 | — | report to Quartermaster Vess |
+| 1 | Salvage shipwrecks until you have 2 hull plates, then bring them to Quartermaster Vess. | Have aboard: Hull Plating ×2 | — | report to Vess |
 
 Completion: *Solid plating, the repair crews will bless you. The salvage rights are yours — from now on I have regular scrap runs for you.*
 
@@ -248,9 +248,9 @@ Completion: *Solid plating, the repair crews will bless you. The salvage rights 
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the ISV Ledger, hail Quartermaster Vess and accept the mission | Force accept | Message “📜 Mission accepted: **Salvage Rights**” |
-| 2 | Step 1: Have aboard: Hull Plating ×2 — Found when salvaging shipwrecks (100% chance each). | Fulfil step | Message “📜 **Salvage Rights**: objectives fulfilled. Report to **Quartermaster Vess**.” |
-| 3 | Step 1: fly within 500 of the ISV Ledger and report to Quartermaster Vess | Force report | Message “🏅 Mission completed: **Salvage Rights**! Reward: 200 XP and 800 iron.”<br/>Inventory: − 2× Hull Plating<br/>Now on offer (if their other requirements are met): Dispatch to Meridian, Contract: Scrap Run |
+| 1 | Fly within 500 of Vess, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Salvage Rights**” |
+| 2 | Step 1: Have aboard: Hull Plating ×2 — Found when salvaging shipwrecks (100% chance each). | Fulfil step | Message “📜 **Salvage Rights**: objectives fulfilled. Report to **Vess**.” |
+| 3 | Step 1: fly within 500 of Vess and report | Force report | Message “🏅 Mission completed: **Salvage Rights**! Reward: 200 XP and 800 iron.”<br/>Inventory: − 2× Hull Plating<br/>Now on offer (if their other requirements are met): Dispatch to Meridian, Contract: Scrap Run |
 
 <a id="c1_pirate_trouble"></a>
 
@@ -259,7 +259,7 @@ Completion: *Solid plating, the repair crews will bless you. The salvage rights 
 |  |  |
 | --- | --- |
 | Type | Story, chapter 1 |
-| Offered by | Quartermaster Vess — ISV Ledger, near Ironstrike Station (4000, 4000) |
+| Offered by | Vess, near Ironstrike Station (4000, 4000) |
 | Requires | First Haul (`c1_first_haul`) |
 | Unlocks | Dispatch to Meridian |
 | Reward | 300 XP, 1500 iron |
@@ -268,7 +268,7 @@ Offer: *See the ships circling the station? Iron Horde. They pick off everybody 
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Defeat 1 Iron Horde Pirate near Ironstrike Station, then report to Quartermaster Vess. | Defeat: Iron Horde Pirate ×1 | — | report to Quartermaster Vess |
+| 1 | Defeat 1 Iron Horde Pirate near Ironstrike Station, then report to Quartermaster Vess. | Defeat: Iron Horde Pirate ×1 | — | report to Vess |
 
 Completion: *One vulture less above my docks. They will be back at midnight, they always are — but now they know your name.*
 
@@ -276,9 +276,9 @@ Completion: *One vulture less above my docks. They will be back at midnight, the
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the ISV Ledger, hail Quartermaster Vess and accept the mission | Force accept | Message “📜 Mission accepted: **Pirate Trouble**” |
-| 2 | Step 1: Defeat: Iron Horde Pirate ×1 — circles Ironstrike Station (4000, 4000) at a distance of 750, never attacks first | Fulfil step | Message “📜 **Pirate Trouble**: objectives fulfilled. Report to **Quartermaster Vess**.” |
-| 3 | Step 1: fly within 500 of the ISV Ledger and report to Quartermaster Vess | Force report | Message “🏅 Mission completed: **Pirate Trouble**! Reward: 300 XP and 1500 iron.”<br/>Now on offer (if their other requirements are met): Dispatch to Meridian |
+| 1 | Fly within 500 of Vess, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Pirate Trouble**” |
+| 2 | Step 1: Defeat: Iron Horde Pirate ×1 — circles Ironstrike Station (4000, 4000) at a distance of 750, never attacks first | Fulfil step | Message “📜 **Pirate Trouble**: objectives fulfilled. Report to **Vess**.” |
+| 3 | Step 1: fly within 500 of Vess and report | Force report | Message “🏅 Mission completed: **Pirate Trouble**! Reward: 300 XP and 1500 iron.”<br/>Now on offer (if their other requirements are met): Dispatch to Meridian |
 
 <a id="c1_dispatch_to_meridian"></a>
 
@@ -287,17 +287,17 @@ Completion: *One vulture less above my docks. They will be back at midnight, the
 |  |  |
 | --- | --- |
 | Type | Story, chapter 1 |
-| Offered by | Quartermaster Vess — ISV Ledger, near Ironstrike Station (4000, 4000) |
+| Offered by | Vess, near Ironstrike Station (4000, 4000) |
 | Requires | Salvage Rights (`c1_salvage_rights`), Pirate Trouble (`c1_pirate_trouble`) |
 | Unlocks | Charting the Dark, Lost and Found |
 | Reward | 250 XP, 500 iron |
 | Mission cargo | Sealed Dispatch: Handed over when the mission step starts. |
 
-Offer: *The Horde has never been this organised, and I want to know why. Professor Quill at Meridian Observatory listens to everything that moves out here. Take this sealed dispatch to the Meridian Lantern — and do not open it.*
+Offer: *The Horde has never been this organised, and I want to know why. Professor Quill at Meridian Observatory listens to everything that moves out here. Take this sealed dispatch to Quill — and do not open it.*
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Carry the sealed dispatch to Professor Quill at Meridian Observatory. | Have aboard: Sealed Dispatch ×1 | 1× Sealed Dispatch | report to Professor Quill |
+| 1 | Carry the sealed dispatch to Professor Quill at Meridian Observatory. | Have aboard: Sealed Dispatch ×1 | 1× Sealed Dispatch | report to Quill |
 
 Completion: *A dispatch from Vess? Hm. Pirate sightings, lost convoys… this matches my readings uncomfortably well. Stay a while, pilot. I have work for a curious ship.*
 
@@ -305,8 +305,8 @@ Completion: *A dispatch from Vess? Hm. Pirate sightings, lost convoys… this ma
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the ISV Ledger, hail Quartermaster Vess and accept the mission | Force accept | Message “📜 Mission accepted: **Dispatch to Meridian**”<br/>Inventory: + 1× Sealed Dispatch |
-| 2 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Dispatch to Meridian**! Reward: 250 XP and 500 iron.”<br/>Inventory: − 1× Sealed Dispatch<br/>Now on offer (if their other requirements are met): Charting the Dark, Lost and Found |
+| 1 | Fly within 500 of Vess, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Dispatch to Meridian**”<br/>Inventory: + 1× Sealed Dispatch |
+| 2 | Step 1: fly within 500 of Quill and report | Force report | Message “🏅 Mission completed: **Dispatch to Meridian**! Reward: 250 XP and 500 iron.”<br/>Inventory: − 1× Sealed Dispatch<br/>Now on offer (if their other requirements are met): Charting the Dark, Lost and Found |
 
 ### Chapter 2 — Eyes in the Dark
 
@@ -319,7 +319,7 @@ Professor Quill of Meridian Observatory follows strange signals to the hiding pl
 |  |  |
 | --- | --- |
 | Type | Story, chapter 2 |
-| Offered by | Professor Quill — RV Meridian Lantern, near Meridian Observatory (900, 1100) |
+| Offered by | Quill, near Meridian Observatory (900, 1100) |
 | Requires | Dispatch to Meridian (`c1_dispatch_to_meridian`) |
 | Unlocks | Voices of the Dead |
 | Reward | 350 XP, 1000 iron |
@@ -328,7 +328,7 @@ Offer: *My instruments show two anomalies I cannot explain from here: a cold blu
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Fly to the Azure Drift and to Listening Post Tau, then report to Professor Quill. | Fly to Azure Drift (300, 2700); Fly to Listening Post Tau (3500, 2300) | — | report to Professor Quill |
+| 1 | Fly to the Azure Drift and to Listening Post Tau, then report to Professor Quill. | Fly to Azure Drift (300, 2700); Fly to Listening Post Tau (3500, 2300) | — | report to Quill |
 
 Completion: *Splendid data! The Drift is harmless — beautiful, but harmless. Tau, however, has been relaying signals for somebody. Somebody who did not build it.*
 
@@ -336,9 +336,9 @@ Completion: *Splendid data! The Drift is harmless — beautiful, but harmless. T
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the RV Meridian Lantern, hail Professor Quill and accept the mission | Force accept | Message “📜 Mission accepted: **Charting the Dark**” |
-| 2 | Step 1: Fly to Azure Drift (300, 2700) — counts within 300 of the centre, with the game page open; Fly to Listening Post Tau (3500, 2300) — counts within 300 of the centre, with the game page open | Fulfil step | Message “📜 **Charting the Dark**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Charting the Dark**! Reward: 350 XP and 1000 iron.”<br/>Now on offer (if their other requirements are met): Voices of the Dead |
+| 1 | Fly within 500 of Quill, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Charting the Dark**” |
+| 2 | Step 1: Fly to Azure Drift (300, 2700) — counts within 300 of the centre, with the game page open; Fly to Listening Post Tau (3500, 2300) — counts within 300 of the centre, with the game page open | Fulfil step | Message “📜 **Charting the Dark**: objectives fulfilled. Report to **Quill**.” |
+| 3 | Step 1: fly within 500 of Quill and report | Force report | Message “🏅 Mission completed: **Charting the Dark**! Reward: 350 XP and 1000 iron.”<br/>Now on offer (if their other requirements are met): Voices of the Dead |
 
 <a id="c2_lost_and_found"></a>
 
@@ -347,7 +347,7 @@ Completion: *Splendid data! The Drift is harmless — beautiful, but harmless. T
 |  |  |
 | --- | --- |
 | Type | Story, chapter 2 |
-| Offered by | Professor Quill — RV Meridian Lantern, near Meridian Observatory (900, 1100) |
+| Offered by | Quill, near Meridian Observatory (900, 1100) |
 | Requires | Dispatch to Meridian (`c1_dispatch_to_meridian`) |
 | Unlocks | The Trail, Contract: Search and Rescue |
 | Reward | 300 XP, 800 iron, the ship Wanderer (tier 3) |
@@ -356,7 +356,7 @@ Offer: *Every week another crew ends up in an escape pod. They are the only witn
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Recover 2 escape pods, then report to Professor Quill. | Recover escape pods ×2 | — | report to Professor Quill |
+| 1 | Recover 2 escape pods, then report to Professor Quill. | Recover escape pods ×2 | — | report to Quill |
 
 Completion: *They all tell the same story: ships with red prows, striking from the north-east. Thank you — the crews are in good hands now.*
 
@@ -364,9 +364,9 @@ Completion: *They all tell the same story: ships with red prows, striking from t
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the RV Meridian Lantern, hail Professor Quill and accept the mission | Force accept | Message “📜 Mission accepted: **Lost and Found**” |
-| 2 | Step 1: Recover escape pods ×2 | Fulfil step | Message “📜 **Lost and Found**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Lost and Found**! Reward: 300 XP and 800 iron.”<br/>Message “🚀 New ship for **Lost and Found**: the **Wanderer** is waiting in your hangar. Switch to it on the Ship page.”<br/>Hangar: + Wanderer (Ship page)<br/>Now on offer (if their other requirements are met): The Trail, Contract: Search and Rescue |
+| 1 | Fly within 500 of Quill, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Lost and Found**” |
+| 2 | Step 1: Recover escape pods ×2 | Fulfil step | Message “📜 **Lost and Found**: objectives fulfilled. Report to **Quill**.” |
+| 3 | Step 1: fly within 500 of Quill and report | Force report | Message “🏅 Mission completed: **Lost and Found**! Reward: 300 XP and 800 iron.”<br/>Message “🚀 New ship for **Lost and Found**: the **Wanderer** is waiting in your hangar. Switch to it on the Ship page.”<br/>Hangar: + Wanderer (Ship page)<br/>Now on offer (if their other requirements are met): The Trail, Contract: Search and Rescue |
 
 <a id="c2_voices_of_the_dead"></a>
 
@@ -375,7 +375,7 @@ Completion: *They all tell the same story: ships with red prows, striking from t
 |  |  |
 | --- | --- |
 | Type | Story, chapter 2 |
-| Offered by | Professor Quill — RV Meridian Lantern, near Meridian Observatory (900, 1100) |
+| Offered by | Quill, near Meridian Observatory (900, 1100) |
 | Requires | Charting the Dark (`c2_charting_the_dark`) |
 | Unlocks | The Trail |
 | Reward | 450 XP, 1500 iron |
@@ -386,7 +386,7 @@ Offer: *The relayed signals point to the Anvil Graveyard, the wreck field south 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
 | 1 | Scout the Anvil Graveyard. | Fly to Anvil Graveyard (2500, 3400) | — | objectives fulfilled (no report) |
-| 2 | Salvage shipwrecks until you have 3 flight recorders, then bring them to Professor Quill. | Have aboard: Flight Recorder ×3 | — | report to Professor Quill |
+| 2 | Salvage shipwrecks until you have 3 flight recorders, then bring them to Professor Quill. | Have aboard: Flight Recorder ×3 | — | report to Quill |
 
 Completion: *Listen to this… the last entries all mention one name: Krag. A warlord who is forging the pirate clans into a single Iron Horde. We have to find out where he sits.*
 
@@ -394,10 +394,10 @@ Completion: *Listen to this… the last entries all mention one name: Krag. A wa
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the RV Meridian Lantern, hail Professor Quill and accept the mission | Force accept | Message “📜 Mission accepted: **Voices of the Dead**” |
+| 1 | Fly within 500 of Quill, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Voices of the Dead**” |
 | 2 | Step 1: Fly to Anvil Graveyard (2500, 3400) — counts within 650 of the centre, with the game page open | Fulfil step | Message “📜 **Voices of the Dead** — next step: Salvage shipwrecks until you have 3 flight recorders, then bring them to Professor Quill.” |
-| 3 | Step 2: Have aboard: Flight Recorder ×3 — Found when salvaging shipwrecks (100% chance each). | Fulfil step | Message “📜 **Voices of the Dead**: objectives fulfilled. Report to **Professor Quill**.” |
-| 4 | Step 2: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Voices of the Dead**! Reward: 450 XP and 1500 iron.”<br/>Inventory: − 3× Flight Recorder<br/>Now on offer (if their other requirements are met): The Trail |
+| 3 | Step 2: Have aboard: Flight Recorder ×3 — Found when salvaging shipwrecks (100% chance each). | Fulfil step | Message “📜 **Voices of the Dead**: objectives fulfilled. Report to **Quill**.” |
+| 4 | Step 2: fly within 500 of Quill and report | Force report | Message “🏅 Mission completed: **Voices of the Dead**! Reward: 450 XP and 1500 iron.”<br/>Inventory: − 3× Flight Recorder<br/>Now on offer (if their other requirements are met): The Trail |
 
 <a id="c2_the_trail"></a>
 
@@ -406,7 +406,7 @@ Completion: *Listen to this… the last entries all mention one name: Krag. A wa
 |  |  |
 | --- | --- |
 | Type | Story, chapter 2 |
-| Offered by | Professor Quill — RV Meridian Lantern, near Meridian Observatory (900, 1100) |
+| Offered by | Quill, near Meridian Observatory (900, 1100) |
 | Requires | Voices of the Dead (`c2_voices_of_the_dead`), Lost and Found (`c2_lost_and_found`) |
 | Unlocks | Thin the Herd |
 | Reward | 500 XP, 1500 iron |
@@ -416,8 +416,8 @@ Offer: *The recorders give me a bearing, north-east of the Graveyard. If the Hor
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Scout Horde’s Reach, then report to Professor Quill. | Fly to Horde’s Reach (2900, 1300) | — | report to Professor Quill |
-| 2 | Carry the decoded coordinates to Captain Halden at Bastion Outpost. | Have aboard: Decoded Coordinates ×1 | 1× Decoded Coordinates | report to Captain Halden |
+| 1 | Scout Horde’s Reach, then report to Professor Quill. | Fly to Horde’s Reach (2900, 1300) | — | report to Quill |
+| 2 | Carry the decoded coordinates to Captain Halden at Bastion Outpost. | Have aboard: Decoded Coordinates ×1 | 1× Decoded Coordinates | report to Halden |
 
 Completion: *So that is where they have been hiding. The professor does good work, and so do you. Bastion has been waiting for a pilot who does not run. Welcome to the line.*
 
@@ -425,10 +425,10 @@ Completion: *So that is where they have been hiding. The professor does good wor
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the RV Meridian Lantern, hail Professor Quill and accept the mission | Force accept | Message “📜 Mission accepted: **The Trail**” |
-| 2 | Step 1: Fly to Horde’s Reach (2900, 1300) — counts within 800 of the centre, with the game page open | Fulfil step | Message “📜 **The Trail**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “📜 **The Trail** — next step: Carry the decoded coordinates to Captain Halden at Bastion Outpost.”<br/>Message “📜 **The Trail**: objectives fulfilled. Report to **Captain Halden**.”<br/>Inventory: + 1× Decoded Coordinates |
-| 4 | Step 2: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **The Trail**! Reward: 500 XP and 1500 iron.”<br/>Inventory: − 1× Decoded Coordinates<br/>Now on offer (if their other requirements are met): Thin the Herd |
+| 1 | Fly within 500 of Quill, hail and accept the mission | Force accept | Message “📜 Mission accepted: **The Trail**” |
+| 2 | Step 1: Fly to Horde’s Reach (2900, 1300) — counts within 800 of the centre, with the game page open | Fulfil step | Message “📜 **The Trail**: objectives fulfilled. Report to **Quill**.” |
+| 3 | Step 1: fly within 500 of Quill and report | Force report | Message “📜 **The Trail** — next step: Carry the decoded coordinates to Captain Halden at Bastion Outpost.”<br/>Message “📜 **The Trail**: objectives fulfilled. Report to **Halden**.”<br/>Inventory: + 1× Decoded Coordinates |
+| 4 | Step 2: fly within 500 of Halden and report | Force report | Message “🏅 Mission completed: **The Trail**! Reward: 500 XP and 1500 iron.”<br/>Inventory: − 1× Decoded Coordinates<br/>Now on offer (if their other requirements are met): Thin the Herd |
 
 ### Chapter 3 — The Bastion Line
 
@@ -441,7 +441,7 @@ Captain Halden of Bastion Outpost takes the fight to the Horde’s raiders, mara
 |  |  |
 | --- | --- |
 | Type | Story, chapter 3 |
-| Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
+| Offered by | Halden, near Bastion Outpost (1200, 3900) |
 | Requires | The Trail (`c2_the_trail`), player level 2 |
 | Unlocks | Colours of the Horde, Rogue Signals, Contract: Standing Bounty |
 | Reward | 500 XP, 3000 iron |
@@ -450,7 +450,7 @@ Offer: *Before we can touch their hideout, the raiders around Ironstrike have to
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Defeat 3 Iron Horde Pirates, then report to Captain Halden. | Defeat: Iron Horde Pirate ×3 | — | report to Captain Halden |
+| 1 | Defeat 3 Iron Horde Pirates, then report to Captain Halden. | Defeat: Iron Horde Pirate ×3 | — | report to Halden |
 
 Completion: *Three confirmed. The raids on the station are getting thinner already. Now we go after the ones who matter.*
 
@@ -458,9 +458,9 @@ Completion: *Three confirmed. The raids on the station are getting thinner alrea
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **Thin the Herd**” |
-| 2 | Step 1: Defeat: Iron Horde Pirate ×3 — circles Ironstrike Station (4000, 4000) at a distance of 750, never attacks first | Fulfil step | Message “📜 **Thin the Herd**: objectives fulfilled. Report to **Captain Halden**.” |
-| 3 | Step 1: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **Thin the Herd**! Reward: 500 XP and 3000 iron.”<br/>Now on offer (if their other requirements are met): Colours of the Horde, Rogue Signals, Contract: Standing Bounty |
+| 1 | Fly within 500 of Halden, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Thin the Herd**” |
+| 2 | Step 1: Defeat: Iron Horde Pirate ×3 — circles Ironstrike Station (4000, 4000) at a distance of 750, never attacks first | Fulfil step | Message “📜 **Thin the Herd**: objectives fulfilled. Report to **Halden**.” |
+| 3 | Step 1: fly within 500 of Halden and report | Force report | Message “🏅 Mission completed: **Thin the Herd**! Reward: 500 XP and 3000 iron.”<br/>Now on offer (if their other requirements are met): Colours of the Horde, Rogue Signals, Contract: Standing Bounty |
 
 <a id="c3_colours_of_the_horde"></a>
 
@@ -469,7 +469,7 @@ Completion: *Three confirmed. The raids on the station are getting thinner alrea
 |  |  |
 | --- | --- |
 | Type | Story, chapter 3 |
-| Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
+| Offered by | Halden, near Bastion Outpost (1200, 3900) |
 | Requires | Thin the Herd (`c3_thin_the_herd`) |
 | Unlocks | War Council |
 | Reward | 600 XP, 4000 iron |
@@ -479,7 +479,7 @@ Offer: *The marauders guarding Horde’s Reach wear the insignia of the warlord.
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Defeat Iron Horde Marauders at Horde’s Reach until you have 2 Horde insignia, then bring them to Captain Halden. | Have aboard: Horde Insignia ×2 | — | report to Captain Halden |
+| 1 | Defeat Iron Horde Marauders at Horde’s Reach until you have 2 Horde insignia, then bring them to Captain Halden. | Have aboard: Horde Insignia ×2 | — | report to Halden |
 
 Completion: *Krag’s own colours. Each of these opens a door in their comm network. Good fighting, pilot.*
 
@@ -487,9 +487,9 @@ Completion: *Krag’s own colours. Each of these opens a door in their comm netw
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **Colours of the Horde**” |
-| 2 | Step 1: Have aboard: Horde Insignia ×2 — Dropped by: Iron Horde Marauder (100% chance each). | Fulfil step | Message “📜 **Colours of the Horde**: objectives fulfilled. Report to **Captain Halden**.” |
-| 3 | Step 1: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **Colours of the Horde**! Reward: 600 XP and 4000 iron.”<br/>Inventory: − 2× Horde Insignia<br/>Now on offer (if their other requirements are met): War Council |
+| 1 | Fly within 500 of Halden, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Colours of the Horde**” |
+| 2 | Step 1: Have aboard: Horde Insignia ×2 — Dropped by: Iron Horde Marauder (100% chance each). | Fulfil step | Message “📜 **Colours of the Horde**: objectives fulfilled. Report to **Halden**.” |
+| 3 | Step 1: fly within 500 of Halden and report | Force report | Message “🏅 Mission completed: **Colours of the Horde**! Reward: 600 XP and 4000 iron.”<br/>Inventory: − 2× Horde Insignia<br/>Now on offer (if their other requirements are met): War Council |
 
 <a id="c3_rogue_signals"></a>
 
@@ -498,7 +498,7 @@ Completion: *Krag’s own colours. Each of these opens a door in their comm netw
 |  |  |
 | --- | --- |
 | Type | Story, chapter 3 |
-| Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
+| Offered by | Halden, near Bastion Outpost (1200, 3900) |
 | Requires | Thin the Herd (`c3_thin_the_herd`) |
 | Unlocks | War Council |
 | Reward | 500 XP, 2500 iron, the ship Specter (tier 4) |
@@ -508,7 +508,7 @@ Offer: *The sentry drones of the Anvil Graveyard have started relaying for the H
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Defeat Rogue Sentry Drones at the Anvil Graveyard until you have 2 drone cores, then bring them to Professor Quill. | Have aboard: Drone Core ×2 | — | report to Professor Quill |
+| 1 | Defeat Rogue Sentry Drones at the Anvil Graveyard until you have 2 drone cores, then bring them to Professor Quill. | Have aboard: Drone Core ×2 | — | report to Quill |
 
 Completion: *Intact cores! With these I can read the patrol schedule of the Horde like a timetable. Tell Halden that the Observatory is ready.*
 
@@ -516,9 +516,9 @@ Completion: *Intact cores! With these I can read the patrol schedule of the Hord
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **Rogue Signals**” |
-| 2 | Step 1: Have aboard: Drone Core ×2 — Dropped by: Rogue Sentry Drone (100% chance each). | Fulfil step | Message “📜 **Rogue Signals**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Rogue Signals**! Reward: 500 XP and 2500 iron.”<br/>Message “🚀 New ship for **Rogue Signals**: the **Specter** is waiting in your hangar. Switch to it on the Ship page.”<br/>Inventory: − 2× Drone Core<br/>Hangar: + Specter (Ship page)<br/>Now on offer (if their other requirements are met): War Council |
+| 1 | Fly within 500 of Halden, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Rogue Signals**” |
+| 2 | Step 1: Have aboard: Drone Core ×2 — Dropped by: Rogue Sentry Drone (100% chance each). | Fulfil step | Message “📜 **Rogue Signals**: objectives fulfilled. Report to **Quill**.” |
+| 3 | Step 1: fly within 500 of Quill and report | Force report | Message “🏅 Mission completed: **Rogue Signals**! Reward: 500 XP and 2500 iron.”<br/>Message “🚀 New ship for **Rogue Signals**: the **Specter** is waiting in your hangar. Switch to it on the Ship page.”<br/>Inventory: − 2× Drone Core<br/>Hangar: + Specter (Ship page)<br/>Now on offer (if their other requirements are met): War Council |
 
 ### Chapter 4 — Breaking the Horde
 
@@ -531,7 +531,7 @@ Unite the sector, hunt down Warlord Krag and bring quiet back to the sky.
 |  |  |
 | --- | --- |
 | Type | Story, chapter 4 |
-| Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
+| Offered by | Halden, near Bastion Outpost (1200, 3900) |
 | Requires | Colours of the Horde (`c3_colours_of_the_horde`), Rogue Signals (`c3_rogue_signals`), player level 3 |
 | Unlocks | Head of the Serpent |
 | Reward | 400 XP, 2000 iron |
@@ -541,9 +541,9 @@ Offer: *We have their colours, their schedule and their hideout. Now I need the 
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Take the battle plans to Quartermaster Vess at Ironstrike Station. | — | 1× Battle Plans | report to Quartermaster Vess |
-| 2 | Take the battle plans to Professor Quill at Meridian Observatory. | — | — | report to Professor Quill |
-| 3 | Return the countersigned battle plans to Captain Halden at Bastion Outpost. | Have aboard: Battle Plans ×1 | — | report to Captain Halden |
+| 1 | Take the battle plans to Quartermaster Vess at Ironstrike Station. | — | 1× Battle Plans | report to Vess |
+| 2 | Take the battle plans to Professor Quill at Meridian Observatory. | — | — | report to Quill |
+| 3 | Return the countersigned battle plans to Captain Halden at Bastion Outpost. | Have aboard: Battle Plans ×1 | — | report to Halden |
 
 Completion: *Station and Observatory are both in. Then it is decided: we cut off the head of the serpent.*
 
@@ -551,10 +551,10 @@ Completion: *Station and Observatory are both in. Then it is decided: we cut off
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **War Council**”<br/>Inventory: + 1× Battle Plans |
-| 2 | Step 1: fly within 500 of the ISV Ledger and report to Quartermaster Vess | Force report | Message “📜 **War Council** — next step: Take the battle plans to Professor Quill at Meridian Observatory.”<br/>Message “📜 **War Council**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 2: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “📜 **War Council** — next step: Return the countersigned battle plans to Captain Halden at Bastion Outpost.”<br/>Message “📜 **War Council**: objectives fulfilled. Report to **Captain Halden**.” |
-| 4 | Step 3: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **War Council**! Reward: 400 XP and 2000 iron.”<br/>Inventory: − 1× Battle Plans<br/>Now on offer (if their other requirements are met): Head of the Serpent |
+| 1 | Fly within 500 of Halden, hail and accept the mission | Force accept | Message “📜 Mission accepted: **War Council**”<br/>Inventory: + 1× Battle Plans |
+| 2 | Step 1: fly within 500 of Vess and report | Force report | Message “📜 **War Council** — next step: Take the battle plans to Professor Quill at Meridian Observatory.”<br/>Message “📜 **War Council**: objectives fulfilled. Report to **Quill**.” |
+| 3 | Step 2: fly within 500 of Quill and report | Force report | Message “📜 **War Council** — next step: Return the countersigned battle plans to Captain Halden at Bastion Outpost.”<br/>Message “📜 **War Council**: objectives fulfilled. Report to **Halden**.” |
+| 4 | Step 3: fly within 500 of Halden and report | Force report | Message “🏅 Mission completed: **War Council**! Reward: 400 XP and 2000 iron.”<br/>Inventory: − 1× Battle Plans<br/>Now on offer (if their other requirements are met): Head of the Serpent |
 
 <a id="c4_head_of_the_serpent"></a>
 
@@ -563,7 +563,7 @@ Completion: *Station and Observatory are both in. Then it is decided: we cut off
 |  |  |
 | --- | --- |
 | Type | Story, chapter 4 |
-| Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
+| Offered by | Halden, near Bastion Outpost (1200, 3900) |
 | Requires | War Council (`c4_war_council`) |
 | Unlocks | A Quiet Sky |
 | Reward | 1500 XP, 10000 iron, a random commander, the ship Serpent (tier 5) |
@@ -573,7 +573,7 @@ Offer: *Warlord Krag has come out of hiding. His flagship circles the centre of 
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Defeat Warlord Krag at Horde’s Reach, take his cipher and bring it to Captain Halden. | Defeat: Warlord Krag ×1; Have aboard: Warlord’s Cipher ×1 | — | report to Captain Halden |
+| 1 | Defeat Warlord Krag at Horde’s Reach, take his cipher and bring it to Captain Halden. | Defeat: Warlord Krag ×1; Have aboard: Warlord’s Cipher ×1 | — | report to Halden |
 
 Completion: *Krag’s cipher. Without it the clans cannot talk to each other, and a Horde that cannot talk is a handful of thieves. One of my best officers has asked to fly with you — you have earned a crew like that.*
 
@@ -581,9 +581,9 @@ Completion: *Krag’s cipher. Without it the clans cannot talk to each other, an
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **Head of the Serpent**” |
-| 2 | Step 1: Defeat: Warlord Krag ×1 — circles Horde’s Reach (2900, 1300) at a distance of 150, never attacks first; Have aboard: Warlord’s Cipher ×1 — Dropped by: Warlord Krag (100% chance each). | Fulfil step | Message “📜 **Head of the Serpent**: objectives fulfilled. Report to **Captain Halden**.” |
-| 3 | Step 1: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **Head of the Serpent**! Reward: 1500 XP, 10000 iron and a new commander.”<br/>Message “🚀 New ship for **Head of the Serpent**: the **Serpent** is waiting in your hangar. Switch to it on the Ship page.”<br/>Inventory: − 1× Warlord’s Cipher<br/>Inventory: + a random commander (needs a free slot)<br/>Hangar: + Serpent (Ship page)<br/>Now on offer (if their other requirements are met): A Quiet Sky |
+| 1 | Fly within 500 of Halden, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Head of the Serpent**” |
+| 2 | Step 1: Defeat: Warlord Krag ×1 — circles Horde’s Reach (2900, 1300) at a distance of 150, never attacks first; Have aboard: Warlord’s Cipher ×1 — Dropped by: Warlord Krag (100% chance each). | Fulfil step | Message “📜 **Head of the Serpent**: objectives fulfilled. Report to **Halden**.” |
+| 3 | Step 1: fly within 500 of Halden and report | Force report | Message “🏅 Mission completed: **Head of the Serpent**! Reward: 1500 XP, 10000 iron and a new commander.”<br/>Message “🚀 New ship for **Head of the Serpent**: the **Serpent** is waiting in your hangar. Switch to it on the Ship page.”<br/>Inventory: − 1× Warlord’s Cipher<br/>Inventory: + a random commander (needs a free slot)<br/>Hangar: + Serpent (Ship page)<br/>Now on offer (if their other requirements are met): A Quiet Sky |
 
 <a id="c4_a_quiet_sky"></a>
 
@@ -592,7 +592,7 @@ Completion: *Krag’s cipher. Without it the clans cannot talk to each other, an
 |  |  |
 | --- | --- |
 | Type | Story, chapter 4 |
-| Offered by | Quartermaster Vess — ISV Ledger, near Ironstrike Station (4000, 4000) |
+| Offered by | Vess, near Ironstrike Station (4000, 4000) |
 | Requires | Head of the Serpent (`c4_head_of_the_serpent`) |
 | Unlocks | — |
 | Reward | 500 XP, 3000 iron |
@@ -601,7 +601,7 @@ Offer: *It is over, and the docks have not been this calm in years. Do me one la
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Visit Meridian Observatory and Bastion Outpost, then return to Quartermaster Vess. | Fly to Meridian Observatory (900, 1100); Fly to Bastion Outpost (1200, 3900) | — | report to Quartermaster Vess |
+| 1 | Visit Meridian Observatory and Bastion Outpost, then return to Quartermaster Vess. | Fly to Meridian Observatory (900, 1100); Fly to Bastion Outpost (1200, 3900) | — | report to Vess |
 
 Completion: *So that is the sector, safe for now. You started with three rocks, pilot. The ledger says you finished with a war. There will always be a contract here for you.*
 
@@ -609,9 +609,9 @@ Completion: *So that is the sector, safe for now. You started with three rocks, 
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the ISV Ledger, hail Quartermaster Vess and accept the mission | Force accept | Message “📜 Mission accepted: **A Quiet Sky**” |
-| 2 | Step 1: Fly to Meridian Observatory (900, 1100) — counts within 500 of the centre, with the game page open; Fly to Bastion Outpost (1200, 3900) — counts within 500 of the centre, with the game page open | Fulfil step | Message “📜 **A Quiet Sky**: objectives fulfilled. Report to **Quartermaster Vess**.” |
-| 3 | Step 1: fly within 500 of the ISV Ledger and report to Quartermaster Vess | Force report | Message “🏅 Mission completed: **A Quiet Sky**! Reward: 500 XP and 3000 iron.” |
+| 1 | Fly within 500 of Vess, hail and accept the mission | Force accept | Message “📜 Mission accepted: **A Quiet Sky**” |
+| 2 | Step 1: Fly to Meridian Observatory (900, 1100) — counts within 500 of the centre, with the game page open; Fly to Bastion Outpost (1200, 3900) — counts within 500 of the centre, with the game page open | Fulfil step | Message “📜 **A Quiet Sky**: objectives fulfilled. Report to **Vess**.” |
+| 3 | Step 1: fly within 500 of Vess and report | Force report | Message “🏅 Mission completed: **A Quiet Sky**! Reward: 500 XP and 3000 iron.” |
 
 ### Side missions
 
@@ -624,7 +624,7 @@ Old Tam of Drifter’s Rock has work that has nothing to do with the war.
 |  |  |
 | --- | --- |
 | Type | Side mission |
-| Offered by | Old Tam — Rustbucket, near Drifter’s Rock (4500, 800) |
+| Offered by | Tam, near Drifter’s Rock (4500, 800) |
 | Requires | — |
 | Unlocks | Tam’s Stash |
 | Reward | 300 XP, 1200 iron |
@@ -634,7 +634,7 @@ Offer: *Old Tam smells blue iron in these asteroids, but his drill arm is not wh
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Collect asteroids until you have 3 ore samples, then bring them to Old Tam at Drifter’s Rock. | Have aboard: Ore Sample ×3 | — | report to Old Tam |
+| 1 | Collect asteroids until you have 3 ore samples, then bring them to Old Tam at Drifter’s Rock. | Have aboard: Ore Sample ×3 | — | report to Tam |
 
 Completion: *Blue iron! Told them, I did, told them all. Here is your share. And maybe Tam has something better than iron for a pilot who keeps their word.*
 
@@ -642,9 +642,9 @@ Completion: *Blue iron! Told them, I did, told them all. Here is your share. And
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the Rustbucket, hail Old Tam and accept the mission | Force accept | Message “📜 Mission accepted: **Tam’s Ore**” |
-| 2 | Step 1: Have aboard: Ore Sample ×3 — Found when collecting asteroids (50% chance each). | Fulfil step | Message “📜 **Tam’s Ore**: objectives fulfilled. Report to **Old Tam**.” |
-| 3 | Step 1: fly within 500 of the Rustbucket and report to Old Tam | Force report | Message “🏅 Mission completed: **Tam’s Ore**! Reward: 300 XP and 1200 iron.”<br/>Inventory: − 3× Ore Sample<br/>Now on offer (if their other requirements are met): Tam’s Stash |
+| 1 | Fly within 500 of Tam, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Tam’s Ore**” |
+| 2 | Step 1: Have aboard: Ore Sample ×3 — Found when collecting asteroids (50% chance each). | Fulfil step | Message “📜 **Tam’s Ore**: objectives fulfilled. Report to **Tam**.” |
+| 3 | Step 1: fly within 500 of Tam and report | Force report | Message “🏅 Mission completed: **Tam’s Ore**! Reward: 300 XP and 1200 iron.”<br/>Inventory: − 3× Ore Sample<br/>Now on offer (if their other requirements are met): Tam’s Stash |
 
 <a id="side_tams_stash"></a>
 
@@ -653,7 +653,7 @@ Completion: *Blue iron! Told them, I did, told them all. Here is your share. And
 |  |  |
 | --- | --- |
 | Type | Side mission |
-| Offered by | Old Tam — Rustbucket, near Drifter’s Rock (4500, 800) |
+| Offered by | Tam, near Drifter’s Rock (4500, 800) |
 | Requires | Tam’s Ore (`side_tams_ore`) |
 | Unlocks | — |
 | Reward | 350 XP, a random commander |
@@ -664,7 +664,7 @@ Offer: *Years back I flew with a partner. We hid our best find where no pirate e
 | --- | --- | --- | --- | --- |
 | 1 | Follow the cold light: fly to the Azure Drift. | Fly to Azure Drift (300, 2700) | — | objectives fulfilled (no report) |
 | 2 | Find the dead ear: fly to Listening Post Tau. | Fly to Listening Post Tau (3500, 2300) | — | objectives fulfilled (no report) |
-| 3 | Return to Old Tam at Drifter’s Rock. | — | — | report to Old Tam |
+| 3 | Return to Old Tam at Drifter’s Rock. | — | — | report to Tam |
 
 Completion: *You found the pod? Still sealed? Ha! That is no treasure, pilot, that is my old partner in cold sleep — the best navigator who ever lived. Wake them gently. They fly with you now.*
 
@@ -672,10 +672,10 @@ Completion: *You found the pod? Still sealed? Ha! That is no treasure, pilot, th
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the Rustbucket, hail Old Tam and accept the mission | Force accept | Message “📜 Mission accepted: **Tam’s Stash**” |
+| 1 | Fly within 500 of Tam, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Tam’s Stash**” |
 | 2 | Step 1: Fly to Azure Drift (300, 2700) — counts within 300 of the centre, with the game page open | Fulfil step | Message “📜 **Tam’s Stash** — next step: Find the dead ear: fly to Listening Post Tau.” |
-| 3 | Step 2: Fly to Listening Post Tau (3500, 2300) — counts within 300 of the centre, with the game page open | Fulfil step | Message “📜 **Tam’s Stash** — next step: Return to Old Tam at Drifter’s Rock.”<br/>Message “📜 **Tam’s Stash**: objectives fulfilled. Report to **Old Tam**.” |
-| 4 | Step 3: fly within 500 of the Rustbucket and report to Old Tam | Force report | Message “🏅 Mission completed: **Tam’s Stash**! Reward: 350 XP and a new commander.”<br/>Inventory: + a random commander (needs a free slot) |
+| 3 | Step 2: Fly to Listening Post Tau (3500, 2300) — counts within 300 of the centre, with the game page open | Fulfil step | Message “📜 **Tam’s Stash** — next step: Return to Old Tam at Drifter’s Rock.”<br/>Message “📜 **Tam’s Stash**: objectives fulfilled. Report to **Tam**.” |
+| 4 | Step 3: fly within 500 of Tam and report | Force report | Message “🏅 Mission completed: **Tam’s Stash**! Reward: 350 XP and a new commander.”<br/>Inventory: + a random commander (needs a free slot) |
 
 ### Contracts
 
@@ -688,7 +688,7 @@ Repeatable work for iron and experience. A contract can be accepted again as soo
 |  |  |
 | --- | --- |
 | Type | Contract (repeatable) |
-| Offered by | Quartermaster Vess — ISV Ledger, near Ironstrike Station (4000, 4000) |
+| Offered by | Vess, near Ironstrike Station (4000, 4000) |
 | Requires | Salvage Rights (`c1_salvage_rights`) |
 | Unlocks | — |
 | Reward | 100 XP, 600 iron |
@@ -697,7 +697,7 @@ Offer: *The smelters never stop. Five asteroids and two shipwrecks, usual rate.*
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Collect 5 asteroids and 2 shipwrecks, then report to Quartermaster Vess. | Collect asteroids ×5; Salvage shipwrecks ×2 | — | report to Quartermaster Vess |
+| 1 | Collect 5 asteroids and 2 shipwrecks, then report to Quartermaster Vess. | Collect asteroids ×5; Salvage shipwrecks ×2 | — | report to Vess |
 
 Completion: *Weighed and paid. Come back whenever you need the work.*
 
@@ -705,9 +705,9 @@ Completion: *Weighed and paid. Come back whenever you need the work.*
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the ISV Ledger, hail Quartermaster Vess and accept the mission | Force accept | Message “📜 Mission accepted: **Contract: Scrap Run**” |
-| 2 | Step 1: Collect asteroids ×5; Salvage shipwrecks ×2 | Fulfil step | Message “📜 **Contract: Scrap Run**: objectives fulfilled. Report to **Quartermaster Vess**.” |
-| 3 | Step 1: fly within 500 of the ISV Ledger and report to Quartermaster Vess | Force report | Message “🏅 Mission completed: **Contract: Scrap Run**! Reward: 100 XP and 600 iron.”<br/>The contract is on offer again |
+| 1 | Fly within 500 of Vess, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Contract: Scrap Run**” |
+| 2 | Step 1: Collect asteroids ×5; Salvage shipwrecks ×2 | Fulfil step | Message “📜 **Contract: Scrap Run**: objectives fulfilled. Report to **Vess**.” |
+| 3 | Step 1: fly within 500 of Vess and report | Force report | Message “🏅 Mission completed: **Contract: Scrap Run**! Reward: 100 XP and 600 iron.”<br/>The contract is on offer again |
 
 <a id="contract_search_and_rescue"></a>
 
@@ -716,7 +716,7 @@ Completion: *Weighed and paid. Come back whenever you need the work.*
 |  |  |
 | --- | --- |
 | Type | Contract (repeatable) |
-| Offered by | Professor Quill — RV Meridian Lantern, near Meridian Observatory (900, 1100) |
+| Offered by | Quill, near Meridian Observatory (900, 1100) |
 | Requires | Lost and Found (`c2_lost_and_found`) |
 | Unlocks | — |
 | Reward | 150 XP, 500 iron |
@@ -725,7 +725,7 @@ Offer: *There are always more pods than rescuers. Recover three and the Observat
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Recover 3 escape pods, then report to Professor Quill. | Recover escape pods ×3 | — | report to Professor Quill |
+| 1 | Recover 3 escape pods, then report to Professor Quill. | Recover escape pods ×3 | — | report to Quill |
 
 Completion: *Three more crews breathing station air. Thank you, pilot.*
 
@@ -733,9 +733,9 @@ Completion: *Three more crews breathing station air. Thank you, pilot.*
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the RV Meridian Lantern, hail Professor Quill and accept the mission | Force accept | Message “📜 Mission accepted: **Contract: Search and Rescue**” |
-| 2 | Step 1: Recover escape pods ×3 | Fulfil step | Message “📜 **Contract: Search and Rescue**: objectives fulfilled. Report to **Professor Quill**.” |
-| 3 | Step 1: fly within 500 of the RV Meridian Lantern and report to Professor Quill | Force report | Message “🏅 Mission completed: **Contract: Search and Rescue**! Reward: 150 XP and 500 iron.”<br/>The contract is on offer again |
+| 1 | Fly within 500 of Quill, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Contract: Search and Rescue**” |
+| 2 | Step 1: Recover escape pods ×3 | Fulfil step | Message “📜 **Contract: Search and Rescue**: objectives fulfilled. Report to **Quill**.” |
+| 3 | Step 1: fly within 500 of Quill and report | Force report | Message “🏅 Mission completed: **Contract: Search and Rescue**! Reward: 150 XP and 500 iron.”<br/>The contract is on offer again |
 
 <a id="contract_standing_bounty"></a>
 
@@ -744,7 +744,7 @@ Completion: *Three more crews breathing station air. Thank you, pilot.*
 |  |  |
 | --- | --- |
 | Type | Contract (repeatable) |
-| Offered by | Captain Halden — PC Bastion Vigil, near Bastion Outpost (1200, 3900) |
+| Offered by | Halden, near Bastion Outpost (1200, 3900) |
 | Requires | Thin the Herd (`c3_thin_the_herd`) |
 | Unlocks | — |
 | Reward | 250 XP, 2500 iron |
@@ -753,7 +753,7 @@ Offer: *Bastion pays for every hostile hull. Pirates, marauders, drones — I do
 
 | Step | Briefing | Objectives | Handed over at the start | Finished by |
 | --- | --- | --- | --- | --- |
-| 1 | Defeat 3 hostile ships of any kind, then report to Captain Halden. | Defeat hostile ships of any kind ×3 | — | report to Captain Halden |
+| 1 | Defeat 3 hostile ships of any kind, then report to Captain Halden. | Defeat hostile ships of any kind ×3 | — | report to Halden |
 
 Completion: *Confirmed, the bounty is transferred. The line holds because of pilots like you.*
 
@@ -761,9 +761,9 @@ Completion: *Confirmed, the bounty is transferred. The line holds because of pil
 
 | # | Action | Shortcut | Expected |
 | --- | --- | --- | --- |
-| 1 | Fly within 500 of the PC Bastion Vigil, hail Captain Halden and accept the mission | Force accept | Message “📜 Mission accepted: **Contract: Standing Bounty**” |
-| 2 | Step 1: Defeat hostile ships of any kind ×3 | Fulfil step | Message “📜 **Contract: Standing Bounty**: objectives fulfilled. Report to **Captain Halden**.” |
-| 3 | Step 1: fly within 500 of the PC Bastion Vigil and report to Captain Halden | Force report | Message “🏅 Mission completed: **Contract: Standing Bounty**! Reward: 250 XP and 2500 iron.”<br/>The contract is on offer again |
+| 1 | Fly within 500 of Halden, hail and accept the mission | Force accept | Message “📜 Mission accepted: **Contract: Standing Bounty**” |
+| 2 | Step 1: Defeat hostile ships of any kind ×3 | Fulfil step | Message “📜 **Contract: Standing Bounty**: objectives fulfilled. Report to **Halden**.” |
+| 3 | Step 1: fly within 500 of Halden and report | Force report | Message “🏅 Mission completed: **Contract: Standing Bounty**! Reward: 250 XP and 2500 iron.”<br/>The contract is on offer again |
 
 ## 6. Achievements
 

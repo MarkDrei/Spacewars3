@@ -211,10 +211,9 @@ export class TooltipRenderer {
 
         const data = object.getServerData();
         if (objectType === 'npc_ship' && data.npcDisposition === 'friendly') {
-            const contactName = data.contactId ? this.canvasStrings.contactNames[data.contactId] : undefined;
+            // The ship carries the contact's name
             return [
                 this.canvasStrings.friendlyShip,
-                ...(contactName ? [contactName] : []),
                 ...(data.username ? [data.username] : []),
                 `${this.canvasStrings.distance}: ${formatNumber(distance)}`,
                 distance <= HAIL_RANGE ? this.canvasStrings.actionTapToHail : this.canvasStrings.hailTooFar,

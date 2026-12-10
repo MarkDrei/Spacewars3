@@ -23,8 +23,10 @@ import { startVisibilityAwarePolling } from '@/lib/client/polling/visibilityPoll
 import { useQuests } from '@/lib/client/hooks/useQuests';
 import { contactsInHailRange } from '@/lib/client/game/contactsInRange';
 import QuestTracker from '@/components/QuestTracker/QuestTracker';
-import { CONTACTS, type ContactId } from '@/shared/quests/npcArchetypes';
+import type { ContactId } from '@/shared/quests/npcArchetypes';
 import { LOCATIONS } from '@/shared/quests/locations';
+import { questTargetPosition, type QuestTarget } from '@/shared/quests/questTargets';
+import { getTimeMultiplier } from '@/lib/client/timeMultiplier';
 
 const AFTERBURNER_ACTIVE_POLL_MS = 1000;
 const AFTERBURNER_REFUEL_POLL_MS = 10_000;
@@ -181,7 +183,6 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
       hailTooFar: t('tooltipHailTooFar'),
       aggressiveShip: t('tooltipAggressiveShip'),
       levelTooFarToAttack: t('announcementLevelTooFarToAttack'),
-      contactNames: Object.fromEntries(CONTACTS.map(contact => [contact.id, tQuests(`contacts.${contact.id}.name`)])),
       locationNames: Object.fromEntries(LOCATIONS.map(location => [location.id, tQuests(`locations.${location.id}.name`)])),
     };
   }, [t, tQuests]);
@@ -360,6 +361,27 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
   const visibleAnnouncement = ambushEnemy
     ? { text: t('announcementAmbushed', { enemy: ambushEnemy }), key: 'ambush', variant: 'orange' as const }
     : announcement;
+
+  // Mission tracker: where the target of a mission step is right now (contacts move on their orbit)
+  const questTargetNow = (target: QuestTarget) => questTargetPosition(target, Date.now(), getTimeMultiplier());
+
+  // Mission tracker: set course for the target; a stopped ship starts at full speed
+  const handleQuestCourse = (target: QuestTarget) => {
+    const { x, y } = questTargetNow(target);
+    void gameInstanceRef.current?.steerTowards(x, y, maxSpeed);
+  };
+
+  // Mission tracker: teleport straight to the target (keeps speed and heading)
+  const handleQuestTeleport = async (target: QuestTarget) => {
+    const { x, y } = questTargetNow(target);
+    try {
+      const result = await teleportShip({ x, y, preserveVelocity: true });
+      setTeleportCharges(result.remainingCharges);
+      refetch();
+    } catch (error) {
+      announce(error instanceof Error ? error.message : t('announcementTeleportFailed'), 'orange');
+    }
+  };
 
   // Memoize canvas teleport callback - called from Game when click-to-teleport mode is active
   const handleCanvasTeleport = useCallback(async (worldX: number, worldY: number) => {
@@ -853,6 +875,10 @@ const GamePageClient: React.FC<GamePageClientProps> = ({ auth }) => {
             open={questTrackerOpen}
             onToggle={() => setQuestTrackerOpen(!questTrackerOpen)}
             onOpenMissions={openMissions}
+            onSetCourse={handleQuestCourse}
+            onTeleport={target => void handleQuestTeleport(target)}
+            teleportAvailable={teleportMaxCharges > 0}
+            teleportReady={Math.floor(teleportCharges) >= 1}
           />
 
           {/* Announcement overlay — fades out after display */}

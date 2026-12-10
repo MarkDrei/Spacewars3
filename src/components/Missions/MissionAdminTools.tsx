@@ -52,7 +52,7 @@ const MissionAdminTools: React.FC<MissionAdminToolsProps> = ({ busy, onAction })
             <optgroup label={t('ui.sectorContacts')}>
               {CONTACTS.map(contact => (
                 <option key={contact.id} value={contact.id}>
-                  {t(`contacts.${contact.id}.name`)}
+                  {contact.name}
                 </option>
               ))}
             </optgroup>

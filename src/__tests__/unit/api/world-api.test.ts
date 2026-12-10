@@ -131,7 +131,7 @@ describe('World API', () => {
         const object = friendly.find((candidate) => candidate.contactId === contact.id)!;
         expect(object).toMatchObject({
           id: contact.objectId,
-          username: contact.shipName,
+          username: contact.name,
           orbitCenterX: home.x,
           orbitCenterY: home.y,
           orbitRadius: contact.orbitRadius,

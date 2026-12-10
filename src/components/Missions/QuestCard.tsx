@@ -106,7 +106,7 @@ const QuestCard: React.FC<QuestCardProps> = ({ view, actions }) => {
             ))}
             {view.reportTo && (
               <li className={view.readyToReport ? 'quest-card__objective--report' : undefined}>
-                {t('objectives.reportOnly', { contact: t(`contacts.${view.reportTo}.name`) })}
+                {t('objectives.reportOnly', { contact: getContact(view.reportTo).name })}
                 <span className="quest-card__where"> — {contactWhereText(t, view.reportTo)}</span>
               </li>
             )}
@@ -122,7 +122,7 @@ const QuestCard: React.FC<QuestCardProps> = ({ view, actions }) => {
 
       {(status === 'available' || status === 'locked') && (
         <p className="quest-card__giver">
-          {t('ui.offeredBy', { contact: t(`contacts.${quest.giver}.name`) })}
+          {t('ui.offeredBy', { contact: getContact(quest.giver).name })}
           <span className="quest-card__where"> — {contactWhereText(t, quest.giver)}</span>
         </p>
       )}
@@ -153,7 +153,7 @@ const QuestCard: React.FC<QuestCardProps> = ({ view, actions }) => {
               </button>
               {!giverInRange && (
                 <span className="quest-card__hint">
-                  {t('ui.acceptOutOfRange', { ship: getContact(quest.giver).shipName })}
+                  {t('ui.acceptOutOfRange', { contact: getContact(quest.giver).name })}
                 </span>
               )}
             </>
@@ -170,7 +170,7 @@ const QuestCard: React.FC<QuestCardProps> = ({ view, actions }) => {
               </button>
               {!reportInRange && (
                 <span className="quest-card__hint">
-                  {t('ui.reportOutOfRange', { ship: getContact(view.reportTo).shipName })}
+                  {t('ui.reportOutOfRange', { contact: getContact(view.reportTo).name })}
                 </span>
               )}
             </>

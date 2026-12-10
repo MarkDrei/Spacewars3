@@ -403,6 +403,12 @@
     "trackerHeading": "Missionen",
     "trackerEmpty": "Keine aktiven Missionen",
     "trackerOpen": "Missionslogbuch öffnen",
+    "trackerCourse": "Kurs setzen",
+    "trackerCourseTitle": "Schiff auf das Ziel dieses Schritts ausrichten (ein stehendes Schiff fliegt mit voller Geschwindigkeit los)",
+    "trackerTeleport": "Teleport",
+    "trackerTeleportTitle": "Direkt zum Ziel dieses Schritts teleportieren (verbraucht Teleport-Ladung)",
+    "trackerTeleportNoCharge": "Keine volle Teleport-Ladung",
+    "announcementTeleportFailed": "Teleport fehlgeschlagen",
     "trackerHail": "📡 {contact} rufen",
     "trackerReady": "Melden bei {contact}",
     "trackerToggle": "Missionen ein- oder ausblenden"
@@ -530,7 +536,7 @@
       "tagContract": "Auftrag",
       "offeredBy": "Angeboten von {contact}",
       "reportTo": "Melden bei {contact}",
-      "contactWhere": "{ship}, bei {location} ({x}, {y})",
+      "contactWhere": "{contact}, bei {location} ({x}, {y})",
       "stageOf": "Schritt {current} von {total}",
       "rewards": "Belohnung",
       "rewardXp": "{xp} EP",
@@ -542,8 +548,8 @@
       "report": "Meldung machen",
       "abandon": "Abbrechen",
       "abandonConfirm": "„{quest}“ abbrechen? Fortschritt und Missionsfracht dieser Mission gehen verloren.",
-      "acceptOutOfRange": "Fliege in Rufweite der {ship}, um die Mission anzunehmen.",
-      "reportOutOfRange": "Fliege in Rufweite der {ship}, um Meldung zu machen.",
+      "acceptOutOfRange": "Fliege in Rufweite von {contact}, um die Mission anzunehmen.",
+      "reportOutOfRange": "Fliege in Rufweite von {contact}, um Meldung zu machen.",
       "requires": "Voraussetzung:",
       "requiresQuest": "Mission „{quest}“",
       "requiresLevel": "Stufe {level}",
@@ -647,24 +653,20 @@
     },
     "contacts": {
       "vess": {
-        "name": "Quartiermeisterin Vess",
         "role": "Dock-Quartiermeisterin der Ironstrike-Station",
         "greeting": "Das Dockbuch ist offen, Pilot. Was können die Docks für dich tun?"
       },
       "quill": {
-        "name": "Professor Quill",
         "role": "Forschungsleitung des Meridian-Observatoriums",
         "greeting": "Ah, Besuch! Vorsicht mit den Antennen. Was hast du mir mitgebracht?"
       },
       "halden": {
-        "name": "Captain Halden",
         "role": "Kommando der Patrouille des Außenpostens Bastion",
-        "greeting": "Hier Bastion Vigil. Fass dich kurz, Pilot — die Linie hält sich nicht von allein."
+        "greeting": "Hier Halden. Fass dich kurz, Pilot — die Linie hält sich nicht von allein."
       },
       "tam": {
-        "name": "Der alte Tam",
         "role": "Prospektor, Einsiedler und Besitzer von Drifter’s Rock",
-        "greeting": "Heh! Besuch! Mach mir keinen Kratzer in die Rustbucket, die ist älter als du."
+        "greeting": "Heh! Besuch! Mach mir keinen Kratzer in meine alte Kiste, die ist älter als du."
       }
     },
     "locations": {
@@ -830,7 +832,7 @@
       },
       "c1_dispatch_to_meridian": {
         "title": "Depesche nach Meridian",
-        "offer": "So gut organisiert war die Horde noch nie, und ich will wissen, warum. Professor Quill im Meridian-Observatorium hört alles ab, was sich hier draußen bewegt. Bring diese versiegelte Depesche zur Meridian Lantern — und mach sie nicht auf.",
+        "offer": "So gut organisiert war die Horde noch nie, und ich will wissen, warum. Professor Quill im Meridian-Observatorium hört alles ab, was sich hier draußen bewegt. Bring diese versiegelte Depesche zu Quill — und mach sie nicht auf.",
         "stages": {
           "1": "Bring die versiegelte Depesche zu Professor Quill am Meridian-Observatorium."
         },

@@ -93,7 +93,7 @@ describe('questNotificationText', () => {
     [
       'readyToReport',
       { kind: 'readyToReport', questId: 'c1_first_haul', contactId: 'vess' },
-      'P: 📜 **First Haul**: objectives fulfilled. Report to **Quartermaster Vess**.',
+      'P: 📜 **First Haul**: objectives fulfilled. Report to **Vess**.',
     ],
     [
       'questCompleted',

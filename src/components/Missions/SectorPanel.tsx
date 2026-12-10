@@ -23,7 +23,7 @@ const SectorPanel: React.FC<SectorPanelProps> = ({ discovered, contactsInRange }
           {CONTACTS.map(contact => (
             <article key={contact.id} className="sector-card sector-card--contact">
               <h3 className="sector-card__name">
-                {t(`contacts.${contact.id}.name`)}
+                {contact.name}
                 {contactsInRange.includes(contact.id) && (
                   <span className="sector-card__badge sector-card__badge--in-range">{t('ui.sectorInRange')}</span>
                 )}

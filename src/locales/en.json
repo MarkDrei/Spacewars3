@@ -403,6 +403,12 @@
     "trackerHeading": "Missions",
     "trackerEmpty": "No active missions",
     "trackerOpen": "Open mission log",
+    "trackerCourse": "Set course",
+    "trackerCourseTitle": "Turn the ship towards the target of this step (a stopped ship starts at full speed)",
+    "trackerTeleport": "Teleport",
+    "trackerTeleportTitle": "Teleport straight to the target of this step (uses teleport charge)",
+    "trackerTeleportNoCharge": "No full teleport charge loaded",
+    "announcementTeleportFailed": "Teleport failed",
     "trackerHail": "📡 Hail {contact}",
     "trackerReady": "Report to {contact}",
     "trackerToggle": "Show or hide missions"
@@ -530,7 +536,7 @@
       "tagContract": "Contract",
       "offeredBy": "Offered by {contact}",
       "reportTo": "Report to {contact}",
-      "contactWhere": "{ship}, near {location} ({x}, {y})",
+      "contactWhere": "{contact}, near {location} ({x}, {y})",
       "stageOf": "Step {current} of {total}",
       "rewards": "Reward",
       "rewardXp": "{xp} XP",
@@ -542,8 +548,8 @@
       "report": "Report in",
       "abandon": "Abandon",
       "abandonConfirm": "Abandon “{quest}”? Progress and mission cargo of this mission are lost.",
-      "acceptOutOfRange": "Fly within hailing range of the {ship} to accept.",
-      "reportOutOfRange": "Fly within hailing range of the {ship} to report.",
+      "acceptOutOfRange": "Fly within hailing range of {contact} to accept.",
+      "reportOutOfRange": "Fly within hailing range of {contact} to report.",
       "requires": "Requires:",
       "requiresQuest": "mission “{quest}”",
       "requiresLevel": "level {level}",
@@ -647,24 +653,20 @@
     },
     "contacts": {
       "vess": {
-        "name": "Quartermaster Vess",
         "role": "Dock quartermaster of Ironstrike Station",
-        "greeting": "Ledger’s open, pilot. What can the docks do for you?"
+        "greeting": "Dock ledger’s open, pilot. What can the docks do for you?"
       },
       "quill": {
-        "name": "Professor Quill",
         "role": "Head of research at Meridian Observatory",
         "greeting": "Ah, a visitor! Mind the antennas. What have you brought me?"
       },
       "halden": {
-        "name": "Captain Halden",
         "role": "Commander of the Bastion Outpost patrol",
-        "greeting": "Bastion Vigil here. Make it quick, pilot — the line does not hold itself."
+        "greeting": "Halden here. Make it quick, pilot — the line does not hold itself."
       },
       "tam": {
-        "name": "Old Tam",
         "role": "Prospector, hermit and owner of Drifter’s Rock",
-        "greeting": "Heh! Company! Don’t scratch the Rustbucket, she’s older than you."
+        "greeting": "Heh! Company! Don’t scratch my old tub, she’s older than you."
       }
     },
     "locations": {
@@ -830,7 +832,7 @@
       },
       "c1_dispatch_to_meridian": {
         "title": "Dispatch to Meridian",
-        "offer": "The Horde has never been this organised, and I want to know why. Professor Quill at Meridian Observatory listens to everything that moves out here. Take this sealed dispatch to the Meridian Lantern — and do not open it.",
+        "offer": "The Horde has never been this organised, and I want to know why. Professor Quill at Meridian Observatory listens to everything that moves out here. Take this sealed dispatch to Quill — and do not open it.",
         "stages": {
           "1": "Carry the sealed dispatch to Professor Quill at Meridian Observatory."
         },
